@@ -324,3 +324,17 @@ body{background:#650d20 url('/assets/tet-background-clean.png') center top/cover
  .table-area .food-left{left:4%!important}.table-area .food-right{right:4%!important}
  .table-slogan{font-size:clamp(18px,4.8vw,25px)!important}
 }
+
+
+/* V27: visible chat/reaction bubbles, zodiac-only picker, full-frame Tet special cards */
+.join-choices.zodiac-only{display:grid!important;grid-template-columns:1fr!important}
+.join-choices.zodiac-only select{width:100%!important;min-width:0!important}
+.seats{z-index:14!important;overflow:visible!important}
+.seat{z-index:15!important;isolation:isolate}
+.seat .bubble{position:absolute!important;top:calc(clamp(48px,15vw,64px) + 31px)!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;display:block;z-index:80!important;max-width:min(190px,54vw)!important;min-width:58px!important;white-space:normal!important;overflow-wrap:anywhere!important;pointer-events:none!important;box-shadow:0 5px 18px #17030a99!important;border:2px solid #dcae4b!important}
+.seat .bubble.hidden{display:none!important}
+.seat .bubble.emoji-bubble{font-size:clamp(36px,10vw,58px)!important;line-height:1.05!important;min-width:64px!important;max-width:76vw!important;padding:5px 10px!important;border-radius:20px!important;background:#fff8e7!important}
+.playing-card.has-art{overflow:hidden!important;padding:0!important}
+.playing-card.has-art>.card-art{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;border-radius:inherit!important}
+.hand-card.has-art>.card-art{object-fit:fill!important}
+@media(max-width:700px){.seat .bubble{top:calc(clamp(48px,15vw,64px) + 28px)!important;max-width:58vw!important}.seat .bubble.emoji-bubble{font-size:clamp(40px,12vw,62px)!important}}
