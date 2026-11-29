@@ -242,3 +242,42 @@ body{background:#650d20 url('/assets/tet-background-clean.png') center top/cover
 
 /* Nút tạo phòng mới ở màn hình sảnh */
 .create-room-btn{background:linear-gradient(180deg,#fff2c4,#f4c45a);border:2px solid #c9872c;box-shadow:0 5px 0 #8c4b1d;color:#64152a;margin-top:10px}.create-room-btn:disabled{opacity:.65;cursor:wait}
+
+/* V21: icon-only special cards, clearer host label, larger chat reactions, balanced food plates */
+.playing-card.symbol-card{position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#fff0c8,#f4d16b 18%,#8f1630 19%,#4b091b 82%,#d89b36 83%)!important;color:#fff7d8!important}
+.playing-card.symbol-card:before,.playing-card.symbol-card:after{z-index:2}
+.playing-card.symbol-card .card-symbol{position:relative;z-index:3;display:grid;place-items:center;width:72%;height:58%;border:3px solid #fff2c1;border-radius:48% 42% 48% 42%;background:linear-gradient(145deg,#fff7db,#d8a43d);color:#65152a;font-family:system-ui,sans-serif;font-weight:1000;font-size:clamp(22px,4vw,38px);line-height:1;text-shadow:0 1px 0 #fff;box-shadow:0 3px 0 #6e3418,0 0 0 2px #9e6a27}
+.playing-card.symbol-wild{background:conic-gradient(from 35deg,#ed2437 0 25%,#ffda28 0 50%,#16a65c 0 75%,#167ce0 0 100%)!important}
+.playing-card.symbol-wild .card-symbol,.playing-card.symbol-draw4 .card-symbol{background:linear-gradient(145deg,#fff,#f4d36c);color:#5b1630}
+.seat.host-seat .seat-name{font-size:clamp(10px,1vw,13px)!important;max-width:92%;margin:0 auto;padding:2px 5px;line-height:1.15;letter-spacing:0;}
+.bubble{font-size:clamp(15px,2vw,21px)!important;max-width:min(220px,58vw)!important;min-width:82px!important;padding:8px 12px!important;line-height:1.25!important;z-index:18!important;}
+.table-area .table-food{width:clamp(82px,15%,145px)!important;height:clamp(70px,25%,125px)!important;top:67%!important;object-fit:contain!important;z-index:1!important;}
+.table-area .food-left{left:3%!important;right:auto!important}.table-area .food-right{right:3%!important;left:auto!important}
+.table-center{z-index:3!important}.table-slogan{z-index:4!important}
+@media(max-width:700px){
+ .table-area .table-food{width:24%!important;height:27%!important;top:67%!important;}
+ .table-area .food-left{left:2%!important}.table-area .food-right{right:2%!important}
+ .playing-card.symbol-card .card-symbol{font-size:clamp(19px,6vw,28px);border-width:2px}
+ .seat.host-seat .seat-name{font-size:9px!important;max-width:88%;}
+ .bubble{font-size:clamp(15px,4vw,19px)!important;max-width:52vw!important;min-width:72px!important;padding:7px 10px!important;}
+}
+
+/* V22: fix host name/avatar, keep food plates fully inside table, show Wild chosen color */
+.seat.host-seat{min-width:0;max-width:112px}
+.seat.host-seat .seat-name{display:block!important;position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;height:auto!important;font-size:clamp(9px,2.3vw,12px)!important;line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;padding:3px 4px!important;letter-spacing:0!important;transform:none!important}
+.seat.host-seat .avatar-wrap{width:clamp(45px,12vw,68px)!important;height:clamp(45px,12vw,68px)!important;max-width:100%;overflow:visible}
+.seat.host-seat .avatar-img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+.table-area .table-food{width:clamp(68px,17%,112px)!important;height:clamp(58px,23%,94px)!important;top:69%!important;transform:translateY(-50%)!important;object-fit:contain!important;object-position:center!important;z-index:1!important}
+.table-area .food-left{left:8%!important;right:auto!important}
+.table-area .food-right{right:8%!important;left:auto!important}
+.playing-card.symbol-wild.chosen-red{background:linear-gradient(145deg,#ff9c9c,#e31d35 55%,#8e071e)!important}
+.playing-card.symbol-wild.chosen-yellow{background:linear-gradient(145deg,#fff3a4,#f6c51c 55%,#b97800)!important}
+.playing-card.symbol-wild.chosen-green{background:linear-gradient(145deg,#a8f3bd,#159b54 55%,#005b35)!important}
+.playing-card.symbol-wild.chosen-blue{background:linear-gradient(145deg,#a6ddff,#167bd6 55%,#064080)!important}
+.playing-card.symbol-wild.chosen-red .card-symbol,.playing-card.symbol-wild.chosen-yellow .card-symbol,.playing-card.symbol-wild.chosen-green .card-symbol,.playing-card.symbol-wild.chosen-blue .card-symbol{background:#fff9df;color:#3b1720;min-width:58%;min-height:48%;border-radius:50%;font-size:clamp(20px,4vw,34px)}
+@media(max-width:700px){
+ .seat.host-seat{width:100%!important;max-width:100%!important}
+ .seat.host-seat .seat-name{font-size:9px!important;max-width:100%!important}
+ .table-area .table-food{width:18%!important;height:23%!important;top:68%!important}
+ .table-area .food-left{left:7%!important}.table-area .food-right{right:7%!important}
+}
