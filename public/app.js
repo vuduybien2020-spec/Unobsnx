@@ -2,9 +2,10 @@ const socket=io(),$=id=>document.getElementById(id);let me=null,isHost=false,roo
 function cardImagePath(card,chosenColor=null){
  const kind=cardKind(card);
  const color=String(card.color||'').toLowerCase();
- const special={skip:`/assets/cards/${color}-skip.png`,reverse:`/assets/cards/${color}-reverse.png`,draw2:`/assets/cards/${color}-draw2.png`,wild:'/assets/cards/wild_color.png',draw4:'/assets/cards/wild_draw4.png'};
+ if(['skip','reverse','draw2'].includes(kind)&&['red','yellow','green','blue'].includes(color)) return `/assets/cards/symbol-${color}-${kind}.png`;
  if(kind==='wild' && ['red','yellow','green','blue'].includes(chosenColor)) return `/assets/cards/wild_${chosenColor}.png`;
- if(special[kind] && (['wild','draw4'].includes(kind)||['red','yellow','green','blue'].includes(color))) return special[kind];
+ if(kind==='wild') return '/assets/cards/wild_color.png';
+ if(kind==='draw4') return '/assets/cards/wild_draw4.png';
  const cardColor=card.color==='wild'?'wild':color;
  const value=String(card.value||'').toLowerCase();
  return `/assets/cards/${cardColor}-${value}.png`;
