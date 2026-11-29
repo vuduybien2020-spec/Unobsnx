@@ -1,16 +1,26 @@
 const socket=io(),$=id=>document.getElementById(id);let me=null,isHost=false,room=null,hand=[],pendingWild=null;let playerKey=localStorage.getItem('unoPlayerKey');if(!playerKey){playerKey=crypto.randomUUID();localStorage.setItem('unoPlayerKey',playerKey)}const qs=new URLSearchParams(location.search),roomCode=qs.get('room'),hostId=qs.get('host'),labels={skip:'⛔',reverse:'🔄',draw2:'＋2',wild:'🌈',draw4:'＋4'},avatarFiles={long:'long.png',mai:'mai.png',huy:'huy.png',lan:'lan.png',nam:'nam.png',an:'an.png',minh:'minh.png'};
-function cardImagePath(card){
+function cardImagePath(card,chosenColor=''){
+ const kind=cardKind(card);
+ // Bộ mặt bài Tết đặc biệt đã có sẵn trong public/assets/cards.
+ const special={skip:'skip_red.png',reverse:'reverse_blue.png',draw2:'draw2_yellow.png',wild:'wild_color.png',draw4:'wild_draw4.png'};
+ if(kind==='wild' && ['red','yellow','green','blue'].includes(chosenColor)) return `/assets/cards/wild_${chosenColor}.png`;
+ if(special[kind]) return `/assets/cards/${special[kind]}`;
  const color=card.color==='wild'?'wild':String(card.color||'').toLowerCase();
  const value=String(card.value||'').toLowerCase();
- const face=value==='draw4'?'draw4':value==='wild'?'wild':value==='draw2'?'draw2':value;
- return `/assets/cards/${color}-${face}.png`;
+ return `/assets/cards/${color}-${value}.png`;
 }
 function cardKind(card){const v=String(card?.value||'').toLowerCase().replace(/[ _]+/g,'-');if(['skip','skip-turn'].includes(v))return 'skip';if(['reverse','reverse-direction'].includes(v))return 'reverse';if(['draw2','draw-2','draw-two','+2'].includes(v))return 'draw2';if(['wild','wild-card'].includes(v))return 'wild';if(['draw4','draw-4','draw-four','wild-draw-four','wild+4','+4'].includes(v))return 'draw4';return v;}
 function putCardArt(element,card){
- const kind=cardKind(card),symbols={skip:'⛔',reverse:'🔄',draw2:'＋2',wild:'🌈',draw4:'＋4'};
- if(symbols[kind]){element.classList.remove('has-art');element.classList.add('symbol-card','symbol-'+kind);const mark=document.createElement('span');mark.className='card-symbol';mark.textContent=symbols[kind];element.replaceChildren(mark);return;}
- const img=document.createElement('img');img.className='card-art';img.src=cardImagePath(card);img.alt=`${card.color} ${card.value}`;img.draggable=false;img.onerror=()=>{element.classList.remove('has-art');element.textContent=card.value};element.classList.remove('symbol-card');element.classList.add('has-art');element.replaceChildren(img);
+ const kind=cardKind(card),chosen=element.dataset.chosenColor||'';
+ const img=document.createElement('img');img.className='card-art';img.src=cardImagePath(card,chosen);img.alt=`Lá ${({skip:'Cấm lượt',reverse:'Đảo chiều',draw2:'Rút 2',wild:'Đổi màu',draw4:'Rút 4'})[kind]||`${card.color||''} ${card.value||''}`}`;img.draggable=false;
+ img.onerror=()=>{element.classList.remove('has-art');element.classList.add('symbol-card');element.replaceChildren();const mark=document.createElement('span');mark.className='card-symbol';mark.textContent=({skip:'⛔',reverse:'🔄',draw2:'＋2',wild:'🌈',draw4:'＋4'})[kind]||String(card.value||'');element.append(mark)};
+ element.classList.remove('symbol-card');element.classList.add('has-art');element.replaceChildren(img);
+ // Lá +4 vẫn giữ hình Tết +4; dấu màu đã chọn hiển thị riêng ở góc lá trên bàn.
+ if(kind==='draw4'&&['red','yellow','green','blue'].includes(chosen)){
+  const mark=document.createElement('span');mark.className=`wild-picked-color wild-picked-${chosen}`;mark.setAttribute('aria-label',`Đã chọn màu ${chosen}`);mark.textContent=({red:'ĐỎ',yellow:'VÀNG',green:'XANH',blue:'LAM'})[chosen];element.append(mark);
+ }
 }
+
 const zodiac=[['ty','Tý'],['suu','Sửu'],['dan','Dần'],['mao','Mão'],['thin','Thìn'],['ti','Tỵ'],['ngo','Ngọ'],['mui','Mùi'],['than','Thân'],['dau','Dậu'],['tuat','Tuất'],['hoi','Hợi']];const avatarByGender={female:zodiac,male:zodiac};function refreshAvatarChoices(preferred){const gender=$('gender')?.value||'female',select=$('avatarChoice');if(!select)return;const choices=avatarByGender[gender]||avatarByGender.female;select.innerHTML=choices.map(([key,label])=>`<option value="${key}">${label}</option>`).join('');if(choices.some(x=>x[0]===preferred))select.value=preferred;}
 function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2600)}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function validName(raw){const name=String(raw||'').normalize('NFC').replace(/\s+/gu,' ').trim();return /^[\p{L}\p{N} _.-]{2,22}$/u.test(name)?name:''}const saved=(()=>{try{return JSON.parse(sessionStorage.getItem('unoJoinPrefs')||'{}')}catch{return {}}})();if(saved.name&&$('name'))$('name').value=saved.name;if(roomCode&&$('code'))$('code').value=roomCode;if(saved.gender&&$('gender'))$('gender').value=saved.gender;refreshAvatarChoices(saved.avatarKey);$('gender').addEventListener('change',()=>refreshAvatarChoices());function join(){if(!roomCode)return toast('Hãy nhập mã phòng.');const name=validName($('name').value)||validName(saved.name);if(!name)return toast('Tên cần 2–22 ký tự, chỉ dùng chữ, số, dấu cách, _ . hoặc - nhé.');const gender=$('gender')?.value,avatarKey=$('avatarChoice')?.value;if(!['male','female'].includes(gender)||!zodiac.some(x=>x[0]===avatarKey))return toast('Anh/chị hãy chọn lại giới tính và chibi.');sessionStorage.setItem('unoJoinPrefs',JSON.stringify({name,gender,avatarKey}));socket.emit('room:join',{code:roomCode,name,gender,avatarKey,hostId:hostId||undefined,playerKey})}$('join').onclick=()=>{if(roomCode){join();return}const c=$('code').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return toast('Mã phòng phải gồm đúng 6 chữ cái hoặc số.');const n=validName($('name').value);if(!n)return toast('Tên cần 2–22 ký tự, không để trống.');sessionStorage.setItem('unoJoinPrefs',JSON.stringify({name:n,gender:$('gender').value,avatarKey:$('avatarChoice').value}));history.replaceState(null,'',`/?room=${encodeURIComponent(c)}`);location.reload()};
