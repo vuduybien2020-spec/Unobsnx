@@ -46,91 +46,28 @@ function renderRoom(){if(!room)return;const startButton=$('startGame');if(startB
  const cur=room.players.find(p=>p.id===room.currentPlayerId);$('turnName').textContent=cur?.name||'—';const mine=room.players.find(p=>p.id===me);if(mine)$('myName').textContent=mine.name;$('notice').textContent=room.notice||'';const canChallenge=!!room.pendingDraw&&room.pendingDraw.targetId===me;$('wild4Accept').classList.toggle('hidden',!canChallenge);$('wild4Accept').textContent=canChallenge?`RÚT ${room.pendingDraw.amount} LÁ`:'RÚT BÀI';if(room.top){const isWild=room.top.color==='wild'||cardKind(room.top)==='wild'||cardKind(room.top)==='draw4';const shownColor=isWild?(room.activeColor||'wild'):room.top.color;const pile=$('discardPile');pile.className='playing-card '+shownColor+' value-'+String(room.top.value).replace(/[^a-z0-9]/gi,'');if(isWild&&['red','yellow','green','blue'].includes(shownColor)){pile.dataset.chosenColor=shownColor;pile.classList.add('chosen-'+shownColor)}else{delete pile.dataset.chosenColor}putCardArt(pile,room.top,isWild?shownColor:null);pile.title=isWild&&shownColor!=='wild'?`Lá Wild đã chọn màu ${({red:'đỏ',yellow:'vàng',green:'xanh lá',blue:'xanh dương'})[shownColor]||shownColor}`:''}else $('discardPile').textContent='UNO';renderMessages(room.chat||[]);ensureTurnFlow()}
 
 // Animated direction arrow: travels from one player's avatar to the next.
-let flowTimer=null,flowSignature='',flowIndex=0,flowNode=null,flowRun=0;
-function stopTurnFlow(){flowRun++;if(flowTimer)clearTimeout(flowTimer);flowTimer=null;if(flowNode){flowNode.remove();flowNode=null}}
+let orbitNode=null,orbitSignature='';
+function stopTurnFlow(){if(orbitNode){orbitNode.getAnimations().forEach(a=>a.cancel());orbitNode.remove();orbitNode=null}orbitSignature=''}
 function ensureTurnFlow(){
- if(!room||room.status!=='playing'||!room.players||room.players.length<2){flowSignature='';stopTurnFlow();return}
- const dir=room.direction===-1?-1:1;
- const signature=[...room.players].sort((a,b)=>(a.seatIndex||0)-(b.seatIndex||0)).map(p=>p.id).join('|')+':'+dir;
- if(signature===flowSignature&&flowNode)return;
- flowSignature=signature;stopTurnFlow();const run=flowRun;
- const current=[...room.players].sort((a,b)=>(a.seatIndex||0)-(b.seatIndex||0)).findIndex(p=>p.id===room.currentPlayerId);flowIndex=current>=0?current:0;
- const step=()=>{
-  if(run!==flowRun||!room||room.status!=='playing'||room.players.length<2)return;
-  const players=[...room.players].sort((a,b)=>(a.seatIndex||0)-(b.seatIndex||0)),n=players.length;
-  const from=players[(flowIndex+n)%n],to=players[(flowIndex+dir+n)%n];
-  const fromSeat=[...$('seats').children].find(x=>x.dataset.pid===from?.id);
-  const toSeat=[...$('seats').children].find(x=>x.dataset.pid===to?.id);
-  const a=fromSeat?.querySelector('.avatar-wrap')?.getBoundingClientRect();
-  const b=toSeat?.querySelector('.avatar-wrap')?.getBoundingClientRect();
-  if(a&&b){
-   const x1=a.left+a.width/2,y1=a.top+a.height/2,x2=b.left+b.width/2,y2=b.top+b.height/2;
-   const dx=x2-x1,dy=y2-y1,angle=Math.atan2(dy,dx)*180/Math.PI;
-   const arrow=document.createElement('div');arrow.className='direction-flow-arrow';arrow.textContent='➤';
-   arrow.style.left=(x1-15)+'px';arrow.style.top=(y1-15)+'px';arrow.style.setProperty('--angle',angle+'deg');
-   document.body.append(arrow);flowNode=arrow;
-   const anim=arrow.animate([
-    {transform:`translate(0,0) rotate(${angle}deg) scale(.65)`,opacity:0},
-    {transform:`translate(${dx*.18}px,${dy*.18}px) rotate(${angle}deg) scale(1.15)`,opacity:1,offset:.22},
-    {transform:`translate(${dx}px,${dy}px) rotate(${angle}deg) scale(.75)`,opacity:.15}
-   ],{duration:1050,easing:'cubic-bezier(.35,.05,.25,1)'});
-   anim.onfinish=()=>{arrow.remove();if(flowNode===arrow)flowNode=null};
-  }
-  flowIndex=(flowIndex+dir+n)%n;
-  flowTimer=setTimeout(step,1250);
- };
- step();
+ const table=document.querySelector('.table-area');
+ if(!table||!room||room.status!=='playing'||room.players.length<2){stopTurnFlow();return}
+ const dir=room.direction===-1?-1:1,signature=String(dir)+':'+room.players.length;
+ if(signature===orbitSignature&&orbitNode?.isConnected)return;
+ stopTurnFlow();orbitSignature=signature;
+ const orbit=document.createElement('div');orbit.className='direction-orbit-runner '+(dir<0?'reverse':'forward');orbit.innerHTML='<span class="direction-orbit-arrow">➤</span>';table.append(orbit);orbitNode=orbit;
+ orbit.animate([{transform:'rotate(0deg)'},{transform:`rotate(${dir*360}deg)`}],{duration:22000,iterations:Infinity,easing:'linear'});
 }
-
-function updateTurnClocks(){
- if(!room||room.status!=='playing'||!room.turnDeadline)return;
- const seconds=Math.max(0,Math.ceil((room.turnDeadline-Date.now())/1000));
- const node=document.querySelector('[data-turn-clock]');
- if(node){node.textContent=seconds+'s';node.classList.toggle('urgent',seconds<=10)}
-}
-setInterval(updateTurnClocks,250);
-
-function renderHand(){
- $('hand').innerHTML='';
- hand.forEach((c,i)=>{
-  const b=document.createElement('button');
-  b.className='playing-card hand-card '+c.color+' value-'+String(c.value).replace(/[^a-z0-9]/gi,'');
-  b.style.setProperty('--i',i);
-  b.type='button';
-  b.setAttribute('aria-label',`${c.color} ${labels[c.value]||c.value}`);
-  putCardArt(b,c);
-  b.onclick=()=>play(c);
-  $('hand').append(b);
- });
- $('myCount').textContent=hand.length+' lá';
-}
-function play(c){if(!room||room.status!=='playing')return toast('Ván chưa bắt đầu.');if(room.currentPlayerId!==me)return toast('Chưa đến lượt bạn.');if(c.color==='wild'||cardKind(c)==='wild'||cardKind(c)==='draw4'){pendingWild=c;$('colorModal').classList.remove('hidden');return}socket.emit('card:play',{cardId:c.id})}
-document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{if(!pendingWild)return;socket.emit('card:play',{cardId:pendingWild.id,color:b.dataset.color});pendingWild=null;$('colorModal').classList.add('hidden')});$('cancelColor').onclick=()=>{$('colorModal').classList.add('hidden');pendingWild=null};$('draw').onclick=()=>$('drawPile').click();$('drawPile').onclick=()=>socket.emit('card:draw');$('pass').onclick=()=>socket.emit('turn:pass');$('uno').onclick=()=>socket.emit('uno:call');
-
-function showUnoShout(name){
- const old=document.querySelector('.uno-shout-overlay');if(old)old.remove();
- const layer=document.createElement('div');layer.className='uno-shout-overlay';
- const word=document.createElement('div');word.className='uno-shout-word';word.textContent='UNO!';
- const who=document.createElement('div');who.className='uno-shout-name';who.textContent=name+' HÔ UNO!';
- layer.append(word,who);document.body.append(layer);
- playFx('win');
- setTimeout(()=>layer.remove(),2100);
-}
-socket.on('uno:shout',d=>showUnoShout(d.name||'Người chơi'));
-$('wild4Accept').onclick=()=>socket.emit('wild4:accept');$('catch').onclick=()=>{if(!room)return;const target=room.players.find(p=>p.id!==me&&p.count===1&&!p.saidUno);if(!target)return toast('Không có người chơi nào để bắt UNO.');socket.emit('uno:catch',{targetId:target.id})};
-const reactionChoices=['😂','👍','❤️','😱','👏','🎉','😍','🔥'];
+const reactionChoices=['😂','👍','👏','😡','❤️','😭'];
 let openEmojiWheel=null;
 function closeEmojiWheel(){if(openEmojiWheel){openEmojiWheel.remove();openEmojiWheel=null}}
-function openWheelFor(seat,targetId){closeEmojiWheel();const avatar=seat.querySelector('.avatar-wrap');if(!avatar)return;const wheel=document.createElement('div');wheel.className='emoji-wheel';reactionChoices.forEach((emoji,i)=>{const b=document.createElement('button');b.type='button';b.className='emoji-choice';b.textContent=emoji;b.style.setProperty('--i',i);b.setAttribute('aria-label','Gửi '+emoji);b.onclick=ev=>{ev.stopPropagation();socket.emit('reaction:send',{targetId,emoji});closeEmojiWheel()};wheel.append(b)});avatar.append(wheel);openEmojiWheel=wheel;setTimeout(()=>{const close=e=>{if(!wheel.contains(e.target)&&!seat.contains(e.target)){closeEmojiWheel();document.removeEventListener('pointerdown',close,true)}};document.addEventListener('pointerdown',close,true)},0)}
+function openWheelFor(seat,targetId){closeEmojiWheel();const wheel=document.createElement('div');wheel.className='emoji-wheel';reactionChoices.forEach((emoji,i)=>{const b=document.createElement('button');b.type='button';b.className='emoji-choice';b.textContent=emoji;b.setAttribute('aria-label','Gửi '+emoji);b.onclick=ev=>{ev.stopPropagation();socket.emit('reaction:send',{targetId,emoji});closeEmojiWheel()};wheel.append(b)});document.body.append(wheel);openEmojiWheel=wheel;setTimeout(()=>{const close=e=>{if(!wheel.contains(e.target)){closeEmojiWheel();document.removeEventListener('pointerdown',close,true)}};document.addEventListener('pointerdown',close,true)},0)}
 $('seats').addEventListener('click',e=>{const avatarBtn=e.target.closest('[data-avatar-target]');if(avatarBtn){const seat=avatarBtn.closest('.seat');if(seat)openWheelFor(seat,avatarBtn.dataset.avatarTarget)}});
 
-function burstEmoji(emoji){const layer=$('reactionOverlay');if(!layer)return;const node=document.createElement('span');node.className='screen-emoji';node.textContent=emoji;node.style.left=(5+Math.random()*90)+'vw';node.style.setProperty('--drift',((Math.random()-.5)*120)+'px');node.style.setProperty('--spin',((Math.random()-.5)*55)+'deg');layer.append(node);setTimeout(()=>node.remove(),1900)}
 socket.on('reaction:show',d=>{
  const seats=[...$('seats').children],from=seats.find(x=>x.dataset.pid===d.fromId),target=seats.find(x=>x.dataset.pid===d.targetId||x.dataset.pid===d.playerId);
- if(!target)return;
- if(from){const src=from.querySelector('.avatar-img'),dest=target.querySelector('.avatar-wrap');if(src&&dest){const a=src.getBoundingClientRect(),b=dest.getBoundingClientRect(),fly=src.cloneNode(true);fly.className='reaction-flyer';fly.style.left=(a.left+a.width/2-24)+'px';fly.style.top=(a.top+a.height/2-24)+'px';document.body.append(fly);const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);const anim=fly.animate([{transform:'translate(0,0) scale(.55)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(1.45)`,opacity:1}],{duration:650,easing:'cubic-bezier(.18,.8,.2,1)'});anim.onfinish=()=>fly.remove()}}
- const bubble=target.querySelector('.bubble');if(bubble){bubble.textContent=d.emoji;bubble.classList.add('emoji-bubble','hidden');void bubble.offsetWidth;bubble.classList.remove('hidden');clearTimeout(bubble.timer);bubble.timer=setTimeout(()=>bubble.classList.add('hidden'),1900)}
- target.classList.remove('reaction-hit');void target.offsetWidth;target.classList.add('reaction-hit');setTimeout(()=>target.classList.remove('reaction-hit'),700);
+ if(!from||!target||!d.emoji)return;
+ const source=from.querySelector('.avatar-wrap'),dest=target.querySelector('.avatar-wrap');
+ if(source&&dest){const a=source.getBoundingClientRect(),b=dest.getBoundingClientRect(),fly=document.createElement('span');fly.className='reaction-flyer';fly.textContent=d.emoji;fly.style.left=(a.left+a.width/2-22)+'px';fly.style.top=(a.top+a.height/2-22)+'px';document.body.append(fly);const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);const anim=fly.animate([{transform:'translate(0,0) scale(.55)',opacity:0},{transform:`translate(${dx*.45}px,${dy*.45}px) scale(1.05)`,opacity:1,offset:.48},{transform:`translate(${dx}px,${dy}px) scale(1.2)`,opacity:1}],{duration:1450,easing:'cubic-bezier(.35,.05,.25,1)'});anim.onfinish=()=>{fly.remove();const big=document.createElement('span');big.className='reaction-arrival';big.textContent=d.emoji;big.style.left=(b.left+b.width/2-35)+'px';big.style.top=(b.top-28)+'px';document.body.append(big);setTimeout(()=>big.remove(),2600)}}
 });
 $('seats').addEventListener('click',e=>{const btn=e.target.closest('[data-poke]');if(!btn||btn.disabled)return;socket.emit('player:poke',{targetId:btn.dataset.poke})});
 socket.on('player:poked',d=>{playFx('poke');const seats=[...$('seats').children],from=seats.find(x=>x.dataset.pid===d.fromId),s=seats.find(x=>x.dataset.pid===d.targetId);if(from&&s){const source=from.querySelector('.avatar-img'),target=s.querySelector('.avatar-wrap');if(source&&target){const a=source.getBoundingClientRect(),b=target.getBoundingClientRect(),fly=source.cloneNode(true);fly.className='poke-flyer';fly.style.left=(a.left+a.width/2-25)+'px';fly.style.top=(a.top+a.height/2-25)+'px';document.body.append(fly);const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);const anim=fly.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.42) rotate(360deg)`,opacity:.9}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'});anim.onfinish=()=>fly.remove()}}if(!s)return;const b=s.querySelector('.bubble');b.textContent='👉 '+d.emoji;b.classList.remove('hidden');clearTimeout(b.timer);b.timer=setTimeout(()=>b.classList.add('hidden'),2600);s.classList.remove('is-poked');void s.offsetWidth;s.classList.add('is-poked');setTimeout(()=>s.classList.remove('is-poked'),750);if(d.targetId===me)toast(`${d.fromName} vừa chọc bạn!`)});
@@ -165,7 +102,7 @@ function playFx(type){if(!fxOn)return;const seq={play:[[520,.09],[760,.1]],draw:
 function setMusic(on){musicOn=on;$('musicToggle').textContent=on?'♫':'♪';if(on){bgMusic.play().catch(()=>{musicOn=false;$('musicToggle').textContent='♪';toast('Chạm lại nút nhạc để phát nhạc nền.');});}else{bgMusic.pause();}}
 $('musicToggle').onclick=()=>setMusic(!musicOn);$('fxToggle').onclick=()=>{fxOn=!fxOn;$('fxToggle').textContent=fxOn?'🔊':'🔇';if(fxOn){audio();playFx('turn')}};
 
-function showRoomQR(code){const modal=$('qrModal');if(!modal)return;$('qrCodeText').textContent=code;const link=`${location.origin}/?room=${encodeURIComponent(code)}`;$('qrInviteLink').textContent=link;$('qrInviteLink').href=link;modal.classList.remove('hidden');fetch(`/api/room/${encodeURIComponent(code)}/qr`).then(r=>r.json()).then(d=>{if(d.qr)$('roomQrImage').src=d.qr;else toast(d.error||'Không tạo được QR')}).catch(()=>toast('Không tải được mã QR.'))} $('qrClose').onclick=()=>{$('qrModal').classList.add('hidden');history.replaceState(null,'',`/?room=${encodeURIComponent(roomCode||'')}&host=${encodeURIComponent(hostId||'')}`)};
+function showRoomQR(code){const modal=$('qrModal');if(!modal)return;$('game').classList.add('qr-open');$('qrCodeText').textContent=code;const link=`${location.origin}/?room=${encodeURIComponent(code)}`;$('qrInviteLink').textContent=link;$('qrInviteLink').href=link;modal.classList.remove('hidden');fetch(`/api/room/${encodeURIComponent(code)}/qr`).then(r=>r.json()).then(d=>{if(d.qr)$('roomQrImage').src=d.qr;else toast(d.error||'Không tạo được QR')}).catch(()=>toast('Không tải được mã QR.'))} $('qrClose').onclick=()=>{$('qrModal').classList.add('hidden');$('game').classList.remove('qr-open');history.replaceState(null,'',`/?room=${encodeURIComponent(roomCode||'')}&host=${encodeURIComponent(hostId||'')}`)};
 async function loadBoard(){try{const r=await fetch('/api/leaderboard'),a=await r.json();$('leaderboard').innerHTML=a.length?a.map((p,i)=>`<div>${i+1}. ${esc(p.name)} <b>${p.wins} 🏆</b></div>`).join(''):'Thêm PostgreSQL để lưu bảng thành tích lâu dài.'}catch{$('leaderboard').textContent='Chưa tải được bảng xếp hạng.'}}loadBoard();
 
 // Hoa mai rơi nhẹ để tạo không khí Tết mà không che thao tác.

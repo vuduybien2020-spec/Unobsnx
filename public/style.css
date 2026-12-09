@@ -654,3 +654,28 @@ body{background:#650d20 url('/assets/tet-background-clean.png') center top/cover
  .table-area{top:31%!important;width:min(53vw,250px)!important;height:min(53vw,250px)!important}
  .my-area{bottom:6px!important}
 }
+
+
+/* V44 fixes: player labels stay compact and never stretch across the table */
+.seat{width:clamp(70px,18vw,94px)!important;max-width:94px!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;box-sizing:border-box!important}
+.seat .avatar-tap{display:block!important;width:fit-content!important;max-width:100%!important;margin:0 auto!important;padding:0!important;background:transparent!important;border:0!important;line-height:0!important}
+.seat .seat-name{display:block!important;position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;margin:2px auto 0!important;padding:3px 5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;line-height:1.15!important;transform:none!important;text-align:center!important;box-sizing:border-box!important}
+.seat .seat-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;max-width:100%!important;white-space:nowrap!important;margin:1px auto 0!important}
+.seat .poke-btn{max-width:100%!important;margin:1px auto 0!important}
+.game.qr-open #seats,.game.qr-open .table-area,.game.qr-open .my-area,.game.qr-open #reactionOverlay{visibility:hidden!important;pointer-events:none!important}
+
+/* Slow curved arrow orbit hugging the table rim */
+.direction-flow-arrow{display:none!important}
+.direction-orbit-runner{position:absolute;inset:2.5%;z-index:7;pointer-events:none;border-radius:50%;transform-origin:50% 50%}
+.direction-orbit-arrow{position:absolute;left:50%;top:-13px;display:grid;place-items:center;width:28px;height:28px;margin-left:-14px;border-radius:50%;color:#fff078;font:1000 27px/1 system-ui,sans-serif;-webkit-text-stroke:1px #9b4a00;text-shadow:0 0 5px #fff6a6,0 0 12px #ffd52e,0 2px 3px #5b1600;transform:rotate(90deg);filter:drop-shadow(0 0 5px #ffd33b)}
+.direction-orbit-runner.reverse .direction-orbit-arrow{transform:rotate(-90deg)}
+@media(max-width:700px){.direction-orbit-runner{inset:3.5%}.direction-orbit-arrow{top:-11px;width:24px;height:24px;margin-left:-12px;font-size:23px}}
+
+/* Six exact emoji choices displayed at the top of the phone */
+.emoji-wheel{position:fixed!important;left:50%!important;top:calc(env(safe-area-inset-top,0px) + 68px)!important;width:min(94vw,390px)!important;height:62px!important;transform:translateX(-50%)!important;z-index:10020!important;display:flex!important;align-items:center!important;justify-content:space-evenly!important;gap:4px!important;padding:7px 9px!important;border:2px solid #ffe36a!important;border-radius:40px!important;background:linear-gradient(145deg,#76132cF2,#390817F2)!important;box-shadow:0 0 0 3px #8b461d,0 0 22px #ffd34f!important;animation:wheelIn .18s ease-out}
+.emoji-choice{position:static!important;left:auto!important;top:auto!important;width:46px!important;height:46px!important;flex:0 0 46px!important;margin:0!important;transform:none!important;border:2px solid #ffe58b!important;border-radius:50%!important;background:linear-gradient(145deg,#fff2bd,#eaa52d)!important;font-size:27px!important;display:grid!important;place-items:center!important;box-shadow:0 3px 7px #17020a!important}
+.emoji-choice:active{filter:brightness(1.25);transform:scale(1.14)!important}
+.reaction-flyer{position:fixed!important;width:48px!important;height:48px!important;display:grid!important;place-items:center!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;z-index:10030!important;pointer-events:none!important;font-size:42px!important;line-height:1!important;filter:drop-shadow(0 4px 8px #0009)}
+.reaction-arrival{position:fixed!important;z-index:10031!important;pointer-events:none!important;display:grid!important;place-items:center!important;width:70px!important;height:70px!important;font-size:64px!important;line-height:1!important;filter:drop-shadow(0 5px 9px #26000b99);animation:reaction-arrival-pop .35s ease-out both}
+@keyframes reaction-arrival-pop{0%{opacity:0;transform:scale(.35)}65%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+@media(max-width:380px){.emoji-wheel{height:56px!important;padding:5px!important}.emoji-choice{width:41px!important;height:41px!important;flex-basis:41px!important;font-size:24px!important}}
