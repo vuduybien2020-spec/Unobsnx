@@ -589,3 +589,37 @@ body{background:#650d20 url('/assets/tet-background-clean.png') center top/cover
  .seat-name{font-size:8px!important}
  .hand-card{width:36px!important;height:56px!important}
 }
+
+
+/* V42 — thin circular avatar rim; glow only for the active turn */
+.seat .avatar-wrap{
+  box-sizing:border-box!important;
+  width:clamp(45px,12vw,58px);
+  height:clamp(45px,12vw,58px);
+  aspect-ratio:1/1!important;
+  border:1.5px solid #e8c66c!important;
+  border-radius:50%!important;
+  outline:0!important;
+  box-shadow:0 1px 4px #21040b66!important;
+  animation:none!important;
+  transition:box-shadow .22s ease,border-color .22s ease!important;
+}
+.seat .avatar-img{
+  width:100%!important;height:100%!important;
+  border-radius:50%!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.seat.active .avatar-wrap{
+  border-color:#ffe28a!important;
+  box-shadow:0 0 5px 1px #ffd85b99,0 0 12px 2px #ffbd3d66!important;
+  animation:none!important;
+  transform:none!important;
+}
+.seat:not(.active) .avatar-wrap{
+  border-color:#d9b75f!important;
+  box-shadow:0 1px 4px #21040b66!important;
+  animation:none!important;
+  transform:none!important;
+}
+.seat .wins{display:none!important}
