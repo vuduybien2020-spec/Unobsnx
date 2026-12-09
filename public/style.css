@@ -489,3 +489,39 @@ body{background:#650d20 url('/assets/tet-background-clean.png') center top/cover
 .direction-arrows.counterclockwise span:nth-child(3){bottom:1%;right:23%;transform:rotate(325deg)}
 .direction-arrows.counterclockwise span:nth-child(4){bottom:23%;left:1%;transform:rotate(55deg)}
 @media(max-width:700px) and (orientation:portrait){.direction-arrows{inset:8% 4%;font-size:24px}.direction-arrows span:nth-child(1){top:2%;left:18%}.direction-arrows span:nth-child(2){top:22%;right:0}.direction-arrows span:nth-child(3){bottom:0;right:18%}.direction-arrows span:nth-child(4){bottom:22%;left:0}}
+
+
+/* V39 — moving gold arrow travelling avatar-to-avatar in play direction */
+.direction-flow-arrow{
+ position:fixed!important;z-index:9997!important;pointer-events:none!important;
+ width:34px;height:34px;display:grid;place-items:center;
+ color:#fff06a;font:1000 32px/1 system-ui,sans-serif;
+ -webkit-text-stroke:1px #a64b00;
+ text-shadow:0 0 4px #fff8a8,0 0 10px #ffdb27,0 0 20px #ff8a00,0 3px 3px #5b1600;
+ filter:drop-shadow(0 2px 4px #23040a);
+}
+.direction-flow-arrow::after{
+ content:'';position:absolute;width:13px;height:13px;border-radius:50%;
+ background:#fff7a6;box-shadow:0 0 9px 4px #ffd42f88;z-index:-1;
+}
+@media(max-width:700px){.direction-flow-arrow{width:29px;height:29px;font-size:28px}}
+
+
+/* V40: decorative UNO card fan directly beneath every player's avatar */
+.seat{display:flex;flex-direction:column;align-items:center}
+.seat-card-fan{position:relative;width:clamp(72px,10vw,112px);height:clamp(29px,4.3vw,43px);margin:-2px auto 1px;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 3px #18030b99)}
+.seat-card-fan .fan-card{position:absolute;left:50%;bottom:0;width:clamp(22px,3.1vw,34px);height:clamp(32px,4.5vw,46px);display:grid;place-items:center;border:2px solid #ffe9a2;border-radius:6px 6px 5px 5px;background:linear-gradient(145deg,#ff5261 0%,#c90e2b 46%,#76091e 100%);box-shadow:inset 0 0 0 2px #f6c85c,0 2px 0 #5a1019;color:#fff2b7;font:900 clamp(6px,1vw,9px) 'Baloo 2',sans-serif;text-shadow:0 1px 2px #550014;transform-origin:50% 100%;}
+.seat-card-fan .fan-card:before{content:'';position:absolute;inset:4px;border:1px solid #ffd96b;border-radius:50% 42% 50% 42%;transform:rotate(-24deg);opacity:.8}
+.seat-card-fan .fan-card-1{transform:translateX(-50%) rotate(-30deg);}
+.seat-card-fan .fan-card-2{transform:translateX(-50%) rotate(-16deg);}
+.seat-card-fan .fan-card-3{transform:translateX(-50%) rotate(0deg);z-index:2}
+.seat-card-fan .fan-card-4{transform:translateX(-50%) rotate(16deg);}
+.seat-card-fan .fan-card-5{transform:translateX(-50%) rotate(30deg);}
+.seat.active .seat-card-fan{filter:drop-shadow(0 0 6px #ffe36b) drop-shadow(0 3px 3px #18030b99)}
+.seat.active .fan-card{border-color:#fff4c2;box-shadow:inset 0 0 0 2px #ffdf68,0 0 7px #ffd84e}
+@media(max-width:700px){
+ .seat-card-fan{width:clamp(66px,19vw,88px);height:clamp(26px,7vw,34px);margin:-1px auto 1px}
+ .seat-card-fan .fan-card{width:clamp(19px,5.5vw,25px);height:clamp(28px,8vw,36px);border-width:1.5px;border-radius:5px;font-size:6px}
+ .seat-card-fan .fan-card:before{inset:3px}
+ .seat .seat-name{margin-top:1px!important}
+}
