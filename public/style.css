@@ -525,3 +525,67 @@ body{background:#650d20 url('/assets/tet-background-clean.png') center top/cover
  .seat-card-fan .fan-card:before{inset:3px}
  .seat .seat-name{margin-top:1px!important}
 }
+
+/* V41 — rebuild portrait composition instead of layering over the old layout */
+@media (max-width:700px) and (orientation:portrait){
+  .game{position:relative!important;height:calc(100dvh - 58px)!important;min-height:calc(100dvh - 58px)!important;padding:4px 5px 6px!important;overflow:hidden!important}
+  .game-heading{position:absolute!important;left:5px!important;right:5px!important;top:4px!important;height:38px!important;margin:0!important;z-index:20!important}
+  .head-tools{display:flex!important;flex-direction:row!important;justify-content:center!important;gap:4px!important;flex-wrap:nowrap!important}
+  .seats{position:absolute!important;inset:45px 0 0!important;z-index:8!important;pointer-events:none!important}
+  .seat{position:absolute!important;width:clamp(78px,23vw,100px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;pointer-events:auto!important;text-align:center!important}
+  .seat .avatar-wrap{width:clamp(45px,12vw,58px)!important;height:clamp(45px,12vw,58px)!important}
+  .seat-card-fan{width:clamp(68px,18vw,88px)!important;height:clamp(27px,7vw,35px)!important;margin:-1px auto 1px!important}
+  .seat-card-fan .fan-card{width:clamp(19px,5.2vw,25px)!important;height:clamp(28px,7.8vw,37px)!important}
+  .seat-name{width:100%!important;max-width:100%!important;white-space:normal!important;line-height:1.08!important;font-size:9px!important;padding:3px 4px!important}
+  .seat-count{font-size:9px!important;padding:2px 7px!important;margin-top:1px!important}
+  .poke-btn{font-size:8px!important;padding:1px 5px!important;margin-top:1px!important}
+  .seat.p1{top:2%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important}
+  .seat.p2{top:37%!important;right:0!important;left:auto!important;bottom:auto!important;transform:none!important}
+  .seat.p3{bottom:30%!important;left:50%!important;right:auto!important;top:auto!important;transform:translateX(-50%)!important}
+  .seat.p4{top:37%!important;left:0!important;right:auto!important;bottom:auto!important;transform:none!important}
+  .seat.p5{top:15%!important;right:2%!important;left:auto!important;bottom:auto!important}
+  .seat.p6{top:15%!important;left:2%!important;right:auto!important;bottom:auto!important}
+  .seats[data-count="2"] .seat.p1{top:3%!important;left:50%!important;transform:translateX(-50%)!important}
+  .seats[data-count="2"] .seat.p2{top:auto!important;bottom:31%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+  .seats[data-count="3"] .seat.p1{top:3%!important;left:50%!important;transform:translateX(-50%)!important}
+  .seats[data-count="3"] .seat.p2{top:38%!important;right:1%!important;left:auto!important}
+  .seats[data-count="3"] .seat.p3{bottom:30%!important;left:50%!important;right:auto!important;top:auto!important;transform:translateX(-50%)!important}
+  .seats[data-count="4"] .seat.p1{top:3%!important;left:50%!important;transform:translateX(-50%)!important}
+  .seats[data-count="4"] .seat.p2{top:38%!important;right:0!important;left:auto!important}
+  .seats[data-count="4"] .seat.p3{bottom:30%!important;left:50%!important;right:auto!important;top:auto!important;transform:translateX(-50%)!important}
+  .seats[data-count="4"] .seat.p4{top:38%!important;left:0!important;right:auto!important}
+  .seats[data-count="5"] .seat.p1{top:2%!important;left:50%!important;transform:translateX(-50%)!important}
+  .seats[data-count="5"] .seat.p2{top:19%!important;right:0!important;left:auto!important}
+  .seats[data-count="5"] .seat.p3{bottom:30%!important;right:2%!important;left:auto!important;top:auto!important}
+  .seats[data-count="5"] .seat.p4{bottom:30%!important;left:2%!important;right:auto!important;top:auto!important}
+  .seats[data-count="5"] .seat.p5{top:19%!important;left:0!important;right:auto!important}
+  .seats[data-count="6"] .seat.p1{top:2%!important;left:3%!important;right:auto!important}
+  .seats[data-count="6"] .seat.p2{top:2%!important;right:3%!important;left:auto!important}
+  .seats[data-count="6"] .seat.p3{top:39%!important;right:0!important;left:auto!important}
+  .seats[data-count="6"] .seat.p4{bottom:30%!important;right:0!important;left:auto!important;top:auto!important}
+  .seats[data-count="6"] .seat.p5{bottom:30%!important;left:0!important;right:auto!important;top:auto!important}
+  .seats[data-count="6"] .seat.p6{top:39%!important;left:0!important;right:auto!important}
+  .table-area{position:absolute!important;left:50%!important;right:auto!important;top:31%!important;transform:translateX(-50%)!important;width:min(55vw,270px)!important;height:min(55vw,270px)!important;min-height:0!important;aspect-ratio:1!important;margin:0!important;border-radius:50%!important;border-width:8px!important;z-index:2!important}
+  .table-center{gap:5px!important;padding:18px 4px 0!important}
+  .table-slogan{top:7%!important;font-size:9px!important}
+  .table-center>.piles .playing-card,.table-center>.piles .deck-card{width:40px!important;height:60px!important}
+  .piles{gap:8px!important}
+  .table-area .table-food{width:20%!important;height:22%!important;top:70%!important}
+  .my-area{position:absolute!important;left:5px!important;right:5px!important;bottom:7px!important;top:auto!important;width:auto!important;margin:0!important;z-index:15!important;padding:0 0 3px!important;background:linear-gradient(180deg,transparent,#680d24aa 18%)!important}
+  .my-title{font-size:11px!important;margin:0 4px 3px!important}
+  .hand-wrap{padding:4px 1px 6px!important}
+  .hand{justify-content:center!important;gap:3px!important;padding:0 3px!important}
+  .hand-card{width:clamp(37px,9.5vw,56px)!important;height:clamp(58px,15vw,86px)!important;margin-left:-7px!important}
+  .controls{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin-top:3px!important}
+  .controls .action{font-size:9px!important;padding:8px 1px!important;min-width:0!important}
+  .direction-arrows{z-index:3!important}
+}
+@media(max-width:380px) and (orientation:portrait){
+ .table-area{width:54vw!important;height:54vw!important}
+ .seat{width:76px!important}
+ .seat .avatar-wrap{width:42px!important;height:42px!important}
+ .seat-card-fan{width:65px!important;height:25px!important}
+ .seat-card-fan .fan-card{width:18px!important;height:27px!important}
+ .seat-name{font-size:8px!important}
+ .hand-card{width:36px!important;height:56px!important}
+}
