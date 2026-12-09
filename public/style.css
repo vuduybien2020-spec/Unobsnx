@@ -679,3 +679,27 @@ body{background:#650d20 url('/assets/tet-background-clean.png') center top/cover
 .reaction-arrival{position:fixed!important;z-index:10031!important;pointer-events:none!important;display:grid!important;place-items:center!important;width:70px!important;height:70px!important;font-size:64px!important;line-height:1!important;filter:drop-shadow(0 5px 9px #26000b99);animation:reaction-arrival-pop .35s ease-out both}
 @keyframes reaction-arrival-pop{0%{opacity:0;transform:scale(.35)}65%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
 @media(max-width:380px){.emoji-wheel{height:56px!important;padding:5px!important}.emoji-choice{width:41px!important;height:41px!important;flex-basis:41px!important;font-size:24px!important}}
+
+
+/* V45 — compact phone layout: larger player portraits/cards and quick chat at the bottom */
+.direction-arrows{display:none!important}
+@media(max-width:700px) and (orientation:portrait){
+ .seat .avatar-wrap{width:clamp(64px,17vw,76px)!important;height:clamp(64px,17vw,76px)!important}
+ .seat{width:clamp(82px,23vw,100px)!important}
+ .seat .seat-name{font-size:9px!important;padding:2px 4px!important;max-width:100%!important}
+ .seat-card-fan{margin-top:-1px!important}
+ .hand-wrap{overflow-x:auto!important;scrollbar-width:thin!important}
+ .hand{justify-content:flex-start!important;min-width:max-content!important;gap:5px!important;padding:2px 8px 7px!important}
+ .hand-card{width:clamp(47px,12vw,64px)!important;height:clamp(72px,18vw,98px)!important;margin-left:-4px!important}
+ .hand-card:first-child{margin-left:0!important}
+ .quick-chat-bottom{display:flex!important;gap:5px!important;overflow-x:auto!important;white-space:nowrap!important;padding:4px 2px 3px!important;margin-top:3px!important;scrollbar-width:none!important}
+ .quick-chat-bottom::-webkit-scrollbar{display:none}
+ .quick-chat-bottom button{flex:0 0 auto!important;border:1px solid #f4d16b!important;border-radius:16px!important;background:linear-gradient(145deg,#fff0b5,#e9ad3d)!important;color:#65152a!important;font-size:9px!important;font-weight:800!important;padding:5px 8px!important;box-shadow:0 2px 0 #8c4b1d!important}
+ #chatPanel .quick-chat{display:none!important}
+ .my-area{bottom:4px!important}
+}
+@media(max-width:380px) and (orientation:portrait){
+ .seat .avatar-wrap{width:60px!important;height:60px!important}
+ .hand-card{width:45px!important;height:68px!important}
+ .quick-chat-bottom button{font-size:8px!important;padding:4px 7px!important}
+}
