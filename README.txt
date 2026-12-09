@@ -1,14 +1,18 @@
-UNO TET - PATCH LOI KHACH BAM VAO PHONG BI QUAY VONG
+UNO TET 2027 - PATCH LUAT CHONG BAI
 
-Chi thay 2 file:
-1) server.js (thu muc goc du an)
-2) public/app.js (thu muc public)
+Thay the dung 4 file:
+- server.js -> thu muc goc du an
+- public/index.html -> thu muc public
+- public/app.js -> thu muc public
+- public/style.css -> thu muc public
 
-Sua:
-- Khong de truy van diem thang PostgreSQL chan qua trinh khach vao phong.
-- Khach duoc xac nhan vao phong truoc; diem thang duoc nap nen sau.
-- Neu ket noi mat/cho lau, giao dien thong bao va cho phep thu lai.
-- Socket.IO tu ket noi lai khi mang chap chon.
+Giu nguyen toan bo thu muc public/assets va cac file khac.
 
-Giu nguyen cac file va thu muc tai nguyen khac. Ghi de dung duong dan, commit/push de Railway deploy lai.
-Luu y: Patch nay xu ly truong hop truy van diem PostgreSQL lam cham join va xu ly ket noi client. Neu Railway chay nhieu replicas, rooms Map van khong dong bo giua cac replicas; can dung 1 replica hoac bo sung Redis/adaptor va luu trang thai phong.
+Luat chong:
+- +2 chi chong +2, cong don so la phat.
+- +4 chi chong +4, cong don so la phat.
+- Khong duoc chong +2 voi +4 hoac nguoc lai.
+- Nguoi den luot co the chong dung loai la phat hoac rut tong so la va mat luot.
+- +4 chua bi chong van co the bi thach thuc; khi da co +4 chong len, khong hien thi nut thach thuc.
+
+Da kiem tra cu phap Node.js va kiem tra ZIP. Chua test multiplayer thuc te tren Railway.
