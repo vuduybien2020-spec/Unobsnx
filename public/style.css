@@ -1219,55 +1219,42 @@ body::before, body::after{
 @media(prefers-reduced-motion:reduce){.uno-celebration-text,.uno-spark,.uno-celebration,.seat .bubble:not(.hidden),.my-chat-bubble:not(.hidden){animation:none!important}}
 
 
-/* V68: Move Tet snack plate, banh chung and slogan OUTSIDE the green UNO table. */
+/* V69: approved Tet decor positions + isolated transparent ribbon artwork. */
 #game .tet-outside-decor{
-  position:absolute!important;
-  left:0!important;right:0!important;
-  top:calc(19% + 57% + 8px)!important;
-  height:112px!important;
-  z-index:6!important;
-  pointer-events:none!important;
+  position:absolute!important;inset:0!important;
+  height:100%!important;width:100%!important;
+  z-index:6!important;pointer-events:none!important;
 }
 #game .tet-outside-decor .outside-food{
   position:absolute!important;
-  top:0!important;
-  width:clamp(72px,11vw,128px)!important;
-  height:76px!important;
+  top:clamp(155px,23vh,270px)!important;
+  width:clamp(76px,17vw,150px)!important;
+  height:clamp(62px,13vh,112px)!important;
   object-fit:contain!important;
   filter:drop-shadow(0 5px 7px #16030a99)!important;
 }
-#game .tet-outside-decor .food-left{left:5%!important;right:auto!important}
-#game .tet-outside-decor .food-right{right:5%!important;left:auto!important}
-#game .tet-outside-decor .outside-slogan{
-  position:absolute!important;top:76px!important;left:50%!important;
-  transform:translateX(-50%)!important;
-  width:max-content!important;max-width:84vw!important;
-  padding:5px 18px!important;border:2px solid #f7cf62!important;
-  border-radius:22px!important;
-  background:linear-gradient(100deg,#8c172b,#c42c35,#8c172b)!important;
-  color:#ffe879!important;font-weight:1000!important;
-  font-size:clamp(12px,2.6vw,19px)!important;
-  line-height:1.15!important;text-align:center!important;white-space:nowrap!important;
-  text-shadow:0 2px 3px #51200a,0 0 8px #ffe36b!important;
-  box-shadow:0 4px 12px #21030b99,inset 0 0 0 2px #f5a83e!important;
+#game .tet-outside-decor .food-left{left:4%!important;right:auto!important}
+#game .tet-outside-decor .food-right{right:4%!important;left:auto!important}
+#game .tet-outside-decor .outside-ribbon{
+  position:absolute!important;left:50%!important;
+  top:69vh!important;transform:translateX(-50%)!important;
+  display:block!important;width:min(96vw,760px)!important;
+  height:auto!important;max-height:15vh!important;object-fit:contain!important;
+  filter:drop-shadow(0 5px 12px #21030bcc)!important;
 }
 @media(max-width:700px) and (orientation:portrait){
-  #game .tet-outside-decor{
-    top:calc(29% + min(57vw,260px) + 8px)!important;
-    height:96px!important;
-  }
   #game .tet-outside-decor .outside-food{
-    width:clamp(66px,20vw,96px)!important;height:62px!important;top:0!important;
+    top:clamp(145px,22vh,225px)!important;
+    width:clamp(70px,20vw,108px)!important;
+    height:clamp(58px,11vh,88px)!important;
   }
   #game .tet-outside-decor .food-left{left:2%!important}
   #game .tet-outside-decor .food-right{right:2%!important}
-  #game .tet-outside-decor .outside-slogan{
-    top:59px!important;font-size:clamp(10px,2.8vw,14px)!important;
-    padding:4px 12px!important;max-width:76vw!important;
+  #game .tet-outside-decor .outside-ribbon{
+    top:69vh!important;width:98vw!important;max-height:13vh!important;
   }
 }
-@media(max-width:380px) and (orientation:portrait){
-  #game .tet-outside-decor{top:calc(29% + 55vw + 8px)!important}
-  #game .tet-outside-decor .outside-food{width:64px!important;height:56px!important}
-  #game .tet-outside-decor .outside-slogan{top:53px!important;font-size:10px!important}
+@media(max-height:720px) and (orientation:portrait){
+  #game .tet-outside-decor .outside-food{top:20vh!important}
+  #game .tet-outside-decor .outside-ribbon{top:67vh!important}
 }
