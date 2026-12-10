@@ -1118,3 +1118,52 @@ body::before, body::after{
 @media screen and (max-width:390px) and (orientation:portrait){
   #game > .table-area{width:68vw!important}
 }
+
+/* V59 — final portrait composition: safe toolbar, balanced table and dedicated start control */
+@media screen and (max-width:700px) and (orientation:portrait){
+  html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important;}
+  body{background-color:#710d20!important;background-image:url('/assets/tet-background-v48.webp')!important;background-position:center center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;background-attachment:fixed!important;}
+  #game.game{position:relative!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;margin:0!important;padding:0!important;}
+  #game .game-heading{position:absolute!important;top:7px!important;left:9px!important;right:9px!important;height:48px!important;overflow:visible!important;z-index:50!important;}
+  #game .head-tools{height:48px!important;overflow:visible!important;align-items:center!important;gap:clamp(3px,1vw,6px)!important;}
+  #game .home-tools-stack{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:3px!important;flex:0 0 39px!important;width:39px!important;height:auto!important;overflow:visible!important;transform:none!important;}
+  #game .home-tools-stack .home-tool{display:grid!important;width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important;font-size:22px!important;}
+  #game .home-tools-stack .fireworks-tool{display:grid!important;width:34px!important;height:34px!important;min-width:34px!important;flex:0 0 34px!important;font-size:19px!important;}
+  #game .icon-tool,#game .online-pill{flex:0 0 clamp(31px,8.5vw,37px)!important;width:clamp(31px,8.5vw,37px)!important;min-width:clamp(31px,8.5vw,37px)!important;height:36px!important;padding:0!important;font-size:clamp(15px,4.3vw,19px)!important;}
+  #game .online-pill{width:auto!important;min-width:50px!important;flex:0 0 auto!important;padding:0 7px!important;font-size:11px!important;}
+  #game .room-code-mini{max-width:58px!important;min-width:0!important;font-size:9px!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+  #game .seats{position:absolute!important;top:82px!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:auto!important;overflow:visible!important;z-index:12!important;}
+  #game .seats .seat,#game .seats .seat-empty{width:clamp(76px,21vw,112px)!important;max-width:112px!important;min-height:0!important;}
+  #game .seats .seat .avatar-wrap{width:clamp(54px,15vw,72px)!important;height:clamp(54px,15vw,72px)!important;margin:0 auto!important;}
+  #game .seats .seat .seat-name{max-width:100%!important;font-size:clamp(9px,2.7vw,12px)!important;line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;}
+  #game .seats .seat .seat-count{font-size:clamp(10px,2.8vw,13px)!important;white-space:nowrap!important;}
+  #game .seats .seat-empty{min-height:70px!important;padding:8px 4px!important;gap:2px!important;font-size:clamp(10px,2.8vw,12px)!important;}
+  #game .seats .seat.p1,#game .seats .seat-empty.p1{top:1%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;}
+  #game .seats .seat.p2,#game .seats .seat-empty.p2{top:21%!important;left:1%!important;right:auto!important;bottom:auto!important;transform:none!important;}
+  #game .seats .seat.p3,#game .seats .seat-empty.p3{top:21%!important;right:1%!important;left:auto!important;bottom:auto!important;transform:none!important;}
+  #game .seats .seat.p4,#game .seats .seat-empty.p4{top:54%!important;left:0!important;right:auto!important;bottom:auto!important;transform:none!important;}
+  #game .seats .seat.p5,#game .seats .seat-empty.p5{top:54%!important;right:0!important;left:auto!important;bottom:auto!important;transform:none!important;}
+  #game .seats .seat.p6,#game .seats .seat-empty.p6{top:auto!important;bottom:27%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;}
+  #game > .table-area{position:absolute!important;left:50%!important;right:auto!important;top:43%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(58vw,300px)!important;height:auto!important;aspect-ratio:1/1!important;min-width:0!important;min-height:0!important;max-width:300px!important;max-height:300px!important;margin:0!important;border-radius:50%!important;overflow:hidden!important;z-index:6!important;}
+  #game .table-center{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:clamp(4px,.9vh,8px)!important;padding:15% 5% 16%!important;}
+  #game .table-slogan{top:9%!important;left:50%!important;max-width:88%!important;white-space:nowrap!important;font-size:clamp(10px,2.8vw,13px)!important;}
+  #game .table-center .piles{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(9px,3vw,16px)!important;}
+  #game .table-center .deck-card,#game .table-center .playing-card{width:clamp(40px,12vw,56px)!important;height:clamp(60px,18vw,84px)!important;flex:0 0 auto!important;}
+  #game .turn-pill{font-size:clamp(10px,2.8vw,13px)!important;padding:4px 9px!important;max-width:88%!important;}
+  #game .notice{width:90%!important;max-width:90%!important;min-height:1em!important;max-height:2.3em!important;font-size:clamp(8px,2.2vw,10px)!important;line-height:1.12!important;text-align:center!important;}
+  #game .table-food{width:17%!important;height:17%!important;top:72%!important;z-index:3!important;}
+  #game .start-game{position:absolute!important;left:50%!important;right:auto!important;bottom:7%!important;transform:translateX(-50%)!important;width:82%!important;min-width:0!important;max-width:245px!important;margin:0!important;padding:7px 5px!important;font-size:clamp(9px,2.6vw,12px)!important;line-height:1.1!important;white-space:normal!important;z-index:8!important;}
+  #game .my-area{position:absolute!important;left:8px!important;right:8px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 7px)!important;width:auto!important;margin:0!important;padding:0!important;z-index:30!important;}
+  #game .my-title{font-size:clamp(11px,2.9vw,14px)!important;}
+  #game .hand-wrap{max-height:clamp(74px,17vh,130px)!important;overflow-x:auto!important;overflow-y:visible!important;}
+  #game .hand{min-width:max-content!important;justify-content:flex-start!important;}
+  #game .controls{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;width:100%!important;}
+  #game .controls .action{min-width:0!important;min-height:42px!important;padding:6px 1px!important;font-size:clamp(8px,2.35vw,11px)!important;white-space:nowrap!important;}
+  #game .quick-chat.sample-quick-chat{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;margin:5px 0 0!important;padding:5px 4px!important;}
+  #game .quick-chat.sample-quick-chat button{flex:0 0 auto!important;padding:7px 9px!important;font-size:clamp(9px,2.4vw,11px)!important;white-space:nowrap!important;}
+  #game .chat-fab{right:8px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 116px)!important;z-index:40!important;}
+}
+@media screen and (max-width:390px) and (orientation:portrait){
+  #game > .table-area{width:56vw!important;}
+  #game .seats .seat,#game .seats .seat-empty{width:clamp(72px,20vw,92px)!important;}
+}
