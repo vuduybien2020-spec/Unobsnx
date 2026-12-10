@@ -1169,3 +1169,36 @@ body::before, body::after{
 }
 
 .series-round-options,.rps-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}.series-round-options button,.rps-options button{border:2px solid #d8a348;border-radius:13px;padding:12px 5px;background:linear-gradient(#fff8e5,#f3d58f);color:#64152a;font-weight:900}.rps-options{grid-template-columns:repeat(3,minmax(0,1fr))}.rps-options button{font-size:30px;display:grid;gap:5px;place-items:center}.rps-options button span{font-size:12px}.rps-options button.selected{outline:3px solid #7a1830;background:#f7cf65}.series-round-options button:active,.rps-options button:active{transform:translateY(1px)}#seriesSetupModal label{display:block;text-align:left;font-weight:800;margin:12px 0 5px}#customRounds{width:100%;padding:12px;border:2px solid #d9a84c;border-radius:12px;background:#fff9e8;color:#40101c}
+
+
+/* V61 bug fixes: true full-screen leaderboard layer and always-visible turn countdown. */
+.modal{position:fixed!important;inset:0!important;z-index:10050!important;display:grid!important;place-items:center!important}
+#leaderModal,#seriesSetupModal,#rpsModal,#seriesResultModal,#qrModal,#colorModal,#resultModal{position:fixed!important;inset:0!important;z-index:10050!important}
+#turnTimer.seat-turn-timer,#turnTimer.self-turn-timer{display:block!important;visibility:visible!important;opacity:1!important;min-height:30px!important;line-height:1.25!important;text-align:center!important;white-space:nowrap!important;pointer-events:none!important}
+#turnTimer.self-turn-timer{z-index:10040!important}
+#turnTimer.seat-turn-timer{z-index:10040!important}
+.poke-flyer{position:fixed!important;width:50px!important;height:50px!important;object-fit:contain!important;border-radius:50%!important;z-index:10035!important;pointer-events:none!important;filter:drop-shadow(0 4px 8px #0009)}
+.seat.is-poked .avatar-wrap{animation:uno-poke-shake .72s ease both!important}
+@keyframes uno-poke-shake{0%,100%{transform:translateX(0) scale(1)}15%{transform:translateX(-7px) rotate(-8deg) scale(1.08)}30%{transform:translateX(7px) rotate(8deg)}45%{transform:translateX(-5px) rotate(-5deg)}60%{transform:translateX(5px) rotate(5deg)}75%{transform:translateX(-2px)} }
+/* V61 mobile controls and arrow tangent orientation. */
+#seats .seat .poke-btn{display:block!important;position:relative!important;z-index:24!important;pointer-events:auto!important}
+.direction-orbit-arrow{transform:rotate(0deg)!important}
+.direction-orbit-runner.reverse .direction-orbit-arrow{transform:rotate(180deg)!important}
+.modal.hidden{display:none!important}
+
+/* V64: countdown fixed on UNO table, persistent chat bubbles, topmost overlays */
+#turnTimer{position:relative!important;z-index:15!important;display:grid;place-items:center;min-width:58px;min-height:42px;padding:3px 13px;border:3px solid #fff0a0;border-radius:24px;background:linear-gradient(145deg,#fff27a,#e78b16 62%,#9f1724);color:#5a1020;font:1000 clamp(21px,5vw,30px)/1 'Baloo 2',sans-serif;text-shadow:0 1px #fff;box-shadow:0 0 0 3px #7a162b,0 0 18px #ffdf58;pointer-events:none}
+#turnTimer.urgent{background:linear-gradient(145deg,#ffb3a5,#ef2424 60%,#8c061b);color:#fff;animation:clockPulse .45s ease-in-out infinite alternate}
+#turnTimer.hidden{display:none!important}
+.seat .bubble:not(.hidden){white-space:pre-line;min-width:100px;max-width:min(190px,52vw);padding:7px 10px;font-size:clamp(10px,2.5vw,13px);line-height:1.25;z-index:40;display:block;animation:emojiPop .25s ease-out}
+.modal{position:fixed!important;inset:0!important;z-index:2147483000!important;display:grid!important;place-items:center!important;background:rgba(22,3,11,.88)!important;isolation:isolate!important}
+.modal.hidden{display:none!important}.modal-card{z-index:2147483001!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+@media(max-width:700px){#turnTimer{min-width:52px;min-height:38px;padding:2px 11px}.seat .bubble:not(.hidden){max-width:44vw}}
+
+/* V65: prominent poke control and recipient shake */
+.seat .poke-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;min-height:25px;padding:3px 10px!important;margin:4px auto 0!important;border:2px solid #fff0a6!important;border-radius:999px!important;background:linear-gradient(180deg,#ffe98b 0%,#f4b52e 55%,#c87819 100%)!important;color:#571126!important;font-weight:900!important;font-size:10px!important;line-height:1!important;box-shadow:0 3px 0 #793817,0 0 10px #ffd85b99!important;visibility:visible!important;opacity:1!important}
+.seat .poke-btn:disabled{opacity:.38!important;filter:grayscale(1)}
+.seat.is-poked .avatar-wrap{animation:v65-recipient-shake .82s cubic-bezier(.36,.07,.19,.97)!important;transform-origin:50% 85%}
+@keyframes v65-recipient-shake{0%,100%{transform:translateX(0) rotate(0) scale(1)}12%{transform:translateX(-7px) rotate(-12deg) scale(1.12)}25%{transform:translateX(7px) rotate(12deg) scale(1.12)}38%{transform:translateX(-6px) rotate(-9deg)}51%{transform:translateX(6px) rotate(9deg)}64%{transform:translateX(-3px) rotate(-5deg)}77%{transform:translateX(3px) rotate(5deg)}90%{transform:translateX(-1px) rotate(-2deg)}}
+.my-area.is-poked-self .my-title{animation:v65-recipient-shake .82s cubic-bezier(.36,.07,.19,.97);transform-origin:50% 50%;color:#ffe36b;text-shadow:0 0 12px #ffbf31}
+@media(max-width:700px){.seat .poke-btn{font-size:9px!important;min-height:23px;padding:3px 8px!important}}
