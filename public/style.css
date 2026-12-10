@@ -1295,3 +1295,25 @@ body::before, body::after{
   #game .tet-outside-decor .outside-food{top:43vh!important}
   #game .tet-outside-decor .outside-ribbon{top:66vh!important}
 }
+
+/* V72: approved compact ribbon position between lower player slots, above hand. */
+#game .tet-outside-decor .outside-ribbon{
+  left:50%!important;
+  top:64.5vh!important;
+  width:min(70vw,560px)!important;
+  max-height:8.5vh!important;
+  height:auto!important;
+  transform:translateX(-50%)!important;
+  object-fit:contain!important;
+  z-index:7!important;
+}
+@media(max-width:700px) and (orientation:portrait){
+  #game .tet-outside-decor .outside-ribbon{
+    top:64.5vh!important;
+    width:min(74vw,520px)!important;
+    max-height:8vh!important;
+  }
+}
+@media(max-height:720px) and (orientation:portrait){
+  #game .tet-outside-decor .outside-ribbon{top:64vh!important;max-height:8vh!important}
+}
