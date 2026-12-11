@@ -1702,3 +1702,22 @@ body::before, body::after{
 .card-flight .card-art{width:100%;height:100%;object-fit:fill;display:block;border-radius:inherit;pointer-events:none}
 .card-land-pulse{animation:cardLandPulse .38s ease-out}
 @keyframes cardLandPulse{0%{filter:brightness(1);transform:scale(1)}45%{filter:brightness(1.35) drop-shadow(0 0 12px #ffe16b);transform:scale(1.1)}100%{filter:brightness(1);transform:scale(1)}}
+
+
+/* V95: anchor goat speech directly above the running goat and counter-rotate it. */
+#game .dragon-orbit .goat-chat-bubble{
+  left:50%!important;top:-2%!important;
+  transform:translate(-50%,-112%) rotate(0deg)!important;
+  transform-origin:50% 100%!important;
+  animation:goat-bubble-counter 22s linear infinite!important;
+  will-change:rotate;
+}
+#game .dragon-orbit .goat-chat-bubble.goat-chat-pop{
+  animation:goat-chat-pop .24s cubic-bezier(.2,.9,.25,1.25) both,goat-bubble-counter 22s linear infinite!important;
+}
+#game .dragon-orbit.reverse .goat-chat-bubble{
+  animation:goat-bubble-counter-reverse 22s linear infinite!important;
+}
+#game .dragon-orbit.reverse .goat-chat-bubble.goat-chat-pop{
+  animation:goat-chat-pop .24s cubic-bezier(.2,.9,.25,1.25) both,goat-bubble-counter-reverse 22s linear infinite!important;
+}
