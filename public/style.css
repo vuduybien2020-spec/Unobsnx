@@ -1564,3 +1564,35 @@ body::before, body::after{
   filter:drop-shadow(0 0 5px #ffb52b) drop-shadow(0 0 9px #f43)!important;
   pointer-events:none!important;user-select:none!important;
 }
+
+
+/* V85: seat the dragon sprite tangent to the inner circular rim of the UNO table. */
+#game .table-area{
+  position:relative!important;
+  overflow:hidden!important;
+  border-radius:50%!important;
+}
+#game .dragon-orbit{
+  position:absolute!important;
+  inset:5.2%!important;
+  width:auto!important;height:auto!important;
+  border-radius:50%!important;
+  animation:dragon-orbit-spin 20s linear infinite!important;
+  transform-origin:50% 50%!important;
+  pointer-events:none!important;
+  z-index:18!important;
+}
+#game .dragon-orbit.reverse{animation-direction:reverse!important;}
+#game .dragon-orbit-sprite{
+  position:absolute!important;
+  left:50%!important;top:0!important;
+  width:25%!important;height:auto!important;
+  max-width:none!important;
+  display:block!important;
+  object-fit:contain!important;
+  /* Turn the dragon along the tangent, not across the table. */
+  transform:translate(-50%,-50%) rotate(90deg)!important;
+  transform-origin:50% 50%!important;
+  filter:drop-shadow(0 0 5px #ffb52b) drop-shadow(0 0 9px #f43)!important;
+  pointer-events:none!important;user-select:none!important;
+}
