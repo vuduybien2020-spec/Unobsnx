@@ -1447,3 +1447,78 @@ body::before, body::after{
 #seats .seat .avatar-wrap{overflow:visible!important}
 #seats .seat .bubble:not(.hidden){display:block!important;visibility:visible!important;opacity:1!important;z-index:2147482000!important}
 .my-area .my-chat-bubble:not(.hidden){display:block!important;visibility:visible!important;opacity:1!important;z-index:2147482000!important}
+
+/* V80: final portrait seat layout. The bottom-center slot is reserved for the local player's hand area,
+   so it must never render a vacant-seat tile. */
+@media (max-width: 900px){
+  #game #seats .seat.p1,#game #seats .seat-empty.p1{top:7%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important}
+  #game #seats .seat.p2,#game #seats .seat-empty.p2{top:24%!important;left:1%!important;right:auto!important;bottom:auto!important;transform:none!important}
+  #game #seats .seat.p3,#game #seats .seat-empty.p3{top:24%!important;right:1%!important;left:auto!important;bottom:auto!important;transform:none!important}
+  #game #seats .seat.p4,#game #seats .seat-empty.p4{top:55%!important;left:1%!important;right:auto!important;bottom:auto!important;transform:none!important}
+  #game #seats .seat.p5,#game #seats .seat-empty.p5{top:55%!important;right:1%!important;left:auto!important;bottom:auto!important;transform:none!important}
+  #game #seats .seat.p6,#game #seats .seat-empty.p6{display:none!important}
+}
+
+/* V81: move Tết ribbon and food trays into the marked clear gap below the table,
+   above the player's hand/title. Keep them compact so they never cover cards or controls. */
+@media(max-width:700px) and (orientation:portrait){
+  #game .tet-outside-decor .outside-ribbon{
+    top:47vh!important;left:50%!important;width:min(62vw,430px)!important;
+    max-height:6.5vh!important;height:auto!important;transform:translateX(-50%)!important;
+    z-index:8!important;object-fit:contain!important;
+  }
+  #game .tet-outside-decor .outside-food{
+    top:48.5vh!important;width:clamp(58px,17vw,100px)!important;
+    height:clamp(48px,7.5vh,82px)!important;z-index:8!important;
+    object-fit:contain!important;
+  }
+  #game .tet-outside-decor .food-left{left:7%!important;right:auto!important;transform:translateX(0)!important}
+  #game .tet-outside-decor .food-right{right:7%!important;left:auto!important;transform:translateX(0)!important}
+}
+@media(max-height:720px) and (orientation:portrait){
+  #game .tet-outside-decor .outside-ribbon{top:46vh!important;max-height:6vh!important}
+  #game .tet-outside-decor .outside-food{top:47.5vh!important;height:6.5vh!important}
+}
+
+
+/* V82: confirmed card-count badge — digits only, bold and prominent. */
+#game .seat-count{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:48px!important;min-height:42px!important;padding:2px 13px!important;
+  margin:4px auto 1px!important;border:2px solid #f7d66f!important;
+  border-radius:24px!important;background:linear-gradient(145deg,#8b1a2c,#420818)!important;
+  color:#ffe36b!important;font-size:clamp(23px,6vw,31px)!important;
+  font-weight:1000!important;line-height:1!important;letter-spacing:.2px!important;
+  text-shadow:0 2px 2px #3a0712,0 0 8px #ffd85c88!important;
+  box-shadow:0 3px 0 #28030d,0 0 10px #f9c94c66!important;
+}
+#game .seat-count span{display:none!important}
+#game #myCount{
+  font-size:clamp(20px,5vw,27px)!important;font-weight:1000!important;
+  line-height:1!important;color:#fff1bd!important;
+}
+
+/* V82: Tết ribbon and food trays follow the approved screenshot position:
+   banner centered above the player/table; mứt left and bánh chưng right below it. */
+@media(max-width:700px) and (orientation:portrait){
+  #game .tet-outside-decor .outside-ribbon{
+    top:9.5vh!important;left:50%!important;right:auto!important;
+    width:min(66vw,470px)!important;height:auto!important;max-height:8vh!important;
+    transform:translateX(-50%)!important;object-fit:contain!important;z-index:7!important;
+  }
+  #game .tet-outside-decor .outside-food{
+    top:17vh!important;width:clamp(112px,27vw,190px)!important;
+    height:clamp(82px,14vh,132px)!important;object-fit:contain!important;
+    z-index:7!important;
+  }
+  #game .tet-outside-decor .food-left{
+    left:17%!important;right:auto!important;transform:translateX(-50%)!important;
+  }
+  #game .tet-outside-decor .food-right{
+    right:17%!important;left:auto!important;transform:translateX(50%)!important;
+  }
+}
+@media(max-width:390px) and (orientation:portrait){
+  #game .tet-outside-decor .outside-ribbon{width:68vw!important;top:9.7vh!important}
+  #game .tet-outside-decor .outside-food{width:29vw!important;height:12vh!important;top:17.5vh!important}
+}
