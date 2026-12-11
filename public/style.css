@@ -1317,3 +1317,78 @@ body::before, body::after{
 @media(max-height:720px) and (orientation:portrait){
   #game .tet-outside-decor .outside-ribbon{top:64vh!important;max-height:8vh!important}
 }
+
+/* V73: approved Tet composition, curved shared direction arrows, and seat-swap affordance. */
+#game .tet-outside-decor .outside-ribbon{
+  top:57.5vh!important;
+  left:50%!important;
+  width:min(76vw,620px)!important;
+  max-height:9.5vh!important;
+  height:auto!important;
+  transform:translateX(-50%)!important;
+  z-index:7!important;
+}
+#game .tet-outside-decor .outside-food{
+  top:63.5vh!important;
+  width:clamp(86px,27vw,190px)!important;
+  height:clamp(72px,15vh,145px)!important;
+  object-fit:contain!important;
+  z-index:7!important;
+}
+#game .tet-outside-decor .food-left{left:30%!important;right:auto!important;transform:translateX(-50%)!important}
+#game .tet-outside-decor .food-right{right:30%!important;left:auto!important;transform:translateX(50%)!important}
+.direction-flow-arrows{position:absolute!important;left:13%!important;top:27%!important;width:74%!important;height:35%!important;z-index:7!important;pointer-events:none!important;overflow:visible!important;filter:drop-shadow(0 0 5px #ffb900)}
+.direction-flow-arrows svg{display:block;width:100%;height:100%;overflow:visible}
+.direction-flow-arrows > svg > path{fill:none;stroke:#ffd43e;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#turnArrowHead);filter:drop-shadow(0 0 5px #ffdf68);animation:v73-arrow-glow 1.6s ease-in-out infinite alternate}
+.direction-flow-arrows marker path{fill:#ffe56a;stroke:#9c4d09;stroke-width:1;marker-end:none}
+@keyframes v73-arrow-glow{from{opacity:.76;stroke-width:7}to{opacity:1;stroke-width:10}}
+.seat-swap-hit{cursor:pointer!important;position:relative!important}
+.seat-swap-hit:active{filter:brightness(1.35)!important;transform:scale(.97)!important}
+.seat-swap-hit::after{content:' ↔';color:#ffe17a;font-size:.85em}
+.seat-swap-card{position:relative!important;padding:24px 20px!important}
+.seat-swap-card p{font-size:clamp(15px,4vw,18px)!important;font-weight:800!important;line-height:1.45!important}
+.seat-swap-actions{display:flex!important;gap:12px!important;align-items:center!important;justify-content:center!important;margin-top:16px!important}
+.seat-swap-actions button{flex:1!important;min-width:0!important;margin:0!important}
+.seat-swap-actions .gold-btn{padding:13px 12px!important}
+.seat-swap-x{position:absolute!important;right:10px!important;top:8px!important;border:0!important;background:transparent!important;color:#6c1830!important;font-size:23px!important;font-weight:900!important}
+@media(max-width:700px) and (orientation:portrait){
+ #game .tet-outside-decor .outside-ribbon{top:57.5vh!important;width:min(78vw,560px)!important;max-height:9vh!important}
+ #game .tet-outside-decor .outside-food{top:63.5vh!important;width:clamp(82px,28vw,130px)!important;height:clamp(68px,13vh,106px)!important}
+ #game .tet-outside-decor .food-left{left:30%!important}
+ #game .tet-outside-decor .food-right{right:30%!important}
+ .direction-flow-arrows{left:11%!important;top:27%!important;width:78%!important;height:35%!important}
+ .direction-flow-arrows path{stroke-width:8}
+}
+@media(max-height:720px) and (orientation:portrait){
+ #game .tet-outside-decor .outside-ribbon{top:57vh!important;max-height:8vh!important}
+ #game .tet-outside-decor .outside-food{top:63vh!important}
+}
+
+/* V75 — dragon replaces directional arrow; gentle Tết wind motion. */
+.direction-flow-arrows{display:none!important}
+#game .table-area{isolation:isolate}
+.dragon-orbit{position:absolute;inset:-4.5%;z-index:8;pointer-events:none;border-radius:50%;animation:dragon-orbit-spin 24s linear infinite;}
+.dragon-orbit.reverse{animation-direction:reverse}
+.dragon-orbit-glow{position:absolute;inset:0;border:2px solid transparent;border-radius:50%;box-shadow:0 0 9px 2px #ffb52b66;opacity:.65}
+.dragon-orbit-dragon{position:absolute;left:50%;top:-19px;transform:translateX(-50%) rotate(90deg);font-size:clamp(27px,5vw,43px);line-height:1;filter:drop-shadow(0 0 4px #ffdf63) drop-shadow(0 0 9px #f33);animation:dragon-undulate 1.25s ease-in-out infinite alternate;}
+@keyframes dragon-orbit-spin{to{transform:rotate(360deg)}}
+@keyframes dragon-undulate{from{translate:0 -2px;scale:1}to{translate:0 3px;scale:1.08}}
+/* Decorative lanterns and blossom branches sway softly without intercepting taps. */
+#game::before,#game::after{position:fixed;top:7vh;z-index:1;pointer-events:none;font-size:clamp(30px,6vw,62px);line-height:1.15;filter:drop-shadow(0 3px 5px #3b0614);transform-origin:50% 0;animation:tet-branch-sway 4.8s ease-in-out infinite;white-space:pre;}
+#game::before{content:'🏮\A 🌼🌼';left:1.5vw;}
+#game::after{content:'🏮\A 🌸🌸';right:1.5vw;animation-delay:-2.4s;}
+@keyframes tet-branch-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+#game .tet-outside-decor .outside-food,#game .tet-outside-decor .outside-ribbon{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.dragon-orbit,.dragon-orbit-dragon,#game::before,#game::after{animation:none!important}}
+.tet-petal-layer{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.tet-petal-layer i{position:absolute;left:calc((var(--i)*13 + 4)*1%);top:-7vh;font-style:normal;font-size:clamp(12px,2.4vw,22px);opacity:.8;animation:tet-petal-drift calc(9s + var(--i)*.8s) linear infinite;animation-delay:calc(var(--i)*-1.7s);}
+@keyframes tet-petal-drift{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}50%{transform:translate3d(34px,52vh,0) rotate(180deg)}100%{transform:translate3d(-20px,110vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tet-petal-layer{display:none!important}}
+
+/* V76: left column = UNO/Catch UNO; right column = Draw/Skip. */
+.my-area .my-chat-bubble{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);z-index:12;background:#fff9e9;color:#32121a;border:2px solid #e2b65b;border-radius:14px;padding:8px 12px;min-width:100px;max-width:min(260px,80vw);font-size:13px;font-weight:900;text-align:center;box-shadow:0 4px 12px #17030a;white-space:normal}
+.controls{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"uno draw" "catch pass"!important;gap:7px!important;max-width:620px;margin-left:auto;margin-right:auto}
+.controls #uno{grid-area:uno}.controls #catch{grid-area:catch}.controls #draw{grid-area:draw}.controls #pass{grid-area:pass}
+@media(max-width:700px){.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"uno draw" "catch pass"!important;gap:5px!important}.controls .action{font-size:clamp(9px,2.8vw,12px)!important;padding:8px 5px!important;min-width:0!important}}
+
+.controls #wild4Accept{grid-area:draw}
