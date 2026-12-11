@@ -1795,3 +1795,23 @@ body::before, body::after{
   z-index:2147483600!important;pointer-events:none!important;
   animation:none!important;
 }
+
+
+/* V108: seat positions follow the same clockwise order as server seatIndex/turnOrder.
+   From each player's view, the local player is at the bottom; the next clockwise
+   seats are lower-left, upper-left, top, upper-right, lower-right. */
+#seats .seat.p1,#seats .seat-empty.p1{left:2%!important;right:auto!important;top:auto!important;bottom:25%!important;transform:none!important}
+#seats .seat.p2,#seats .seat-empty.p2{left:3%!important;right:auto!important;top:17%!important;bottom:auto!important;transform:none!important}
+#seats .seat.p3,#seats .seat-empty.p3{left:50%!important;right:auto!important;top:1%!important;bottom:auto!important;transform:translateX(-50%)!important}
+#seats .seat.p4,#seats .seat-empty.p4{left:auto!important;right:3%!important;top:17%!important;bottom:auto!important;transform:none!important}
+#seats .seat.p5,#seats .seat-empty.p5{left:auto!important;right:2%!important;top:auto!important;bottom:25%!important;transform:none!important}
+#seats .seat.p6,#seats .seat-empty.p6{display:none!important}
+#game .dragon-orbit .seat-order-arrow{position:absolute!important;left:50%!important;top:-16px!important;z-index:12!important;display:grid!important;place-items:center!important;width:30px!important;height:30px!important;margin-left:-15px!important;border:2px solid #fff0a0!important;border-radius:50%!important;background:radial-gradient(circle,#ffdf66,#b86a13)!important;color:#641326!important;font:1000 22px/1 system-ui,sans-serif!important;text-shadow:0 1px 0 #fff!important;box-shadow:0 0 9px #ffd54a,0 0 18px #ffb52b!important;transform:rotate(0deg)!important}
+#game .dragon-orbit.reverse .seat-order-arrow{transform:rotate(180deg)!important}
+@media(max-width:700px) and (orientation:portrait){
+ #seats .seat.p1,#seats .seat-empty.p1{left:0!important;right:auto!important;top:auto!important;bottom:25%!important;transform:none!important}
+ #seats .seat.p2,#seats .seat-empty.p2{left:1%!important;right:auto!important;top:18%!important;bottom:auto!important;transform:none!important}
+ #seats .seat.p3,#seats .seat-empty.p3{left:50%!important;right:auto!important;top:1%!important;bottom:auto!important;transform:translateX(-50%)!important}
+ #seats .seat.p4,#seats .seat-empty.p4{left:auto!important;right:1%!important;top:18%!important;bottom:auto!important;transform:none!important}
+ #seats .seat.p5,#seats .seat-empty.p5{left:auto!important;right:0!important;top:auto!important;bottom:25%!important;transform:none!important}
+}

@@ -67,8 +67,8 @@ function renderHand(){
  const canPlay=!!room&&room.status==='playing'&&room.currentPlayerId===me;
  $('draw').disabled=!canPlay||!!room?.pendingDraw||!!mine?.drawnId;
  $('pass').disabled=!canPlay||!mine?.hasDrawn||!!room?.pendingDraw;
- $('uno').disabled=hand.length!==1;
- $('catch').disabled=!(room?.players||[]).some(p=>p.id!==me&&p.count===1&&!p.saidUno&&Number(p.unoCatchableAt||0)>0&&Date.now()>=Number(p.unoCatchableAt||0)&&Number(room.turnNumber||0)<=Number(p.unoCatchableUntil||0));
+ $('uno').disabled=hand.length!==1||!Number(mine?.unoCatchableAt||0)||Number(room?.turnNumber||0)>Number(mine?.unoCatchableUntil||0);
+ $('catch').disabled=!(room?.status==='playing'&&(room?.players||[]).some(p=>p.id!==me&&p.count===1&&!p.saidUno&&Number(p.unoCatchableAt||0)>0&&Date.now()>=Number(p.unoCatchableAt||0)&&Number(room.turnNumber||0)<=Number(p.unoCatchableUntil||0)));
 }
 function playHandCard(card){
  if(!room||room.status!=='playing'||room.currentPlayerId!==me)return toast('Chưa đến lượt bạn.');
@@ -81,17 +81,27 @@ function playHandCard(card){
 document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{if(!pendingWild)return;socket.emit('card:play',{cardId:pendingWild.id,color:b.dataset.color});pendingWild=null;$('colorModal').classList.add('hidden')}));
 $('cancelColor').onclick=()=>{pendingWild=null;$('colorModal').classList.add('hidden')};
 $('draw').onclick=()=>socket.emit('card:draw');$('drawPile').onclick=()=>$('draw').click();$('pass').onclick=()=>socket.emit('turn:pass');$('wild4Accept').onclick=()=>socket.emit('wild4:accept');$('uno').onclick=()=>socket.emit('uno:call');
-$('catch').onclick=()=>{const target=room?.players?.find(p=>p.id!==me&&p.count===1&&!p.saidUno&&Number(p.unoCatchableAt||0)>0&&Date.now()>=Number(p.unoCatchableAt||0)&&Number(room.turnNumber||0)<=Number(p.unoCatchableUntil||0));if(target)socket.emit('uno:catch',{targetId:target.id});else toast('Chưa có người chơi nào có thể bắt UNO.')};
+$('catch').onclick=()=>{const target=room?.status==='playing'?room?.players?.find(p=>p.id!==me&&p.count===1&&!p.saidUno&&Number(p.unoCatchableAt||0)>0&&Date.now()>=Number(p.unoCatchableAt||0)&&Number(room.turnNumber||0)<=Number(p.unoCatchableUntil||0)):null;if(target)socket.emit('uno:catch',{targetId:target.id});else toast('Chưa có người chơi nào có thể bắt UNO.')};
 
 let previousTop=null,previousTurn=null,pendingSeatSwap=null;
+function portraitSeatLayout(){return !!(window.matchMedia&&window.matchMedia('(max-width:700px) and (orientation:portrait)').matches)}
 function visualSeatIndex(player){
  const mine=room?.players?.find(p=>p.id===me);const mySeat=Number.isInteger(mine?.seatIndex)?mine.seatIndex:0;const own=Number.isInteger(player.seatIndex)?player.seatIndex:0;
- return (own-mySeat+5+6)%6;
+ const relative=(own-mySeat+6)%6;
+ // Seat indexes increase clockwise. On portrait, p1..p5 already follow that order.
+ // On desktop, the left-middle seat (p5) is the first clockwise seat after the local player.
+ if(portraitSeatLayout())return (relative+5)%6;
+ return [5,4,0,1,2,3][relative];
 }
-function updateTurnTimer(){if(room)$('catch').disabled=!(room.players||[]).some(p=>p.id!==me&&p.count===1&&!p.saidUno&&Number(p.unoCatchableAt||0)>0&&Date.now()>=Number(p.unoCatchableAt||0));const el=$('turnTimer');if(!el)return;const deadline=Number(room?.turnDeadline||0),active=!!deadline&&room?.status==='playing'&&!!room?.currentPlayerId;el.classList.toggle('hidden',!active);if(!active){el.textContent='40s';el.classList.remove('urgent');return}const ms=deadline>Date.now()?deadline-Date.now():deadline*1000-Date.now(),seconds=Math.max(0,Math.ceil(ms/1000));el.textContent=seconds+'s';el.classList.toggle('urgent',seconds<=10);}
+function seatIndexForVisualSlot(slot,mySeat){
+ const relative=portraitSeatLayout()?((slot+1)%6):([2,3,4,5,1,0][slot]??0);
+ return (mySeat+relative)%6;
+}
+window.addEventListener('resize',()=>{if(room)renderRoom()},{passive:true});
+function updateTurnTimer(){if(room)$('catch').disabled=!(room.status==='playing'&&(room.players||[]).some(p=>p.id!==me&&p.count===1&&!p.saidUno&&Number(p.unoCatchableAt||0)>0&&Date.now()>=Number(p.unoCatchableAt||0)&&Number(room.turnNumber||0)<=Number(p.unoCatchableUntil||0)));const el=$('turnTimer');if(!el)return;const deadline=Number(room?.turnDeadline||0),active=!!deadline&&room?.status==='playing'&&!!room?.currentPlayerId;el.classList.toggle('hidden',!active);if(!active){el.textContent='40s';el.classList.remove('urgent');return}const ms=deadline>Date.now()?deadline-Date.now():deadline*1000-Date.now(),seconds=Math.max(0,Math.ceil(ms/1000));el.textContent=seconds+'s';el.classList.toggle('urgent',seconds<=10);}
 setInterval(updateTurnTimer,250);
 function renderRoom(){if(!room)return;const startButton=$('startGame');if(startButton){const canStart=isHost&&['lobby','finished'].includes(room.status);startButton.classList.toggle('hidden',!canStart);startButton.disabled=room.players.length<2;startButton.textContent=room.status==='finished'?'🎴 CHIA BÀI VÁN MỚI':'🎴 BẮT ĐẦU CHIA BÀI';}if(room.top&&previousTop&&room.top.id!==previousTop){playFx('play');goatCardReaction(room.top)}if(previousTurn&&room.currentPlayerId!==previousTurn){playFx('turn');resetGoatIdle()}previousTop=room.top?.id||null;previousTurn=room.currentPlayerId;$('online').textContent=room.players.filter(p=>p.connected).length+'/6';$('seats').dataset.count=room.players.length;$('seats').innerHTML='';
- for(let slot=0;slot<6;slot++){const owner=room.players.find(p=>visualSeatIndex(p)===slot);if(owner&&owner.id!==me){const p=owner,e=document.createElement('div');e.className='seat p'+(slot+1)+(p.host?' host-seat':'')+(p.id===room.currentPlayerId?' active':'')+(p.id===me?' my-seat':'');e.dataset.pid=p.id;e.dataset.seatIndex=p.seatIndex;e.innerHTML=`<button type="button" class="avatar-tap" data-avatar-target="${p.id}" aria-label="Tương tác với ${esc(p.name)}"><div class="avatar-wrap"><img class="avatar-img" src="/assets/zodiac-${/^(ty|suu|dan|mao|thin|ti|ngo|mui|than|dau|tuat|hoi)$/.test(p.avatarKey||'')?p.avatarKey:'ty'}.png" alt="${esc(p.name)}">${p.voiceEnabled?'<span class="voice-badge speaking" title="Đang bật micro">🎙️</span>':'<span class="voice-badge muted" title="Micro tắt">🔇</span>'}<div class="bubble hidden"></div></div></button><div class="seat-name seat-swap-hit" data-seat-swap="${p.seatIndex}" title="Bấm để đề nghị đổi chỗ">${esc(p.name)} ${p.host?'👑':''}</div><div class="seat-count seat-swap-hit" data-seat-swap="${p.seatIndex}" title="Bấm để đề nghị đổi chỗ">${p.count}</div><button type="button" class="poke-btn" data-poke="${p.id}" ${p.id===me?'disabled title="Không thể tự chọc mình"':''}>👉 CHỌC</button>`;$('seats').append(e)}else if(!owner&&slot!==5){const b=document.createElement('button');b.type='button';b.className='seat-empty p'+(slot+1);const mine=room.players.find(p=>p.id===me);const mySeat=Number.isInteger(mine?.seatIndex)?mine.seatIndex:0;b.dataset.seatIndex=String((slot+mySeat-5+6)%6);b.innerHTML='<span class="seat-empty-plus">＋</span><span>Chỗ trống</span>';b.setAttribute('aria-label','Chọn chỗ ngồi trống');b.onclick=()=>socket.emit('seat:choose',{seatIndex:Number(b.dataset.seatIndex)});$('seats').append(b)}}
+ for(let slot=0;slot<6;slot++){const owner=room.players.find(p=>visualSeatIndex(p)===slot);if(owner&&owner.id!==me){const p=owner,e=document.createElement('div');e.className='seat p'+(slot+1)+(p.host?' host-seat':'')+(p.id===room.currentPlayerId?' active':'')+(p.id===me?' my-seat':'');e.dataset.pid=p.id;e.dataset.seatIndex=p.seatIndex;e.innerHTML=`<button type="button" class="avatar-tap" data-avatar-target="${p.id}" aria-label="Tương tác với ${esc(p.name)}"><div class="avatar-wrap"><img class="avatar-img" src="/assets/zodiac-${/^(ty|suu|dan|mao|thin|ti|ngo|mui|than|dau|tuat|hoi)$/.test(p.avatarKey||'')?p.avatarKey:'ty'}.png" alt="${esc(p.name)}">${p.voiceEnabled?'<span class="voice-badge speaking" title="Đang bật micro">🎙️</span>':'<span class="voice-badge muted" title="Micro tắt">🔇</span>'}<div class="bubble hidden"></div></div></button><div class="seat-name seat-swap-hit" data-seat-swap="${p.seatIndex}" title="Bấm để đề nghị đổi chỗ">${esc(p.name)} ${p.host?'👑':''}</div><div class="seat-count seat-swap-hit" data-seat-swap="${p.seatIndex}" title="Bấm để đề nghị đổi chỗ">${p.count}</div><button type="button" class="poke-btn" data-poke="${p.id}" ${p.id===me?'disabled title="Không thể tự chọc mình"':''}>👉 CHỌC</button>`;$('seats').append(e)}else if(!owner&&slot!==5){const b=document.createElement('button');b.type='button';b.className='seat-empty p'+(slot+1);const mine=room.players.find(p=>p.id===me);const mySeat=Number.isInteger(mine?.seatIndex)?mine.seatIndex:0;b.dataset.seatIndex=String(seatIndexForVisualSlot(slot,mySeat));b.innerHTML='<span class="seat-empty-plus">＋</span><span>Chỗ trống</span>';b.setAttribute('aria-label','Chọn chỗ ngồi trống');b.onclick=()=>socket.emit('seat:choose',{seatIndex:Number(b.dataset.seatIndex)});$('seats').append(b)}}
  const timer=$('turnTimer');
  if(timer){document.querySelector('.table-center')?.append(timer);timer.classList.remove('seat-turn-timer','self-turn-timer','self-turn-slot-1','self-turn-slot-2','self-turn-slot-3','self-turn-slot-4','self-turn-slot-5','self-turn-slot-6');}
  const cur=room.players.find(p=>p.id===room.currentPlayerId);$('turnName').textContent=cur?.name||'—';updateTurnTimer();const mine=room.players.find(p=>p.id===me);if(mine)$('myName').textContent=mine.name;$('notice').textContent=room.notice||'';const canChallenge=!!room.pendingDraw&&room.pendingDraw.targetId===me;$('wild4Accept').classList.toggle('hidden',!canChallenge);$('draw').classList.toggle('hidden',canChallenge);$('wild4Accept').textContent=canChallenge?`RÚT ${room.pendingDraw.amount} LÁ`:'RÚT BÀI';if(room.top){const isWild=room.top.color==='wild'||cardKind(room.top)==='wild'||cardKind(room.top)==='draw4';const shownColor=isWild?(room.activeColor||'wild'):room.top.color;const pile=$('discardPile');pile.className='playing-card '+shownColor+' value-'+String(room.top.value).replace(/[^a-z0-9]/gi,'');if(isWild&&['red','yellow','green','blue'].includes(shownColor)){pile.dataset.chosenColor=shownColor;pile.classList.add('chosen-'+shownColor)}else{delete pile.dataset.chosenColor}putCardArt(pile,room.top,isWild?shownColor:null);pile.title=isWild&&shownColor!=='wild'?`Lá Wild đã chọn màu ${({red:'đỏ',yellow:'vàng',green:'xanh lá',blue:'xanh dương'})[shownColor]||shownColor}`:''}else $('discardPile').textContent='UNO';renderHand();restoreActiveChatBubbles();ensureTurnFlow()}
@@ -107,7 +117,7 @@ function ensureTurnFlow(){
  stopTurnFlow();orbitSignature=signature;
  if(!document.querySelector('#game .tet-petal-layer')){const petals=document.createElement('div');petals.className='tet-petal-layer';petals.setAttribute('aria-hidden','true');petals.innerHTML=Array.from({length:9},(_,i)=>`<i style="--i:${i}">${i%2?'🌸':'🌼'}</i>`).join('');document.querySelector('#game').append(petals)}
  const orbit=document.createElement('div');orbit.className='dragon-orbit '+(dir<0?'reverse':'forward');orbit.setAttribute('aria-hidden','true');
- orbit.innerHTML='<img class="goat-orbit-sprite" src="/assets/tet-goat-runner.gif" alt="Dê Tết chạy quanh mép bàn UNO" draggable="false"><div class="goat-chat-bubble hidden" aria-live="polite"></div>';
+ orbit.innerHTML='<span class="seat-order-arrow" aria-hidden="true">➤</span><img class="goat-orbit-sprite" src="/assets/tet-goat-runner.gif" alt="Dê Tết chạy quanh mép bàn UNO" draggable="false"><div class="goat-chat-bubble hidden" aria-live="polite"></div>';
  table.append(orbit);orbitNode=orbit;resetGoatIdle();
 }
 
@@ -159,77 +169,67 @@ socket.on('reaction:show',d=>{
 });
 
 socket.on('turn:handoff',d=>{if(!d?.fromId||!d?.message)return;showChatBubble({playerId:d.fromId,message:d.message})});
-socket.on('turn:handoff-clear',d=>{if(!d?.fromId)return;clearTimeout(chatBubbleTimers.get(d.fromId));chatBubbleTimers.delete(d.fromId);activeChatBubbles.delete(d.fromId);if(d.fromId===me)$('myChatBubble')?.classList.add('hidden');else [...$('seats').children].find(x=>x.dataset.pid===d.fromId)?.querySelector('.bubble')?.classList.add('hidden')});
+socket.on('turn:handoff-clear',d=>{if(!d?.fromId)return;clearPlayerChatBubble(d.fromId)});
 socket.on('player:poked',d=>{playFx('poke');const seats=[...$('seats').children],from=seats.find(x=>x.dataset.pid===d.fromId),target=seats.find(x=>x.dataset.pid===d.targetId);const source=from?.querySelector('.avatar-img'),dest=d.targetId===me?document.querySelector('.my-area .my-title'):target?.querySelector('.avatar-wrap');if(source&&dest){const a=source.getBoundingClientRect(),b=dest.getBoundingClientRect(),fly=source.cloneNode(true);fly.className='poke-flyer';fly.style.left=(a.left+a.width/2-25)+'px';fly.style.top=(a.top+a.height/2-25)+'px';document.body.append(fly);const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);const anim=fly.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.42) rotate(360deg)`,opacity:.9}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'});anim.onfinish=()=>fly.remove()}if(target){const bubble=target.querySelector('.bubble');if(bubble){bubble.textContent='👉 '+d.emoji;bubble.classList.remove('hidden');clearTimeout(bubble.timer);bubble.timer=setTimeout(()=>bubble.classList.add('hidden'),2600)}target.classList.remove('is-poked');void target.offsetWidth;target.classList.add('is-poked');setTimeout(()=>target.classList.remove('is-poked'),850)}if(d.targetId===me){const own=document.querySelector('.my-area');if(own){own.classList.remove('is-poked-self');void own.offsetWidth;own.classList.add('is-poked-self');setTimeout(()=>own.classList.remove('is-poked-self'),850)}toast(`${d.fromName} vừa chọc bạn!`)}});
 $('chatFab').onclick=()=>{$('chatPanel').classList.remove('hidden');$('chatInput').focus()};
 // V95: delegated quick-chat handling survives room/UI re-renders and prevents accidental form submission.
 document.addEventListener('click',e=>{const b=e.target.closest('.quick-chat button');if(!b)return;e.preventDefault();e.stopPropagation();const message=(b.dataset.message||b.textContent||'').trim();if(!message)return;if(!socket.connected)return toast('Mất kết nối. Đang chờ kết nối lại…');socket.emit('chat:send',{message});});
 $('chatClose').onclick=()=>$('chatPanel').classList.add('hidden');$('chatForm').onsubmit=e=>{e.preventDefault();const message=$('chatInput').value.trim();if(message){if(!socket.connected)toast('Mất kết nối. Đang chờ kết nối lại…');else socket.emit('chat:send',{message})}$('chatInput').value=''};
-// Chat bubbles are driven only by live room events. Never replay old room-state chat on unrelated updates.
-const chatBubbleTimers=new Map(),activeChatBubbles=new Map();
+// V106: one persistent chat bubble per player, positioned from the live avatar bounds.
+const chatBubbleTimers=new Map(),activeChatBubbles=new Map(),chatBubbleNodes=new Map();
+let chatBubbleRaf=0;
+function ensureChatBubbleLayer(){
+ let layer=document.getElementById('chatBubbleLayer');
+ if(!layer){layer=document.createElement('div');layer.id='chatBubbleLayer';layer.setAttribute('aria-hidden','false');layer.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:visible;';document.body.append(layer)}
+ return layer;
+}
+function chatAnchor(playerId){
+ if(playerId===me)return document.querySelector('.my-area .avatar-wrap')||document.querySelector('.my-area .my-title')||document.querySelector('.my-area');
+ const seat=[...($('seats')?.children||[])].find(x=>x.dataset.pid===playerId);
+ return seat?.querySelector('.avatar-wrap')||seat?.querySelector('.avatar-tap')||null;
+}
 function ensurePlayerChatBubble(playerId){
- let node,anchor;
- if(playerId===me){
-  node=$('myChatBubble');
-  anchor=document.querySelector('.my-area .my-title')||document.querySelector('.my-area');
-  if(!node){node=document.createElement('div');node.id='myChatBubble';node.className='bubble my-chat-bubble hidden';node.setAttribute('aria-live','polite');document.body.append(node)}
- }else{
-  const seat=[...$('seats').children].find(x=>x.dataset.pid===playerId);
-  if(!seat)return null;
-  anchor=seat.querySelector('.avatar-wrap')||seat.querySelector('.avatar-tap');
-  if(!anchor)return null;
-  node=seat.querySelector('.bubble');
-  if(!node){node=document.createElement('div');node.className='bubble hidden';node.setAttribute('aria-live','polite');document.body.append(node)}
- }
- if(!anchor)return null;
- node._chatAnchor=anchor;
+ if(!playerId)return null;
+ const layer=ensureChatBubbleLayer();let node=chatBubbleNodes.get(playerId);
+ if(!node||!node.isConnected){node=document.createElement('div');node.className='bubble player-chat-bubble hidden';node.dataset.chatPlayer=playerId;node.setAttribute('role','status');node.setAttribute('aria-live','polite');node.style.cssText='position:fixed!important;left:0;top:0;right:auto;bottom:auto;box-sizing:border-box;max-width:min(230px,calc(100vw - 20px));width:max-content;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;z-index:2147483001;pointer-events:none;transform:translate(-50%,-100%);margin:0;';layer.append(node);chatBubbleNodes.set(playerId,node)}
  return node;
 }
 function positionPlayerChatBubble(node){
- const anchor=node?._chatAnchor;
- if(!node||!anchor||!anchor.isConnected)return;
- const r=anchor.getBoundingClientRect(),gap=9,pad=10;
- const maxW=Math.min(230,window.innerWidth-2*pad);
- node.style.setProperty('position','fixed','important');
- node.style.setProperty('left',Math.max(maxW/2+pad,Math.min(window.innerWidth-maxW/2-pad,r.left+r.width/2))+'px','important');
- node.style.setProperty('max-width',maxW+'px','important');
- node.style.setProperty('width','max-content','important');
- node.style.setProperty('z-index','2147483600','important');
- node.style.setProperty('transform','translate(-50%,-100%)','important');
- node.style.setProperty('animation','none','important');
- node.style.setProperty('pointer-events','none','important');
- const h=node.getBoundingClientRect().height;
- let top=r.top-gap;
- if(top-h<pad){top=r.bottom+gap;node.style.setProperty('transform','translate(-50%,0)','important')}
- node.style.setProperty('top',Math.max(pad,Math.min(window.innerHeight-h-pad,top))+'px','important');
+ if(!node||node.classList.contains('hidden'))return;
+ const playerId=node.dataset.chatPlayer,anchor=chatAnchor(playerId);if(!anchor||!anchor.isConnected){node.classList.add('hidden');return}
+ const r=anchor.getBoundingClientRect(),vw=document.documentElement.clientWidth||innerWidth,vh=document.documentElement.clientHeight||innerHeight,pad=10,gap=9;
+ const maxW=Math.max(110,Math.min(230,vw-pad*2));node.style.maxWidth=maxW+'px';node.style.left=Math.max(pad+Math.min(maxW/2, vw/2),Math.min(vw-pad-Math.min(maxW/2,vw/2),r.left+r.width/2))+'px';
+ // Measure after width is constrained, then choose the side with enough room.
+ const h=node.getBoundingClientRect().height;let top=r.top-gap,transform='translate(-50%,-100%)';
+ if(top-h<pad){top=r.bottom+gap;transform='translate(-50%,0)'}
+ top=Math.max(pad,Math.min(vh-h-pad,top));node.style.top=top+'px';node.style.transform=transform;
+}
+function scheduleChatBubblePositioning(){
+ if(chatBubbleRaf||!activeChatBubbles.size)return;
+ const tick=()=>{chatBubbleRaf=0;for(const [id,item] of activeChatBubbles){if(item.expiresAt<=Date.now()){clearPlayerChatBubble(id);continue}const node=ensurePlayerChatBubble(id);if(node&&!node.classList.contains('hidden'))positionPlayerChatBubble(node)}if(activeChatBubbles.size)chatBubbleRaf=requestAnimationFrame(tick)};
+ chatBubbleRaf=requestAnimationFrame(tick);
 }
 function paintChatBubble(playerId,item){
- const node=ensurePlayerChatBubble(playerId);
- if(!node)return false;
- node.textContent=item.message;node.classList.remove('emoji-bubble','hidden');
- requestAnimationFrame(()=>positionPlayerChatBubble(node));
- return true;
+ const node=ensurePlayerChatBubble(playerId);if(!node)return false;
+ node.textContent=item.message;node.classList.remove('hidden','emoji-bubble');positionPlayerChatBubble(node);scheduleChatBubblePositioning();return true;
+}
+function clearPlayerChatBubble(playerId){
+ clearTimeout(chatBubbleTimers.get(playerId));chatBubbleTimers.delete(playerId);activeChatBubbles.delete(playerId);
+ const node=chatBubbleNodes.get(playerId);if(node)node.classList.add('hidden');
+ if(!activeChatBubbles.size&&chatBubbleRaf){cancelAnimationFrame(chatBubbleRaf);chatBubbleRaf=0}
 }
 function showChatBubble(d){
  if(!d?.playerId||!d.message)return;
- const expiresAt=Date.now()+7000,item={message:String(d.message).slice(0,100),expiresAt};
- activeChatBubbles.set(d.playerId,item);
- requestAnimationFrame(()=>{if(activeChatBubbles.get(d.playerId)===item)paintChatBubble(d.playerId,item)});
- clearTimeout(chatBubbleTimers.get(d.playerId));
- chatBubbleTimers.set(d.playerId,setTimeout(()=>{
-  if(activeChatBubbles.get(d.playerId)!==item)return;
-  activeChatBubbles.delete(d.playerId);
-  const node=ensurePlayerChatBubble(d.playerId);
-  node?.classList.add('hidden');
- },7000));
+ const playerId=String(d.playerId);clearTimeout(chatBubbleTimers.get(playerId));
+ const item={message:String(d.message).slice(0,100),expiresAt:Date.now()+4000};activeChatBubbles.set(playerId,item);
+ paintChatBubble(playerId,item);
+ chatBubbleTimers.set(playerId,setTimeout(()=>{if(activeChatBubbles.get(playerId)===item)clearPlayerChatBubble(playerId)},4000));
 }
-function restoreActiveChatBubbles(){
- for(const [playerId,item] of activeChatBubbles){
-  if(item.expiresAt<=Date.now()){activeChatBubbles.delete(playerId);continue}
-  paintChatBubble(playerId,item);
- }
-}
-window.addEventListener('resize',()=>{for(const playerId of activeChatBubbles.keys()){const node=ensurePlayerChatBubble(playerId);if(node&&!node.classList.contains('hidden'))positionPlayerChatBubble(node)}});
+function restoreActiveChatBubbles(){for(const [id,item] of activeChatBubbles){if(item.expiresAt<=Date.now())clearPlayerChatBubble(id);else paintChatBubble(id,item)}}
+window.addEventListener('resize',scheduleChatBubblePositioning,{passive:true});
+window.addEventListener('scroll',scheduleChatBubblePositioning,{passive:true,capture:true});
+window.visualViewport?.addEventListener('resize',scheduleChatBubblePositioning,{passive:true});
+window.visualViewport?.addEventListener('scroll',scheduleChatBubblePositioning,{passive:true});
 socket.on('chat:message',d=>{if(room){room.chat=Array.isArray(room.chat)?room.chat:[];room.chat.push(d);room.chat=room.chat.slice(-30)}addMessage(d)});
 socket.on('chat:bubble',showChatBubble);
 socket.on('player:action-chat',showChatBubble);
