@@ -1545,3 +1545,22 @@ body::before, body::after{
   pointer-events:none!important;user-select:none!important;
   filter:drop-shadow(0 0 5px #ffb32b88)!important;
 }
+
+
+/* V84: render the approved dragon as a visible transparent sprite on a true circular orbit. */
+#game .table-area{position:relative!important;overflow:hidden!important;}
+#game .dragon-orbit{
+  position:absolute!important;inset:3.2%!important;width:auto!important;height:auto!important;
+  border-radius:50%!important;animation:dragon-orbit-spin 18s linear infinite!important;
+  transform-origin:50% 50%!important;pointer-events:none!important;z-index:12!important;
+}
+#game .dragon-orbit.reverse{animation-direction:reverse!important;}
+#game .dragon-orbit-sprite{
+  position:absolute!important;left:50%!important;top:1%!important;
+  width:30%!important;height:auto!important;max-width:none!important;
+  display:block!important;object-fit:contain!important;
+  transform:translate(-50%,-48%) rotate(0deg)!important;
+  transform-origin:50% 50%!important;
+  filter:drop-shadow(0 0 5px #ffb52b) drop-shadow(0 0 9px #f43)!important;
+  pointer-events:none!important;user-select:none!important;
+}
