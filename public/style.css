@@ -1721,3 +1721,47 @@ body::before, body::after{
 #game .dragon-orbit.reverse .goat-chat-bubble.goat-chat-pop{
   animation:goat-chat-pop .24s cubic-bezier(.2,.9,.25,1.25) both,goat-bubble-counter-reverse 22s linear infinite!important;
 }
+
+/* V114: readable, scrollable chat window above every game layer. */
+#chatPanel.chat-panel{
+  position:fixed!important;
+  right:max(12px,env(safe-area-inset-right,0px))!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important;
+  z-index:2147483000!important;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  width:min(390px,calc(100vw - 24px))!important;
+  height:min( min(68vh,560px), calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 110px) )!important;
+  max-height:calc(100dvh - 100px)!important;
+  padding:12px!important;
+  overflow:hidden!important;
+  background:linear-gradient(145deg,#fff5d9,#f6dda4)!important;
+  color:#58152b!important;
+  box-shadow:0 16px 44px #17030acc,0 0 0 2px #f6d06a!important;
+}
+#chatPanel .chat-panel-head{flex:0 0 auto;margin:0!important;font-size:15px}
+#chatPanel .messages{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:8px 10px!important;
+  border:1px solid #e3bd6b;
+  border-radius:12px;
+  background:#fffaf0;
+  color:#421323;
+  font-size:13px!important;
+  line-height:1.45;
+}
+#chatPanel .message{padding:6px 2px!important;border-bottom:1px solid #f0dfbd;overflow-wrap:anywhere}
+#chatPanel #chatForm{flex:0 0 auto;display:flex;gap:7px;margin:0!important}
+#chatPanel #chatInput{min-width:0;min-height:42px;flex:1;background:#fff!important;color:#32121a!important;font-size:14px}
+#chatPanel #chatForm button{min-width:66px;font-weight:900}
+#chatFab{z-index:2147482000!important}
+@media(max-width:520px){
+  #chatPanel.chat-panel{left:10px!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important;width:auto!important;height:min(66vh,520px)!important}
+}
