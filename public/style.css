@@ -1392,3 +1392,58 @@ body::before, body::after{
 @media(max-width:700px){.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"uno draw" "catch pass"!important;gap:5px!important}.controls .action{font-size:clamp(9px,2.8vw,12px)!important;padding:8px 5px!important;min-width:0!important}}
 
 .controls #wild4Accept{grid-area:draw}
+
+
+/* V77 feedback fixes: one-row controls, clear seat orientation, visible swinging lanterns. */
+.controls{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-template-areas:"uno catch draw pass"!important;
+ gap:clamp(4px,1vw,10px)!important;
+ width:100%!important;max-width:900px!important;
+ align-items:stretch!important;
+}
+.controls #uno{grid-area:uno!important}
+.controls #catch{grid-area:catch!important}
+.controls #draw{grid-area:draw!important}
+.controls #pass{grid-area:pass!important}
+.controls #wild4Accept{grid-area:draw!important}
+.controls .action{min-width:0!important;width:100%!important;white-space:nowrap!important;padding:clamp(7px,1.3vw,12px) 3px!important;font-size:clamp(8px,1.7vw,13px)!important}
+@media(max-width:700px){
+ .controls{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-areas:"uno catch draw pass"!important;gap:4px!important}
+ .controls .action{font-size:clamp(7px,2.15vw,10px)!important;padding:8px 1px!important;letter-spacing:-.25px!important}
+}
+/* Hanging lantern props: each swings from its own cord like a real lantern. */
+#game .swing-lantern{position:absolute;top:5px;z-index:9;width:clamp(35px,7vw,66px);height:clamp(76px,13vw,112px);pointer-events:none;transform-origin:50% 0;animation:lantern-swing 2.7s ease-in-out infinite}
+#game .swing-lantern:before{content:"";position:absolute;left:50%;top:0;width:2px;height:19%;background:linear-gradient(#ffe7a0,#b67a25);transform:translateX(-50%)}
+#game .swing-lantern:after{content:"🏮";position:absolute;left:50%;top:13%;transform:translateX(-50%);font-size:clamp(34px,7vw,64px);line-height:1;filter:drop-shadow(0 4px 5px #2b020a)}
+#game .swing-lantern.left{left:2%;animation-delay:-.8s}
+#game .swing-lantern.right{right:2%;animation-delay:-2s}
+@keyframes lantern-swing{0%,100%{rotate:-9deg}50%{rotate:9deg}}
+@media(prefers-reduced-motion:reduce){#game .swing-lantern{animation:none!important}}
+
+
+/* V78: use the approved animated fire-dragon reference, not the emoji dragon. */
+#game .dragon-orbit{
+ position:absolute!important;inset:-1.5%!important;z-index:8!important;pointer-events:none!important;
+ border-radius:50%!important;overflow:visible!important;animation:none!important;
+}
+#game .dragon-approved-gif{
+ display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;
+ pointer-events:none!important;user-select:none!important;
+ -webkit-mask-image:radial-gradient(ellipse 37% 49% at 50% 54%,transparent 78%,#000 81%,#000 97%,transparent 100%)!important;
+ mask-image:radial-gradient(ellipse 37% 49% at 50% 54%,transparent 78%,#000 81%,#000 97%,transparent 100%)!important;
+ filter:drop-shadow(0 0 5px #ffb32b88)!important;
+}
+#game .dragon-orbit.reverse .dragon-approved-gif{transform:scaleX(-1)}
+/* V78: keep lanterns clearly visible and make the pendulum movement perceptible. */
+#game .swing-lantern{z-index:15!important;animation:lantern-swing-v78 2.35s ease-in-out infinite!important;transform-origin:50% 0!important}
+#game .swing-lantern.left{left:3%!important;animation-delay:-.55s!important}
+#game .swing-lantern.right{right:3%!important;animation-delay:-1.65s!important}
+#game .swing-lantern:after{font-size:clamp(42px,8vw,72px)!important}
+@keyframes lantern-swing-v78{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+/* Chat bubbles must render above avatar art and remain readable on every player's screen. */
+#seats .seat{isolation:isolate}
+#seats .seat .avatar-wrap{overflow:visible!important}
+#seats .seat .bubble:not(.hidden){display:block!important;visibility:visible!important;opacity:1!important;z-index:2147482000!important}
+.my-area .my-chat-bubble:not(.hidden){display:block!important;visibility:visible!important;opacity:1!important;z-index:2147482000!important}

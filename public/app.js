@@ -71,7 +71,7 @@ $('catch').onclick=()=>{const target=room?.players?.find(p=>p.id!==me&&p.count==
 let previousTop=null,previousTurn=null,pendingSeatSwap=null;
 function visualSeatIndex(player){
  const mine=room?.players?.find(p=>p.id===me);const mySeat=Number.isInteger(mine?.seatIndex)?mine.seatIndex:0;const own=Number.isInteger(player.seatIndex)?player.seatIndex:0;
- return (own-mySeat+5+6)%6;
+ return (own-mySeat+3+6)%6;
 }
 function updateTurnTimer(){if(room)$('catch').disabled=!(room.players||[]).some(p=>p.id!==me&&p.count===1&&!p.saidUno&&Number(p.unoCatchableAt||0)>0&&Date.now()>=Number(p.unoCatchableAt||0));const el=$('turnTimer');if(!el)return;const deadline=Number(room?.turnDeadline||0),active=!!deadline&&room?.status==='playing'&&!!room?.currentPlayerId;el.classList.toggle('hidden',!active);if(!active){el.textContent='40s';el.classList.remove('urgent');return}const ms=deadline>Date.now()?deadline-Date.now():deadline*1000-Date.now(),seconds=Math.max(0,Math.ceil(ms/1000));el.textContent=seconds+'s';el.classList.toggle('urgent',seconds<=10);}
 setInterval(updateTurnTimer,250);
@@ -92,9 +92,12 @@ function ensureTurnFlow(){
  stopTurnFlow();orbitSignature=signature;
  if(!document.querySelector('#game .tet-petal-layer')){const petals=document.createElement('div');petals.className='tet-petal-layer';petals.setAttribute('aria-hidden','true');petals.innerHTML=Array.from({length:9},(_,i)=>`<i style="--i:${i}">${i%2?'🌸':'🌼'}</i>`).join('');document.querySelector('#game').append(petals)}
  const orbit=document.createElement('div');orbit.className='dragon-orbit '+(dir<0?'reverse':'forward');orbit.setAttribute('aria-hidden','true');
- orbit.innerHTML='<span class="dragon-orbit-glow"></span><span class="dragon-orbit-dragon">🐉</span>';
+ orbit.innerHTML='<img class="dragon-approved-gif" src="/assets/dragon-approved.gif" alt="Rồng lửa bay quanh bàn UNO theo mẫu đã duyệt" draggable="false">';
  table.append(orbit);orbitNode=orbit;
 }
+// V77: visible hanging lanterns with a gentle pendulum swing.
+function ensureSwingLanterns(){const game=document.querySelector('#game');if(!game)return;for(const side of ['left','right']){if(!game.querySelector('.swing-lantern.'+side)){const el=document.createElement('div');el.className='swing-lantern '+side;el.setAttribute('aria-hidden','true');game.append(el)}}}
+ensureSwingLanterns();
 const reactionChoices=['😡','😭','👍','👏','😂','❤️'];
 let openEmojiWheel=null;
 function closeEmojiWheel(){if(openEmojiWheel){openEmojiWheel.remove();openEmojiWheel=null}}
@@ -115,7 +118,35 @@ socket.on('turn:handoff-clear',d=>{if(!d?.fromId)return;clearTimeout(chatBubbleT
 socket.on('player:poked',d=>{playFx('poke');const seats=[...$('seats').children],from=seats.find(x=>x.dataset.pid===d.fromId),target=seats.find(x=>x.dataset.pid===d.targetId);const source=from?.querySelector('.avatar-img'),dest=d.targetId===me?document.querySelector('.my-area .my-title'):target?.querySelector('.avatar-wrap');if(source&&dest){const a=source.getBoundingClientRect(),b=dest.getBoundingClientRect(),fly=source.cloneNode(true);fly.className='poke-flyer';fly.style.left=(a.left+a.width/2-25)+'px';fly.style.top=(a.top+a.height/2-25)+'px';document.body.append(fly);const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);const anim=fly.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.42) rotate(360deg)`,opacity:.9}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'});anim.onfinish=()=>fly.remove()}if(target){const bubble=target.querySelector('.bubble');if(bubble){bubble.textContent='👉 '+d.emoji;bubble.classList.remove('hidden');clearTimeout(bubble.timer);bubble.timer=setTimeout(()=>bubble.classList.add('hidden'),2600)}target.classList.remove('is-poked');void target.offsetWidth;target.classList.add('is-poked');setTimeout(()=>target.classList.remove('is-poked'),850)}if(d.targetId===me){const own=document.querySelector('.my-area');if(own){own.classList.remove('is-poked-self');void own.offsetWidth;own.classList.add('is-poked-self');setTimeout(()=>own.classList.remove('is-poked-self'),850)}toast(`${d.fromName} vừa chọc bạn!`)}});
 $('chatFab').onclick=()=>{$('chatPanel').classList.remove('hidden');$('chatInput').focus()};document.querySelectorAll('.quick-chat button').forEach(b=>b.onclick=()=>socket.emit('chat:send',{message:b.textContent}));$('chatClose').onclick=()=>$('chatPanel').classList.add('hidden');$('chatForm').onsubmit=e=>{e.preventDefault();const message=$('chatInput').value.trim();if(message)socket.emit('chat:send',{message});$('chatInput').value=''};
 // Chat bubbles are driven only by live room events. Never replay old room-state chat on unrelated updates.
-const chatBubbleTimers=new Map(),activeChatBubbles=new Map();function showChatBubble(d){if(!d?.playerId||!d.message)return;const expiresAt=Date.now()+7000;activeChatBubbles.set(d.playerId,{message:d.message,expiresAt});const show=()=>{if(d.playerId===me){const own=$('myChatBubble');if(!own)return;own.textContent=d.message;own.classList.remove('hidden');return}const seat=[...$('seats').children].find(x=>x.dataset.pid===d.playerId);const bubble=seat?.querySelector('.bubble');if(bubble){bubble.textContent=d.message;bubble.classList.remove('emoji-bubble','hidden')}};show();clearTimeout(chatBubbleTimers.get(d.playerId));chatBubbleTimers.set(d.playerId,setTimeout(()=>{const current=activeChatBubbles.get(d.playerId);if(current?.expiresAt===expiresAt){activeChatBubbles.delete(d.playerId);if(d.playerId===me)$('myChatBubble')?.classList.add('hidden');else [...$('seats').children].find(x=>x.dataset.pid===d.playerId)?.querySelector('.bubble')?.classList.add('hidden')}},7000))}function restoreActiveChatBubbles(){for(const [playerId,item] of activeChatBubbles){if(item.expiresAt<=Date.now()){activeChatBubbles.delete(playerId);continue}const node=playerId===me?$('myChatBubble'):[...$('seats').children].find(x=>x.dataset.pid===playerId)?.querySelector('.bubble');if(node){node.textContent=item.message;node.classList.remove('hidden')}}}socket.on('chat:message',d=>{if(room){room.chat=Array.isArray(room.chat)?room.chat:[];room.chat.push(d);room.chat=room.chat.slice(-30)}addMessage(d);showChatBubble(d)});
+const chatBubbleTimers=new Map(),activeChatBubbles=new Map();
+function paintChatBubble(playerId,item){
+ const node=playerId===me?$('myChatBubble'):[...$('seats').children].find(x=>x.dataset.pid===playerId)?.querySelector('.bubble');
+ if(!node)return false;
+ node.textContent=item.message;node.classList.remove('emoji-bubble','hidden');
+ return true;
+}
+function showChatBubble(d){
+ if(!d?.playerId||!d.message)return;
+ const expiresAt=Date.now()+7000,item={message:String(d.message).slice(0,100),expiresAt};
+ activeChatBubbles.set(d.playerId,item);
+ // Paint after the browser has completed any simultaneous seat DOM rebuild.
+ requestAnimationFrame(()=>{if(activeChatBubbles.get(d.playerId)===item)paintChatBubble(d.playerId,item)});
+ clearTimeout(chatBubbleTimers.get(d.playerId));
+ chatBubbleTimers.set(d.playerId,setTimeout(()=>{
+  if(activeChatBubbles.get(d.playerId)!==item)return;
+  activeChatBubbles.delete(d.playerId);
+  const node=d.playerId===me?$('myChatBubble'):[...$('seats').children].find(x=>x.dataset.pid===d.playerId)?.querySelector('.bubble');
+  node?.classList.add('hidden');
+ },7000));
+}
+function restoreActiveChatBubbles(){
+ for(const [playerId,item] of activeChatBubbles){
+  if(item.expiresAt<=Date.now()){activeChatBubbles.delete(playerId);continue}
+  paintChatBubble(playerId,item);
+ }
+}
+socket.on('chat:message',d=>{if(room){room.chat=Array.isArray(room.chat)?room.chat:[];room.chat.push(d);room.chat=room.chat.slice(-30)}addMessage(d)});
+socket.on('chat:bubble',showChatBubble);
 function renderMessages(a){$('messages').innerHTML='';a.forEach(addMessage)}function addMessage(d){const e=document.createElement('div');e.className='message';const b=document.createElement('b');b.textContent=d.name+': ';e.append(b,document.createTextNode(d.message));$('messages').append(e);$('messages').scrollTop=$('messages').scrollHeight}
 function showUnoCelebration(d){const layer=document.createElement('div');layer.className='uno-celebration';layer.innerHTML='<div class="uno-celebration-text">UNO!</div><div class="uno-celebration-caption"></div>';layer.querySelector('.uno-celebration-caption').textContent=(d?.name||'Người chơi')+' hô UNO!';document.body.append(layer);for(let i=0;i<8;i++){const spark=document.createElement('i');spark.className='uno-spark';spark.style.setProperty('--a',(i*45)+'deg');layer.append(spark)}playFx('win');setTimeout(()=>layer.remove(),2300)}
 socket.on('game:finished',d=>{playFx(d.winnerId===me?'win':'lose');if(d.series?.status==='complete'||d.series?.status==='tiebreak'){$('resultModal').classList.add('hidden');return}$('winnerText').textContent=d.winner+' CHIẾN THẮNG!';$('newGame').classList.remove('hidden');$('resultModal').classList.remove('hidden');if(d.series?.status==='playing')$('newGame').textContent=`CHIA VÁN ${d.series.currentRound}/${d.series.totalRounds}`;else $('newGame').textContent='CHƠI VÁN MỚI'});$('newGame').onclick=()=>{if(!isHost)return toast('Chỉ chủ phòng mới được mở ván mới.');if(room?.series?.status==='tiebreak'||room?.series?.status==='complete')return toast('Loạt ván đã kết thúc.');socket.emit('game:start');$('resultModal').classList.add('hidden')};$('closeResult').onclick=()=>$('resultModal').classList.add('hidden');
