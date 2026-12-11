@@ -115,7 +115,7 @@ function ensureTurnFlow(){
 // V90: playful reactions for the single animated Tet goat.
 let goatIdleTimer=null,goatEffectTimer=null,goatBubbleTimer=null,goatAutoChatTimer=null;
 const goatAutoLines=['🤣','😭','🔥'];
-function goatSay(emoji,duration=2600){const orbit=document.querySelector('#game .dragon-orbit');if(!orbit)return;let bubble=orbit.querySelector('.goat-chat-bubble');if(!bubble){bubble=document.createElement('div');bubble.className='goat-chat-bubble hidden';bubble.setAttribute('aria-live','polite');orbit.append(bubble)}const allowed=['🤣','😭','🔥'];bubble.textContent=allowed.includes(emoji)?emoji:'🤣';bubble.setAttribute('aria-label','Dê phản ứng '+bubble.textContent);bubble.classList.remove('hidden');bubble.classList.remove('goat-chat-pop');void bubble.offsetWidth;bubble.classList.add('goat-chat-pop');clearTimeout(goatBubbleTimer);goatBubbleTimer=setTimeout(()=>bubble.classList.add('hidden'),duration)}
+function goatSay(emoji,duration=2600){const orbit=document.querySelector('#game .dragon-orbit');if(!orbit)return;let bubble=orbit.querySelector('.goat-chat-bubble');if(!bubble){bubble=document.createElement('div');bubble.className='goat-chat-bubble hidden';bubble.setAttribute('aria-live','polite');orbit.append(bubble)}const allowed=['🤣','😭','🔥','🌈'];bubble.textContent=allowed.includes(emoji)?emoji:'🤣';bubble.setAttribute('aria-label','Dê phản ứng '+bubble.textContent);bubble.classList.remove('hidden');bubble.classList.remove('goat-chat-pop');void bubble.offsetWidth;bubble.classList.add('goat-chat-pop');clearTimeout(goatBubbleTimer);goatBubbleTimer=setTimeout(()=>bubble.classList.add('hidden'),duration)}
 function scheduleGoatAutoChat(){clearTimeout(goatAutoChatTimer);if(!isHost||!room||room.players.length<2)return;const delay=45000+Math.floor(Math.random()*45000);goatAutoChatTimer=setTimeout(()=>{if(socket.connected&&room&&room.players.length>=2)socket.emit('goat:chat',{message:goatAutoLines[Math.floor(Math.random()*goatAutoLines.length)]});scheduleGoatAutoChat()},delay)}
 function goatEffect(kind,duration=1700){
  const goat=document.querySelector('#game .dragon-orbit');if(!goat)return;
@@ -140,6 +140,7 @@ function goatCardReaction(card){
  else if(v.includes('+2')||v.includes('draw2')){goatEffect('goat-react-happy',1800);goatSay('🔥')}
  else if(v.includes('skip'))goatSay('🤣');
  else if(v.includes('reverse'))goatSay('🔥');
+ else if(v==='wild'||v.includes('wild-card'))goatSay('🌈');
 }
 // V77: visible hanging lanterns with a gentle pendulum swing.
 function ensureSwingLanterns(){const game=document.querySelector('#game');if(!game)return;for(const side of ['left','right']){if(!game.querySelector('.swing-lantern.'+side)){const el=document.createElement('div');el.className='swing-lantern '+side;el.setAttribute('aria-hidden','true');game.append(el)}}}
