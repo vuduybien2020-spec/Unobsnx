@@ -38,6 +38,21 @@ socket.on('seat:swap-result',d=>{if(d.status==='accepted')toast(`Đã đổi ch�
  toast(message);
  if(!me){$('lobby').classList.remove('hidden');$('game').classList.add('hidden');}
 });socket.on('hand:state',h=>{const old=hand.length;hand=Array.isArray(h)?h:[];renderHand();if(hand.length>old){playFx('draw');if(room?.pendingDraw?.targetId===me)goatEffect('goat-react-cry',1800);}});
+socket.on('card:flight',d=>animateCardFlight(d));
+function animateCardFlight(d){
+ if(!d?.card||!$('discardPile'))return;
+ const source=d.playerId===me?document.querySelector(`.hand-card[data-card-id="${CSS.escape(String(d.card.id))}"]`):document.querySelector(`.seat[data-pid="${CSS.escape(String(d.playerId))}"] .avatar-wrap`);
+ const target=$('discardPile'),sr=source?.getBoundingClientRect(),tr=target.getBoundingClientRect();
+ const fallback=document.querySelector('.table-center')?.getBoundingClientRect();
+ const sx=sr?sr.left+sr.width/2:(fallback?fallback.left+fallback.width/2:innerWidth/2),sy=sr?sr.top+sr.height/2:(fallback?fallback.top+fallback.height/2:innerHeight/2);
+ const tx=tr.left+tr.width/2,ty=tr.top+tr.height/2;
+ const card=document.createElement('div');card.className='playing-card card-flight has-art';card.style.left=`${sx-(sr?Math.min(sr.width,76):42)/2}px`;card.style.top=`${sy-(sr?Math.min(sr.height,112):64)/2}px`;card.style.width=`${sr?Math.min(sr.width,76):42}px`;card.style.height=`${sr?Math.min(sr.height,112):64}px`;card.style.position='fixed';card.style.margin='0';card.style.zIndex='9999';card.style.pointerEvents='none';card.style.transformOrigin='center';putCardArt(card,d.card,d.chosenColor||null);document.body.append(card);
+ const dx=tx-sx,dy=ty-sy;const duration=520;
+ const endScale=Math.max(.48,Math.min(.82,tr.width/(sr?.width||60)));
+ const anim=card.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},{transform:`translate(${dx*.55}px,${dy*.55-42}px) scale(.88) rotate(12deg)`,opacity:1,offset:.62},{transform:`translate(${dx}px,${dy}px) scale(${endScale}) rotate(0deg)`,opacity:1}],{duration,easing:'cubic-bezier(.2,.72,.25,1)'});
+ anim.onfinish=()=>{card.remove();const pile=$('discardPile');pile.classList.remove('card-land-pulse');void pile.offsetWidth;pile.classList.add('card-land-pulse');setTimeout(()=>pile.classList.remove('card-land-pulse'),420)};
+ anim.oncancel=()=>card.remove();
+}
 socket.on('game:started',()=>toast('Đã chia bài! Chúc mọi người chơi vui vẻ.'));
 socket.on('uno:shout',d=>{showUnoCelebration(d);goatEffect('goat-boost',2200);});
 $('startGame').onclick=()=>{if(!isHost)return toast('Chỉ chủ phòng mới được bắt đầu.');if(!room||room.players.length<2)return toast('Cần ít nhất 2 người chơi để chia bài.');socket.emit('game:start')};
