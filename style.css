@@ -633,3 +633,17 @@ body{background:#650d20 url('/assets/tet-background-clean.png') center top/cover
   .modal-card{padding:clamp(16px,4vw,24px)!important;}
   #leaderModal .leaderboard-card{width:min(560px,96vw)!important;}
 }
+
+/* V76: left column = UNO/Catch UNO; right column = Draw/Skip. */
+.my-area .my-chat-bubble{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);z-index:12;background:#fff9e9;color:#32121a;border:2px solid #e2b65b;border-radius:14px;padding:8px 12px;min-width:100px;max-width:min(260px,80vw);font-size:13px;font-weight:900;text-align:center;box-shadow:0 4px 12px #17030a;white-space:normal}
+.controls{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"uno draw" "catch pass"!important;gap:7px!important;max-width:620px;margin-left:auto;margin-right:auto}
+.controls #uno{grid-area:uno}.controls #catch{grid-area:catch}.controls #draw{grid-area:draw}.controls #pass{grid-area:pass}
+@media(max-width:700px){.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"uno draw" "catch pass"!important;gap:5px!important}.controls .action{font-size:clamp(9px,2.8vw,12px)!important;padding:8px 5px!important;min-width:0!important}}
+
+/* V76: left column = UNO/Catch UNO; right column = Draw/Skip. */
+.my-area .my-chat-bubble{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);z-index:12;background:#fff9e9;color:#32121a;border:2px solid #e2b65b;border-radius:14px;padding:8px 12px;min-width:100px;max-width:min(260px,80vw);font-size:13px;font-weight:900;text-align:center;box-shadow:0 4px 12px #17030a;white-space:normal}
+.controls{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"uno draw" "catch pass"!important;gap:7px!important;max-width:620px;margin-left:auto;margin-right:auto}
+.controls #uno{grid-area:uno}.controls #catch{grid-area:catch}.controls #draw{grid-area:draw}.controls #pass{grid-area:pass}
+@media(max-width:700px){.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"uno draw" "catch pass"!important;gap:5px!important}.controls .action{font-size:clamp(9px,2.8vw,12px)!important;padding:8px 5px!important;min-width:0!important}}
+
+.controls #wild4Accept{grid-area:draw}
