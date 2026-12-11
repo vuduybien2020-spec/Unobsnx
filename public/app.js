@@ -167,23 +167,59 @@ document.addEventListener('click',e=>{const b=e.target.closest('.quick-chat butt
 $('chatClose').onclick=()=>$('chatPanel').classList.add('hidden');$('chatForm').onsubmit=e=>{e.preventDefault();const message=$('chatInput').value.trim();if(message){if(!socket.connected)toast('Mất kết nối. Đang chờ kết nối lại…');else socket.emit('chat:send',{message})}$('chatInput').value=''};
 // Chat bubbles are driven only by live room events. Never replay old room-state chat on unrelated updates.
 const chatBubbleTimers=new Map(),activeChatBubbles=new Map();
+function ensurePlayerChatBubble(playerId){
+ let node,anchor;
+ if(playerId===me){
+  node=$('myChatBubble');
+  anchor=document.querySelector('.my-area .my-title')||document.querySelector('.my-area');
+  if(!node){node=document.createElement('div');node.id='myChatBubble';node.className='bubble my-chat-bubble hidden';node.setAttribute('aria-live','polite');document.body.append(node)}
+ }else{
+  const seat=[...$('seats').children].find(x=>x.dataset.pid===playerId);
+  if(!seat)return null;
+  anchor=seat.querySelector('.avatar-wrap')||seat.querySelector('.avatar-tap');
+  if(!anchor)return null;
+  node=seat.querySelector('.bubble');
+  if(!node){node=document.createElement('div');node.className='bubble hidden';node.setAttribute('aria-live','polite');document.body.append(node)}
+ }
+ if(!anchor)return null;
+ node._chatAnchor=anchor;
+ return node;
+}
+function positionPlayerChatBubble(node){
+ const anchor=node?._chatAnchor;
+ if(!node||!anchor||!anchor.isConnected)return;
+ const r=anchor.getBoundingClientRect(),gap=9,pad=10;
+ const maxW=Math.min(230,window.innerWidth-2*pad);
+ node.style.setProperty('position','fixed','important');
+ node.style.setProperty('left',Math.max(maxW/2+pad,Math.min(window.innerWidth-maxW/2-pad,r.left+r.width/2))+'px','important');
+ node.style.setProperty('max-width',maxW+'px','important');
+ node.style.setProperty('width','max-content','important');
+ node.style.setProperty('z-index','2147483600','important');
+ node.style.setProperty('transform','translate(-50%,-100%)','important');
+ node.style.setProperty('animation','none','important');
+ node.style.setProperty('pointer-events','none','important');
+ const h=node.getBoundingClientRect().height;
+ let top=r.top-gap;
+ if(top-h<pad){top=r.bottom+gap;node.style.setProperty('transform','translate(-50%,0)','important')}
+ node.style.setProperty('top',Math.max(pad,Math.min(window.innerHeight-h-pad,top))+'px','important');
+}
 function paintChatBubble(playerId,item){
- const node=playerId===me?$('myChatBubble'):[...$('seats').children].find(x=>x.dataset.pid===playerId)?.querySelector('.bubble');
+ const node=ensurePlayerChatBubble(playerId);
  if(!node)return false;
  node.textContent=item.message;node.classList.remove('emoji-bubble','hidden');
+ requestAnimationFrame(()=>positionPlayerChatBubble(node));
  return true;
 }
 function showChatBubble(d){
  if(!d?.playerId||!d.message)return;
  const expiresAt=Date.now()+7000,item={message:String(d.message).slice(0,100),expiresAt};
  activeChatBubbles.set(d.playerId,item);
- // Paint after the browser has completed any simultaneous seat DOM rebuild.
  requestAnimationFrame(()=>{if(activeChatBubbles.get(d.playerId)===item)paintChatBubble(d.playerId,item)});
  clearTimeout(chatBubbleTimers.get(d.playerId));
  chatBubbleTimers.set(d.playerId,setTimeout(()=>{
   if(activeChatBubbles.get(d.playerId)!==item)return;
   activeChatBubbles.delete(d.playerId);
-  const node=d.playerId===me?$('myChatBubble'):[...$('seats').children].find(x=>x.dataset.pid===d.playerId)?.querySelector('.bubble');
+  const node=ensurePlayerChatBubble(d.playerId);
   node?.classList.add('hidden');
  },7000));
 }
@@ -193,8 +229,10 @@ function restoreActiveChatBubbles(){
   paintChatBubble(playerId,item);
  }
 }
+window.addEventListener('resize',()=>{for(const playerId of activeChatBubbles.keys()){const node=ensurePlayerChatBubble(playerId);if(node&&!node.classList.contains('hidden'))positionPlayerChatBubble(node)}});
 socket.on('chat:message',d=>{if(room){room.chat=Array.isArray(room.chat)?room.chat:[];room.chat.push(d);room.chat=room.chat.slice(-30)}addMessage(d)});
 socket.on('chat:bubble',showChatBubble);
+socket.on('player:action-chat',showChatBubble);
 socket.on('goat:chat',d=>{if(d?.message)goatSay(d.message,2600)});
 function renderMessages(a){$('messages').innerHTML='';a.forEach(addMessage)}function addMessage(d){const e=document.createElement('div');e.className='message';const b=document.createElement('b');b.textContent=d.name+': ';e.append(b,document.createTextNode(d.message));$('messages').append(e);$('messages').scrollTop=$('messages').scrollHeight}
 function showUnoCelebration(d){const layer=document.createElement('div');layer.className='uno-celebration';layer.innerHTML='<div class="uno-celebration-text">UNO!</div><div class="uno-celebration-caption"></div>';layer.querySelector('.uno-celebration-caption').textContent=(d?.name||'Người chơi')+' hô UNO!';document.body.append(layer);for(let i=0;i<8;i++){const spark=document.createElement('i');spark.className='uno-spark';spark.style.setProperty('--a',(i*45)+'deg');layer.append(spark)}playFx('win');setTimeout(()=>layer.remove(),2300)}
