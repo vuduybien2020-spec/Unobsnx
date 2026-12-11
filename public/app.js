@@ -37,7 +37,7 @@ socket.on('seat:swap-expired',d=>{if(pendingSeatSwap?.requestId===d.requestId){p
 socket.on('seat:swap-result',d=>{if(d.status==='accepted')toast(`Đã đổi chỗ với ${d.otherName}.`);else if(d.status==='declined')toast(`${d.otherName} không đồng ý đổi chỗ.`);else if(d.status==='declined-sent')toast('Bạn đã từ chối lời mời đổi chỗ.');else toast(d.message||'Lời mời đổi chỗ đã kết thúc.')});socket.on('game:error',message=>{
  toast(message);
  if(!me){$('lobby').classList.remove('hidden');$('game').classList.add('hidden');}
-});socket.on('hand:state',h=>{const old=hand.length;hand=Array.isArray(h)?h:[];renderHand();if(hand.length>old){playFx('draw');if(room?.pendingDraw?.targetId===me)goatEffect('goat-react-cry',1800);}});
+});socket.on('hand:state',h=>{const old=hand.length;hand=Array.isArray(h)?h:[];renderHand();if(hand.length>old){playFx('draw');if(room?.pendingDraw?.targetId===me){goatEffect('goat-react-cry',1800);goatSay('😭');}}});
 socket.on('card:flight',d=>animateCardFlight(d));
 function animateCardFlight(d){
  if(!d?.card||!$('discardPile'))return;
@@ -113,8 +113,8 @@ function ensureTurnFlow(){
 
 // V90: playful reactions for the single animated Tet goat.
 let goatIdleTimer=null,goatEffectTimer=null,goatBubbleTimer=null,goatAutoChatTimer=null;
-const goatAutoLines=['Mọi người đang tính nước đi hay ngủ quên vậy? 😂','Dê thấy có mùi chiến thắng rồi nha!','Bình tĩnh thôi, bài còn dài mà! 😜','Ai lì xì cho dê một cái nào! 🧧','Căng thẳng quá, dê cũng hồi hộp!','Đánh hay lắm, tiếp tục phát huy! 👏','Đừng nhìn dê, nhìn bài đi nào! 🤣'];
-function goatSay(message,duration=3200){const orbit=document.querySelector('#game .dragon-orbit');if(!orbit)return;let bubble=orbit.querySelector('.goat-chat-bubble');if(!bubble){bubble=document.createElement('div');bubble.className='goat-chat-bubble hidden';bubble.setAttribute('aria-live','polite');orbit.append(bubble)}bubble.textContent=message;bubble.classList.remove('hidden');bubble.classList.remove('goat-chat-pop');void bubble.offsetWidth;bubble.classList.add('goat-chat-pop');clearTimeout(goatBubbleTimer);goatBubbleTimer=setTimeout(()=>bubble.classList.add('hidden'),duration)}
+const goatAutoLines=['🤣','😭','🔥'];
+function goatSay(emoji,duration=2600){const orbit=document.querySelector('#game .dragon-orbit');if(!orbit)return;let bubble=orbit.querySelector('.goat-chat-bubble');if(!bubble){bubble=document.createElement('div');bubble.className='goat-chat-bubble hidden';bubble.setAttribute('aria-live','polite');orbit.append(bubble)}const allowed=['🤣','😭','🔥'];bubble.textContent=allowed.includes(emoji)?emoji:'🤣';bubble.setAttribute('aria-label','Dê phản ứng '+bubble.textContent);bubble.classList.remove('hidden');bubble.classList.remove('goat-chat-pop');void bubble.offsetWidth;bubble.classList.add('goat-chat-pop');clearTimeout(goatBubbleTimer);goatBubbleTimer=setTimeout(()=>bubble.classList.add('hidden'),duration)}
 function scheduleGoatAutoChat(){clearTimeout(goatAutoChatTimer);if(!isHost||!room||room.players.length<2)return;const delay=45000+Math.floor(Math.random()*45000);goatAutoChatTimer=setTimeout(()=>{if(socket.connected&&room&&room.players.length>=2)socket.emit('goat:chat',{message:goatAutoLines[Math.floor(Math.random()*goatAutoLines.length)]});scheduleGoatAutoChat()},delay)}
 function goatEffect(kind,duration=1700){
  const goat=document.querySelector('#game .dragon-orbit');if(!goat)return;
@@ -135,10 +135,10 @@ function resetGoatIdle(){
 }
 function goatCardReaction(card){
  const v=String(card?.value||card?.type||'').toLowerCase().replace(/\\s/g,'');
- if(v.includes('+4')||v.includes('draw4')||v.includes('wild4')){goatEffect('goat-react-shock',2200);goatSay('May mắn +4 cho bạn nhé! 😆')}
- else if(v.includes('+2')||v.includes('draw2')){goatEffect('goat-react-happy',1800);goatSay('Niềm vui nhân đôi! 😄')}
- else if(v.includes('skip'))goatSay('Xin lỗi nhé, mất lượt rồi! 😜');
- else if(v.includes('reverse'))goatSay('Quay xe! Đổi chiều thôi! 🔄');
+ if(v.includes('+4')||v.includes('draw4')||v.includes('wild4')){goatEffect('goat-react-shock',2200);goatSay('🤣')}
+ else if(v.includes('+2')||v.includes('draw2')){goatEffect('goat-react-happy',1800);goatSay('🔥')}
+ else if(v.includes('skip'))goatSay('🤣');
+ else if(v.includes('reverse'))goatSay('🔥');
 }
 // V77: visible hanging lanterns with a gentle pendulum swing.
 function ensureSwingLanterns(){const game=document.querySelector('#game');if(!game)return;for(const side of ['left','right']){if(!game.querySelector('.swing-lantern.'+side)){const el=document.createElement('div');el.className='swing-lantern '+side;el.setAttribute('aria-hidden','true');game.append(el)}}}
@@ -195,10 +195,10 @@ function restoreActiveChatBubbles(){
 }
 socket.on('chat:message',d=>{if(room){room.chat=Array.isArray(room.chat)?room.chat:[];room.chat.push(d);room.chat=room.chat.slice(-30)}addMessage(d)});
 socket.on('chat:bubble',showChatBubble);
-socket.on('goat:chat',d=>{if(d?.message)goatSay(d.message,3800)});
+socket.on('goat:chat',d=>{if(d?.message)goatSay(d.message,2600)});
 function renderMessages(a){$('messages').innerHTML='';a.forEach(addMessage)}function addMessage(d){const e=document.createElement('div');e.className='message';const b=document.createElement('b');b.textContent=d.name+': ';e.append(b,document.createTextNode(d.message));$('messages').append(e);$('messages').scrollTop=$('messages').scrollHeight}
 function showUnoCelebration(d){const layer=document.createElement('div');layer.className='uno-celebration';layer.innerHTML='<div class="uno-celebration-text">UNO!</div><div class="uno-celebration-caption"></div>';layer.querySelector('.uno-celebration-caption').textContent=(d?.name||'Người chơi')+' hô UNO!';document.body.append(layer);for(let i=0;i<8;i++){const spark=document.createElement('i');spark.className='uno-spark';spark.style.setProperty('--a',(i*45)+'deg');layer.append(spark)}playFx('win');setTimeout(()=>layer.remove(),2300)}
-socket.on('game:finished',d=>{playFx(d.winnerId===me?'win':'lose');goatEffect('goat-react-win',2800);if(d.series?.status==='complete'||d.series?.status==='tiebreak'){$('resultModal').classList.add('hidden');return}$('winnerText').textContent=d.winner+' CHIẾN THẮNG!';$('newGame').classList.remove('hidden');$('resultModal').classList.remove('hidden');if(d.series?.status==='playing')$('newGame').textContent=`CHIA VÁN ${d.series.currentRound}/${d.series.totalRounds}`;else $('newGame').textContent='CHƠI VÁN MỚI'});$('newGame').onclick=()=>{if(!isHost)return toast('Chỉ chủ phòng mới được mở ván mới.');if(room?.series?.status==='tiebreak'||room?.series?.status==='complete')return toast('Loạt ván đã kết thúc.');socket.emit('game:start');$('resultModal').classList.add('hidden')};$('closeResult').onclick=()=>$('resultModal').classList.add('hidden');
+socket.on('game:finished',d=>{playFx(d.winnerId===me?'win':'lose');goatEffect('goat-react-win',2800);goatSay('🔥');if(d.series?.status==='complete'||d.series?.status==='tiebreak'){$('resultModal').classList.add('hidden');return}$('winnerText').textContent=d.winner+' CHIẾN THẮNG!';$('newGame').classList.remove('hidden');$('resultModal').classList.remove('hidden');if(d.series?.status==='playing')$('newGame').textContent=`CHIA VÁN ${d.series.currentRound}/${d.series.totalRounds}`;else $('newGame').textContent='CHƠI VÁN MỚI'});$('newGame').onclick=()=>{if(!isHost)return toast('Chỉ chủ phòng mới được mở ván mới.');if(room?.series?.status==='tiebreak'||room?.series?.status==='complete')return toast('Loạt ván đã kết thúc.');socket.emit('game:start');$('resultModal').classList.add('hidden')};$('closeResult').onclick=()=>$('resultModal').classList.add('hidden');
 
 // Voice Chat WebRTC mesh (tối đa 6 người/phòng). Mic mặc định tắt; nghe mặc định bật.
 let voiceMicOn=false,voiceListenOn=true,localVoiceStream=null;const voicePeers=new Map(),remoteAudio=new Map();
