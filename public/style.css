@@ -1566,33 +1566,32 @@ body::before, body::after{
 }
 
 
-/* V85: seat the dragon sprite tangent to the inner circular rim of the UNO table. */
+/* V86 FINAL: complete transparent dragon ring rotates on the circular inner rim. */
 #game .table-area{
   position:relative!important;
-  overflow:hidden!important;
+  aspect-ratio:1/1!important;
   border-radius:50%!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
 }
 #game .dragon-orbit{
   position:absolute!important;
-  inset:5.2%!important;
+  inset:3.5%!important;
   width:auto!important;height:auto!important;
   border-radius:50%!important;
-  animation:dragon-orbit-spin 20s linear infinite!important;
+  overflow:visible!important;
+  animation:dragon-orbit-spin 28s linear infinite!important;
   transform-origin:50% 50%!important;
   pointer-events:none!important;
-  z-index:18!important;
+  z-index:12!important;
 }
 #game .dragon-orbit.reverse{animation-direction:reverse!important;}
 #game .dragon-orbit-sprite{
-  position:absolute!important;
-  left:50%!important;top:0!important;
-  width:25%!important;height:auto!important;
-  max-width:none!important;
-  display:block!important;
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
   object-fit:contain!important;
-  /* Turn the dragon along the tangent, not across the table. */
-  transform:translate(-50%,-50%) rotate(90deg)!important;
-  transform-origin:50% 50%!important;
-  filter:drop-shadow(0 0 5px #ffb52b) drop-shadow(0 0 9px #f43)!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+  transform:none!important;
+  filter:drop-shadow(0 0 5px #ffb52b) drop-shadow(0 0 10px #f43)!important;
   pointer-events:none!important;user-select:none!important;
 }

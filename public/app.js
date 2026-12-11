@@ -92,7 +92,7 @@ function ensureTurnFlow(){
  stopTurnFlow();orbitSignature=signature;
  if(!document.querySelector('#game .tet-petal-layer')){const petals=document.createElement('div');petals.className='tet-petal-layer';petals.setAttribute('aria-hidden','true');petals.innerHTML=Array.from({length:9},(_,i)=>`<i style="--i:${i}">${i%2?'🌸':'🌼'}</i>`).join('');document.querySelector('#game').append(petals)}
  const orbit=document.createElement('div');orbit.className='dragon-orbit '+(dir<0?'reverse':'forward');orbit.setAttribute('aria-hidden','true');
- orbit.innerHTML='<img class="dragon-orbit-sprite" src="/assets/dragon-orbit.gif" alt="Rồng lửa bay theo mép trong bàn UNO" draggable="false">';
+ orbit.innerHTML='<img class="dragon-orbit-sprite" src="/assets/dragon-ring-v86.png" alt="Rồng lửa bay theo mép trong bàn UNO" draggable="false">';
  table.append(orbit);orbitNode=orbit;
 }
 // V77: visible hanging lanterns with a gentle pendulum swing.
