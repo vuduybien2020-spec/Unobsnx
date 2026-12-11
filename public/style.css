@@ -1522,3 +1522,26 @@ body::before, body::after{
   #game .tet-outside-decor .outside-ribbon{width:68vw!important;top:9.7vh!important}
   #game .tet-outside-decor .outside-food{width:29vw!important;height:12vh!important;top:17.5vh!important}
 }
+
+
+/* V83: dragon follows a TRUE CIRCULAR path just inside the round UNO table. */
+#game .table-area{position:relative!important;overflow:hidden!important;}
+#game .dragon-orbit{
+  position:absolute!important;
+  inset:3.2%!important;
+  width:auto!important;height:auto!important;
+  border-radius:50%!important;
+  animation:dragon-orbit-spin 24s linear infinite!important;
+  transform-origin:50% 50%!important;
+  pointer-events:none!important;
+  z-index:8!important;
+}
+#game .dragon-orbit.reverse{animation-direction:reverse!important;}
+#game .dragon-approved-gif{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 78%,#000 82%,#000 96%,transparent 100%)!important;
+  mask-image:radial-gradient(circle at 50% 50%,transparent 78%,#000 82%,#000 96%,transparent 100%)!important;
+  pointer-events:none!important;user-select:none!important;
+  filter:drop-shadow(0 0 5px #ffb32b88)!important;
+}
