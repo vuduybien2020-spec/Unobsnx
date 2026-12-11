@@ -1636,3 +1636,9 @@ body::before, body::after{
   from{margin-top:-2px}
   to{margin-top:3px}
 }
+
+
+/* V89: double the animated goat's displayed size while keeping its orbit anchor. */
+#game .goat-orbit-sprite{
+  width:44%!important;
+}
