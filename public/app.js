@@ -107,14 +107,14 @@ function ensureTurnFlow(){
  stopTurnFlow();orbitSignature=signature;
  if(!document.querySelector('#game .tet-petal-layer')){const petals=document.createElement('div');petals.className='tet-petal-layer';petals.setAttribute('aria-hidden','true');petals.innerHTML=Array.from({length:9},(_,i)=>`<i style="--i:${i}">${i%2?'🌸':'🌼'}</i>`).join('');document.querySelector('#game').append(petals)}
  const orbit=document.createElement('div');orbit.className='dragon-orbit '+(dir<0?'reverse':'forward');orbit.setAttribute('aria-hidden','true');
- orbit.innerHTML='<img class="goat-orbit-sprite" src="/assets/tet-goat-runner.gif" alt="Dê Tết chạy quanh mép bàn UNO" draggable="false">';
+ orbit.innerHTML='<img class="goat-orbit-sprite" src="/assets/tet-goat-runner.gif" alt="Dê Tết chạy quanh mép bàn UNO" draggable="false"><div class="goat-chat-bubble hidden" aria-live="polite"></div>';
  table.append(orbit);orbitNode=orbit;resetGoatIdle();
 }
 
 // V90: playful reactions for the single animated Tet goat.
 let goatIdleTimer=null,goatEffectTimer=null,goatBubbleTimer=null,goatAutoChatTimer=null;
 const goatAutoLines=['Mọi người đang tính nước đi hay ngủ quên vậy? 😂','Dê thấy có mùi chiến thắng rồi nha!','Bình tĩnh thôi, bài còn dài mà! 😜','Ai lì xì cho dê một cái nào! 🧧','Căng thẳng quá, dê cũng hồi hộp!','Đánh hay lắm, tiếp tục phát huy! 👏','Đừng nhìn dê, nhìn bài đi nào! 🤣'];
-function goatSay(message,duration=3200){const orbit=document.querySelector('#game .dragon-orbit');if(!orbit)return;let bubble=orbit.querySelector('.goat-chat-bubble');if(!bubble){bubble=document.createElement('div');bubble.className='goat-chat-bubble';bubble.setAttribute('aria-live','polite');orbit.append(bubble)}bubble.textContent=message;bubble.classList.remove('hidden');bubble.classList.remove('goat-chat-pop');void bubble.offsetWidth;bubble.classList.add('goat-chat-pop');clearTimeout(goatBubbleTimer);goatBubbleTimer=setTimeout(()=>bubble.classList.add('hidden'),duration)}
+function goatSay(message,duration=3200){const orbit=document.querySelector('#game .dragon-orbit');if(!orbit)return;let bubble=orbit.querySelector('.goat-chat-bubble');if(!bubble){bubble=document.createElement('div');bubble.className='goat-chat-bubble hidden';bubble.setAttribute('aria-live','polite');orbit.append(bubble)}bubble.textContent=message;bubble.classList.remove('hidden');bubble.classList.remove('goat-chat-pop');void bubble.offsetWidth;bubble.classList.add('goat-chat-pop');clearTimeout(goatBubbleTimer);goatBubbleTimer=setTimeout(()=>bubble.classList.add('hidden'),duration)}
 function scheduleGoatAutoChat(){clearTimeout(goatAutoChatTimer);if(!isHost||!room||room.players.length<2)return;const delay=45000+Math.floor(Math.random()*45000);goatAutoChatTimer=setTimeout(()=>{if(socket.connected&&room&&room.players.length>=2)socket.emit('goat:chat',{message:goatAutoLines[Math.floor(Math.random()*goatAutoLines.length)]});scheduleGoatAutoChat()},delay)}
 function goatEffect(kind,duration=1700){
  const goat=document.querySelector('#game .dragon-orbit');if(!goat)return;

@@ -1687,10 +1687,11 @@ body::before, body::after{
   background:#ffe8ad;border-right:2px solid #e8ad35;border-bottom:2px solid #e8ad35;
   transform:translateX(-50%) rotate(45deg);
 }
-#game .dragon-orbit .goat-chat-bubble.hidden{display:none!important}
-#game .dragon-orbit .goat-chat-bubble.goat-chat-pop{animation:goat-chat-pop .24s cubic-bezier(.2,.9,.25,1.25) both}
-#game .dragon-orbit:not(.reverse) .goat-chat-bubble{animation:goat-bubble-counter 22s linear infinite}
+#game .dragon-orbit .goat-chat-bubble.hidden{visibility:hidden!important;opacity:0!important}
+#game .dragon-orbit .goat-chat-bubble.goat-chat-pop{animation:goat-chat-pop .24s cubic-bezier(.2,.9,.25,1.25) both,goat-bubble-counter 22s linear infinite}
+#game .dragon-orbit:not(.reverse) .goat-chat-bubble:not(.goat-chat-pop){animation:goat-bubble-counter 22s linear infinite}
 #game .dragon-orbit.reverse .goat-chat-bubble{animation:goat-bubble-counter-reverse 22s linear infinite}
+#game .dragon-orbit.reverse .goat-chat-bubble.goat-chat-pop{animation:goat-chat-pop .24s cubic-bezier(.2,.9,.25,1.25) both,goat-bubble-counter-reverse 22s linear infinite}
 @keyframes goat-bubble-counter{to{rotate:-360deg}}
 @keyframes goat-bubble-counter-reverse{to{rotate:360deg}}
 @keyframes goat-chat-pop{from{scale:.72;opacity:0}to{scale:1;opacity:1}}
