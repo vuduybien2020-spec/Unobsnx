@@ -1595,3 +1595,44 @@ body::before, body::after{
   filter:drop-shadow(0 0 5px #ffb52b) drop-shadow(0 0 10px #f43)!important;
   pointer-events:none!important;user-select:none!important;
 }
+
+
+/* V87: one Tet goat runs around the circular table rim. */
+#game .table-area{
+  position:relative!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+#game .dragon-orbit{
+  position:absolute!important;
+  inset:1.5%!important;
+  width:auto!important;height:auto!important;
+  border-radius:50%!important;
+  overflow:visible!important;
+  animation:dragon-orbit-spin 22s linear infinite!important;
+  transform-origin:50% 50%!important;
+  pointer-events:none!important;
+  z-index:20!important;
+}
+#game .dragon-orbit.reverse{animation-direction:reverse!important;}
+#game .goat-orbit-sprite{
+  position:absolute!important;
+  left:50%!important;top:-1%!important;
+  width:22%!important;height:auto!important;
+  max-width:none!important;max-height:none!important;
+  display:block!important;object-fit:contain!important;
+  transform:translate(-50%,-50%)!important;
+  transform-origin:50% 50%!important;
+  animation:goat-running-bob .28s ease-in-out infinite alternate!important;
+  filter:drop-shadow(0 2px 3px #6a2100aa) drop-shadow(0 0 6px #ffc34c99)!important;
+  pointer-events:none!important;user-select:none!important;
+}
+#game .dragon-orbit.reverse .goat-orbit-sprite{
+  transform:translate(-50%,-50%) scaleX(-1)!important;
+}
+@keyframes goat-running-bob{
+  from{margin-top:-2px}
+  to{margin-top:3px}
+}
