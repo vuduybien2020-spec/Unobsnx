@@ -1765,3 +1765,24 @@ body::before, body::after{
 @media(max-width:520px){
   #chatPanel.chat-panel{left:10px!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important;width:auto!important;height:min(66vh,520px)!important}
 }
+
+/* V123: raise all opponent seat slots on portrait phones so avatars, counts,
+   and poke controls stay clear of the UNO table and card area. */
+@media (max-width: 900px) and (orientation: portrait){
+  #game #seats .seat.p1,#game #seats .seat-empty.p1{
+    top:1%!important;left:50%!important;right:auto!important;bottom:auto!important;
+    transform:translateX(-50%)!important;
+  }
+  #game #seats .seat.p2,#game #seats .seat-empty.p2{
+    top:15%!important;left:1%!important;right:auto!important;bottom:auto!important;transform:none!important;
+  }
+  #game #seats .seat.p3,#game #seats .seat-empty.p3{
+    top:15%!important;right:1%!important;left:auto!important;bottom:auto!important;transform:none!important;
+  }
+  #game #seats .seat.p4,#game #seats .seat-empty.p4{
+    top:39%!important;left:1%!important;right:auto!important;bottom:auto!important;transform:none!important;
+  }
+  #game #seats .seat.p5,#game #seats .seat-empty.p5{
+    top:39%!important;right:1%!important;left:auto!important;bottom:auto!important;transform:none!important;
+  }
+}
