@@ -73,8 +73,10 @@ io.on('connection',socket=>{
   const r=rooms.get(socket.data.roomCode),p=r&&get(r,socket.data.playerId),seat=Number(d?.seatIndex);
   if(!r||!p||!Number.isInteger(seat)||seat<0||seat>=MAX)return;
   if(r.status!=='lobby')return fail(socket,'Ván đang diễn ra; đã khóa chức năng đổi chỗ cho đến khi kết thúc ván.');
+  if(p.host)return fail(socket,'Chủ phòng cố định ở vị trí số 1.');
   if(seat===p.seatIndex)return;
   const target=r.players.find(x=>x.id!==p.id&&x.seatIndex===seat);
+  if(target?.host)return fail(socket,'Vị trí số 1 của chủ phòng không thể đổi.');
   if(!target){p.seatIndex=seat;broadcast(r);socket.emit('seat:chosen',{seatIndex:seat});return}
   if(!target.connected||!target.socketId)return fail(socket,'Người chơi ở vị trí này đang ngoại tuyến, chưa thể gửi lời mời đổi chỗ.');
   r.seatRequests=r.seatRequests||new Map();
@@ -87,7 +89,7 @@ io.on('connection',socket=>{
  });
  socket.on('seat:swap-respond',d=>{
   const r=rooms.get(socket.data.roomCode),p=r&&get(r,socket.data.playerId),request=r?.seatRequests?.get(String(d?.requestId||''));
-  if(!r||!p||!request||request.toId!==p.id)return;if(r.status!=='lobby'){clearTimeout(request.timer);r.seatRequests.delete(request.requestId);return fail(socket,'Ván đã bắt đầu, không thể đổi chỗ cho đến khi kết thúc.');}
+  if(!r||!p||!request||request.toId!==p.id)return;if(p.host){clearTimeout(request.timer);r.seatRequests.delete(request.requestId);return fail(socket,'Chủ phòng cố định ở vị trí số 1.');}if(r.status!=='lobby'){clearTimeout(request.timer);r.seatRequests.delete(request.requestId);return fail(socket,'Ván đã bắt đầu, không thể đổi chỗ cho đến khi kết thúc.');}
   clearTimeout(request.timer);r.seatRequests.delete(request.requestId);
   const from=get(r,request.fromId);
   if(!from||!from.connected||!from.socketId||!p.connected||request.expiresAt<Date.now()||from.seatIndex!==request.fromSeat||p.seatIndex!==request.toSeat){if(from?.socketId)io.to(from.socketId).emit('seat:swap-result',{status:'expired',message:'Không thể đổi chỗ vì vị trí đã thay đổi hoặc lời mời hết hạn.'});return}
