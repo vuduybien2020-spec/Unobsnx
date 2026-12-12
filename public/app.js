@@ -86,7 +86,9 @@ $('catch').onclick=()=>{const target=room?.players?.find(p=>p.id!==me&&p.count==
 let previousTop=null,previousTurn=null,pendingSeatSwap=null;
 function visualSeatIndex(player){
  const mine=room?.players?.find(p=>p.id===me);const mySeat=Number.isInteger(mine?.seatIndex)?mine.seatIndex:0;const own=Number.isInteger(player.seatIndex)?player.seatIndex:0;
- // Slot order around the table is clockwise from top-left to top-right, right, bottom-right, bottom-left, left. The local player is fixed at the bottom; the next clockwise seat therefore appears at bottom-left (slot 4).
+ // Slot order is relative to this device: slots 0..5 go clockwise around the table.
+ // Keep the local player anchored to slot 5 (bottom-center); rotate every other
+ // player's real seat around that fixed local position on each device.
  return (own-mySeat+5+6)%6;
 }
 function updateTurnTimer(){if(room)$('catch').disabled=!(room.players||[]).some(p=>p.id!==me&&p.count===1&&!p.saidUno&&Number(p.unoCatchableAt||0)>0&&Date.now()>=Number(p.unoCatchableAt||0));const el=$('turnTimer');if(!el)return;const deadline=Number(room?.turnDeadline||0),active=!!deadline&&room?.status==='playing'&&!!room?.currentPlayerId;el.classList.toggle('hidden',!active);if(!active){el.textContent='40s';el.classList.remove('urgent');return}const ms=deadline>Date.now()?deadline-Date.now():deadline*1000-Date.now(),seconds=Math.max(0,Math.ceil(ms/1000));el.textContent=seconds+'s';el.classList.toggle('urgent',seconds<=10);}
