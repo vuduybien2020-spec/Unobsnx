@@ -1786,3 +1786,6 @@ body::before, body::after{
     top:39%!important;right:1%!important;left:auto!important;bottom:auto!important;transform:none!important;
   }
 }
+
+/* V124: stable room seat numbers 1-6 */
+.seat-number{position:absolute;left:-5px;bottom:-5px;z-index:12;min-width:22px;height:22px;padding:0 5px;border:2px solid #ffe27b;border-radius:14px;background:#6f142b;color:#fff3c8;font-size:11px;font-weight:900;line-height:18px;box-shadow:0 2px 5px #18030a;text-align:center}.seat-empty-number{display:block;margin-top:2px;color:#ffe6a2;font-size:9px;font-weight:800;line-height:1.1}
