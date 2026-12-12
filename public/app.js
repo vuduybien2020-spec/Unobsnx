@@ -91,10 +91,12 @@ function realSeatNumber(player){
  return Number.isInteger(i)&&i>=0&&i<6?i+1:1;
 }
 function visualSeatIndex(player){
- // One shared room orientation on every device: the host owns seat 1.
- // Seat indices increase clockwise from the host's fixed seat.
- const n=realSeatNumber(player);
- return n-1;
+ // Rotate the room locally so this device's player occupies the original bottom seat.
+ // Global seatNo remains identical across every device.
+ const mine=room?.players?.find(p=>p.id===me);
+ const own=Number(player?.seatIndex),my=Number(mine?.seatIndex);
+ if(Number.isInteger(own)&&Number.isInteger(my))return (own-my+5+6)%6;
+ return realSeatNumber(player)-1;
 }
 function playerSeatNumber(player){
  // The displayed number is the fixed room seat number, never rotated per viewer.

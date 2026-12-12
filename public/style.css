@@ -1832,3 +1832,11 @@ body::before, body::after{
   #seats .seat-empty.p5,#seats .seat.p5{top:17%!important;bottom:auto!important;left:auto!important;right:2%!important;transform:none!important}
   #seats .seat-empty.p6,#seats .seat.p6{top:47%!important;bottom:auto!important;left:auto!important;right:0!important;transform:none!important}
 }
+
+
+/* V129: exact action row order: UNO, catch UNO, draw, pass, message at far right. */
+#game .controls{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-areas:"uno catch draw pass chat"!important;align-items:stretch!important;gap:4px!important;width:100%!important;max-width:none!important}
+#game .controls #uno{grid-area:uno!important}#game .controls #catch{grid-area:catch!important}
+#game .controls #draw,#game .controls #wild4Accept{grid-area:draw!important}#game .controls #pass{grid-area:pass!important}
+#game .controls #chatFab.chat-row-button{grid-area:chat!important;position:static!important;inset:auto!important;display:grid!important;place-items:center!important;align-self:stretch!important;width:100%!important;min-width:0!important;height:auto!important;min-height:43px!important;margin:0!important;padding:4px 0!important;border:2px solid #ffe08a!important;border-radius:18px!important;background:linear-gradient(180deg,#c13be8,#6410a3)!important;color:#fff!important;font-size:20px!important;line-height:1!important;box-shadow:0 4px 0 #390817,0 0 12px #e6a3ff66!important;z-index:5!important}
+#game .controls .action{min-width:0!important;width:100%!important;min-height:43px!important;padding:5px 1px!important;font-size:clamp(7px,2.05vw,10px)!important;white-space:nowrap!important;border-width:2px!important}
