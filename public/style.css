@@ -1851,3 +1851,11 @@ body::before, body::after{
   #game #seats .seat.p5,#game #seats .seat-empty.p5{top:48%!important;left:1%!important;right:auto!important;bottom:auto!important;transform:none!important;display:flex!important}
   #game #seats .seat.p6,#game #seats .seat-empty.p6{top:19%!important;left:1%!important;right:auto!important;bottom:auto!important;transform:none!important;display:flex!important}
 }
+
+
+/* V133: show remaining card count on avatar instead of seat number;
+   move top-center seat slightly upward to keep it clear of the UNO table. */
+.seat .seat-number{min-width:25px!important;height:25px!important;padding:0 6px!important;line-height:21px!important;font-size:12px!important;font-variant-numeric:tabular-nums!important}
+@media (max-width:900px) and (orientation:portrait){
+  #game #seats .seat.p1,#game #seats .seat-empty.p1{top:.5%!important}
+}
