@@ -1821,3 +1821,14 @@ body::before, body::after{
   #game .tet-outside-decor .outside-ribbon{top:5.5vh!important;width:80vw!important;max-height:6.5vh!important}
   #game .tet-outside-decor .outside-food{top:66vh!important;width:26vw!important;height:11vh!important}
 }
+
+
+/* V127: fixed room-wide seat map anchored to host seat 1; clockwise on every device. */
+@media (max-width: 900px) and (orientation: portrait){
+  #seats .seat-empty.p1,#seats .seat.p1{top:auto!important;bottom:29%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+  #seats .seat-empty.p2,#seats .seat.p2{top:auto!important;bottom:29%!important;left:1%!important;right:auto!important;transform:none!important}
+  #seats .seat-empty.p3,#seats .seat.p3{top:47%!important;bottom:auto!important;left:0!important;right:auto!important;transform:none!important}
+  #seats .seat-empty.p4,#seats .seat.p4{top:2%!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+  #seats .seat-empty.p5,#seats .seat.p5{top:17%!important;bottom:auto!important;left:auto!important;right:2%!important;transform:none!important}
+  #seats .seat-empty.p6,#seats .seat.p6{top:47%!important;bottom:auto!important;left:auto!important;right:0!important;transform:none!important}
+}
