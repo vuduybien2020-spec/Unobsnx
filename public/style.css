@@ -1789,3 +1789,35 @@ body::before, body::after{
 
 /* V124: stable room seat numbers 1-6 */
 .seat-number{position:absolute;left:-5px;bottom:-5px;z-index:12;min-width:22px;height:22px;padding:0 5px;border:2px solid #ffe27b;border-radius:14px;background:#6f142b;color:#fff3c8;font-size:11px;font-weight:900;line-height:18px;box-shadow:0 2px 5px #18030a;text-align:center}.seat-empty-number{display:block;margin-top:2px;color:#ffe6a2;font-size:9px;font-weight:800;line-height:1.1}
+
+/* V125: user-approved portrait layout — ribbon above the upper seats,
+   Tet food trays down in the lower left/right clear corners. */
+@media (max-width: 900px) and (orientation: portrait){
+  #game .tet-outside-decor{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    z-index:4!important;pointer-events:none!important;overflow:visible!important;
+  }
+  #game .tet-outside-decor .outside-ribbon{
+    position:absolute!important;left:50%!important;right:auto!important;
+    top:5.2vh!important;bottom:auto!important;
+    width:min(76vw,500px)!important;height:auto!important;max-height:7vh!important;
+    transform:translateX(-50%)!important;object-fit:contain!important;
+    z-index:9!important;pointer-events:none!important;
+  }
+  #game .tet-outside-decor .outside-food{
+    position:absolute!important;top:66vh!important;bottom:auto!important;
+    width:clamp(88px,25vw,150px)!important;
+    height:clamp(70px,12vh,112px)!important;
+    object-fit:contain!important;z-index:4!important;pointer-events:none!important;
+  }
+  #game .tet-outside-decor .food-left{
+    left:7%!important;right:auto!important;transform:none!important;
+  }
+  #game .tet-outside-decor .food-right{
+    right:7%!important;left:auto!important;transform:none!important;
+  }
+}
+@media (max-width: 390px) and (orientation: portrait){
+  #game .tet-outside-decor .outside-ribbon{top:5.5vh!important;width:80vw!important;max-height:6.5vh!important}
+  #game .tet-outside-decor .outside-food{top:66vh!important;width:26vw!important;height:11vh!important}
+}
