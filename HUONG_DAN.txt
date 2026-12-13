@@ -1,0 +1,4 @@
+UNO TET 2027 - PATCH AVATAR NAM/NU + 12 CON GIAP
+
+Ghi de server.js, public/app.js, public/index.html, public/style.css va them 24 file avatar-*.png vao public/assets/. Commit/push GitHub de Railway deploy.
+Vi du Nam + Dau = avatar-male-dau.png; Nu + Dau = avatar-female-dau.png.
