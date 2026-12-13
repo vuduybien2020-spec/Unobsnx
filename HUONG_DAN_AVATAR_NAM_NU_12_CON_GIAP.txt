@@ -1,0 +1,24 @@
+UNO TET 2027 - AVATAR NAM/NU + 12 CON GIAP
+
+Nguon chuan: Unobsnx-main (5).zip
+
+CACH CHON:
+1. Chon gioi tinh nhan vat: Nam hoac Nu.
+2. Chon mot trong 12 con giap: Ty, Suu, Dan, Mao, Thin, Ty, Ngo, Mui, Than, Dau, Tuat, Hoi.
+3. Khung xem truoc tu dong ghep anh dung theo gioi tinh + con giap.
+4. Khi vao phong, avatar cua moi nguoi duoc hien thi dong bo theo lua chon da gui len may chu.
+
+QUY TAC ANH:
+/assets/avatar-male-{con-giap}.png
+/assets/avatar-female-{con-giap}.png
+Tong cong 24 anh, da co san trong nguon Unobsnx-main (5).
+
+FILE THAY DOI TRONG BAN VA:
+- public/app.js: doc lua chon gioi tinh, ghep avatar, gui gender/avatarKey khi vao phong/tao phong, hien thi avatar trong danh sach ghe va bang xep hang.
+- public/index.html: doi tham so cache app.js de trinh duyet tai ma moi.
+
+server.js cua nguon nay da ho tro gender va avatarKey trong tao phong, vao phong va du lieu phong; khong can thay server.js.
+
+DEPLOY:
+Giai nen ban va, chep de 2 file theo dung thu muc public/ vao repository, commit/push GitHub de Railway deploy.
+Neu muon thay toan bo ma nguon, dung goi BAN_HOAN_CHINH.
