@@ -1866,3 +1866,11 @@ body::before, body::after{
 .seat .seat-turn-timer.urgent{animation:seatTimerPulse .55s ease-in-out infinite alternate!important;background:linear-gradient(145deg,#ff3d24,#a40012)!important}
 @keyframes seatTimerPulse{from{transform:scale(1);box-shadow:0 2px 7px #23000a,0 0 7px #ffcf4d88}to{transform:scale(1.13);box-shadow:0 2px 9px #23000a,0 0 16px #ff3c25}}
 @media(max-width:700px){.seat .seat-turn-timer{top:-11px!important;right:-14px!important;min-width:36px!important;height:23px!important;padding:1px 5px!important;font-size:12px!important}}
+
+
+/* V136: persistent countdown badge rendered inside active avatar; #turnTimer stays in table DOM. */
+.seat .avatar-wrap{position:relative!important;overflow:visible!important}
+.seat .avatar-turn-timer{position:absolute!important;top:-12px!important;right:-15px!important;left:auto!important;bottom:auto!important;z-index:60!important;min-width:42px!important;height:27px!important;padding:1px 7px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border:2px solid #ffe27b!important;border-radius:18px!important;background:linear-gradient(145deg,#e52b36,#8f1027)!important;color:#fff!important;font:900 14px 'Baloo 2',sans-serif!important;line-height:1!important;text-shadow:0 1px 2px #47000b!important;box-shadow:0 2px 7px #23000a,0 0 10px #ffcf4d88!important;white-space:nowrap!important;pointer-events:none!important}
+.seat .avatar-turn-timer.urgent{animation:seatTimerPulse .55s ease-in-out infinite alternate!important;background:linear-gradient(145deg,#ff3d24,#a40012)!important}
+.seat .avatar-turn-timer.hidden{display:none!important}
+@media(max-width:700px){.seat .avatar-turn-timer{top:-11px!important;right:-13px!important;min-width:38px!important;height:24px!important;font-size:13px!important;padding:1px 5px!important}}
