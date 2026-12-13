@@ -1842,26 +1842,20 @@ body::before, body::after{
 #game .controls .action{min-width:0!important;width:100%!important;min-height:43px!important;padding:5px 1px!important;font-size:clamp(7px,2.05vw,10px)!important;white-space:nowrap!important;border-width:2px!important}
 
 
-/* FINAL 6-seat room layout: clockwise physical positions, rotated per device. */
-.seat-number{display:none!important}
-.avatar-preview-box{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 2px;padding:10px;border:2px solid #d6a34b;border-radius:18px;background:#fff4d5;color:#6a1b2d;font-weight:800}
-.avatar-preview-box img{width:88px;height:88px;object-fit:cover;border-radius:50%;border:3px solid #f1c75c;box-shadow:0 3px 12px #7b263655}
-.join-choices select{width:100%;border:2px solid #d9a84c;border-radius:12px;padding:12px;color:#40101c;background:#fff9e8;font:inherit;font-weight:800}
-@media screen and (max-width:600px) and (orientation:portrait){
- #game .seats{top:74px!important;inset-inline:0!important;bottom:0!important;overflow:visible!important;z-index:12!important;pointer-events:none!important}
- #game .seats .seat,#game .seats .seat-empty{position:absolute!important;width:clamp(76px,21vw,104px)!important;max-width:104px!important;pointer-events:auto!important;z-index:12!important}
- #game .seats .seat .avatar-wrap{width:clamp(54px,15vw,70px)!important;height:clamp(54px,15vw,70px)!important;margin:0 auto!important}
- #game .seats .seat .avatar-img{width:100%!important;height:100%!important;object-fit:cover!important}
- #game .seats .seat .seat-name{display:block!important;max-width:100%!important;margin:2px auto 0!important;font-size:clamp(9px,2.7vw,12px)!important;line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
- #game .seats .seat .seat-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:2px auto 0!important;padding:3px 9px!important;border:1.5px solid #f3d16f!important;border-radius:20px!important;background:#4d0a1d!important;color:#fff1c9!important;font-size:clamp(10px,2.8vw,13px)!important;line-height:1.15!important;white-space:nowrap!important}
- #game .seats .seat .poke-btn{display:block!important;position:relative!important;margin:3px auto 0!important;padding:3px 8px!important;min-height:22px!important;font-size:clamp(8px,2.3vw,10px)!important;line-height:1.1!important;white-space:nowrap!important;z-index:15!important}
- /* Clockwise around the table: top, upper-right, lower-right, bottom, lower-left, upper-left. */
- #game .seats .seat.p1,#game .seats .seat-empty.p1{top:0!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important}
- #game .seats .seat.p2,#game .seats .seat-empty.p2{top:18%!important;right:1%!important;left:auto!important;bottom:auto!important;transform:none!important}
- #game .seats .seat.p3,#game .seats .seat-empty.p3{top:49%!important;right:0!important;left:auto!important;bottom:auto!important;transform:none!important}
- #game .seats .seat.p4,#game .seats .seat-empty.p4{top:auto!important;bottom:27%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
- #game .seats .seat.p5,#game .seats .seat-empty.p5{top:49%!important;left:0!important;right:auto!important;bottom:auto!important;transform:none!important}
- #game .seats .seat.p6,#game .seats .seat-empty.p6{top:18%!important;left:1%!important;right:auto!important;bottom:auto!important;transform:none!important}
- #game .seats .seat.active .avatar-wrap{box-shadow:0 0 0 3px #ffe65a,0 0 19px 6px #ffdc4c!important}
- #game .seats .seat.my-seat{z-index:14!important}
+/* FIX SEAT RING 6: clockwise visual slots; local player remains at bottom (slot 4). */
+@media (max-width: 900px) and (orientation: portrait){
+  #game #seats .seat.p1,#game #seats .seat-empty.p1{top:2%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;display:flex!important}
+  #game #seats .seat.p2,#game #seats .seat-empty.p2{top:19%!important;right:1%!important;left:auto!important;bottom:auto!important;transform:none!important;display:flex!important}
+  #game #seats .seat.p3,#game #seats .seat-empty.p3{top:48%!important;right:1%!important;left:auto!important;bottom:auto!important;transform:none!important;display:flex!important}
+  #game #seats .seat.p4,#game #seats .seat-empty.p4{top:auto!important;bottom:22%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:flex!important}
+  #game #seats .seat.p5,#game #seats .seat-empty.p5{top:48%!important;left:1%!important;right:auto!important;bottom:auto!important;transform:none!important;display:flex!important}
+  #game #seats .seat.p6,#game #seats .seat-empty.p6{top:19%!important;left:1%!important;right:auto!important;bottom:auto!important;transform:none!important;display:flex!important}
+}
+
+
+/* V133: show remaining card count on avatar instead of seat number;
+   move top-center seat slightly upward to keep it clear of the UNO table. */
+.seat .seat-number{min-width:25px!important;height:25px!important;padding:0 6px!important;line-height:21px!important;font-size:12px!important;font-variant-numeric:tabular-nums!important}
+@media (max-width:900px) and (orientation:portrait){
+  #game #seats .seat.p1,#game #seats .seat-empty.p1{top:.5%!important}
 }
