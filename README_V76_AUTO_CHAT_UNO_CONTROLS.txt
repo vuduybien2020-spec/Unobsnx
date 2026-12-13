@@ -26,3 +26,9 @@ Not performed:
 Deployment:
 - Upload the full source ZIP to the existing Railway project, preserving its environment variables (especially DATABASE_URL and PUBLIC_BASE_URL).
 - After deployment, open the app with a hard refresh / clear site cache so V76 assets load.
+
+V77 AUTO CHAT COMPLETION (2026-12-13)
+- When a player is caught for failing to call UNO, the penalized player automatically shows 😭 and the catcher shows 'đi đâu con sâu 😁'.
+- When a turn timer expires while the player owes a draw penalty, that player automatically shows 😭 after drawing the penalty cards.
+- Existing automatic special-card messages remain: +2 'Niềm vui nhân đôi 😄'; +4 'May mắn +4 🤣'; Skip 'Xin lỗi nhé, mất lượt rồi! 😜'; Reverse 'Quay xe! Đổi chiều thôi! 🔄'; Wild 'Đỡ chiêu này nhé! 🌈'.
+- UNO grace period remains server-enforced at 500 ms; catch is available through the following turn window.
