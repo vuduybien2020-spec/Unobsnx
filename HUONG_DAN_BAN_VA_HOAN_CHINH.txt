@@ -1,0 +1,27 @@
+UNO TET 2027 - BAN SUA GHE + AVATAR
+
+1) Ban sua (PATCH):
+- Giai nen ZIP ban sua vao thu muc goc repository.
+- Ghi de server.js va cac file public/ theo dung duong dan.
+- Copy 24 file public/assets/avatar-*.png vao public/assets/.
+- Commit va push GitHub de Railway deploy.
+
+2) Ban hoan chinh:
+- Giai nen ZIP hoan chinh.
+- Thu muc Unobsnx-main la ma nguon day du da tich hop thay doi.
+- Dung lam bo ma nguon thay the neu muon cap nhat toan bo repository.
+
+CAC THAY DOI:
+- Server chon ngau nhien seatOneIndex khi tao phong; day la vi tri vat ly so 1.
+- So ghe 2..6 tang theo chieu kim dong ho tu seatOneIndex.
+- Moi thiet bi xoay rieng goc nhin: nguoi dang dung thiet bi luon o vi tri duoi giua.
+- O ghe trong duoc anh xa ve seatIndex vat ly dung, khong lay slot hien thi lam seatIndex.
+- Chu phong co the doi ghe trong lobby; doi ghe la hoan doi seatIndex. Khi dang choi thi khoa doi ghe.
+- Luot dau tien la nguoi ngoi ngay sau ghe hien tai cua chu phong theo chieu kim dong ho.
+- Bo so ghe tren avatar; so la bai con lai hien thi trong khung duoi ten; nut CHOC duoc giu rieng.
+- Giao dien chon avatar co gioi tinh Nam/Nu va 12 con giap; avatar duoc dong bo cho ca phong.
+
+KIEM TRA:
+- Da chay node --check cho server.js va public/app.js.
+- Da kiem tra ZIP integrity.
+- Chua thuc hien kiem thu live tren Railway / nhieu dien thoai.
