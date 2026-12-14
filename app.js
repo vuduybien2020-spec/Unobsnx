@@ -54,7 +54,7 @@ function animateCardFlight(d){
  anim.oncancel=()=>card.remove();
 }
 socket.on('game:started',()=>toast('Đã chia bài! Chúc mọi người chơi vui vẻ.'));
-socket.on('uno:shout',d=>{showUnoCelebration(d);goatEffect('goat-boost',2200);});
+socket.on('uno:shout',d=>{showUnoCelebration(d);goatEffect('goat-boost',2200);goatSay('UNO rồi! Cao thủ! 🔥')});
 $('startGame').onclick=()=>{if(!isHost)return toast('Chỉ chủ phòng mới được bắt đầu.');if(!room||room.players.length<2)return toast('Cần ít nhất 2 người chơi để chia bài.');socket.emit('game:start')};
 function renderHand(){
  const host=$('hand'); if(!host)return; host.replaceChildren();
@@ -112,10 +112,10 @@ function ensureTurnFlow(){
 }
 
 // V90: playful reactions for the single animated Tet goat.
-let goatIdleTimer=null,goatEffectTimer=null,goatBubbleTimer=null,goatAutoChatTimer=null;
-const goatAutoLines=['🤣','😭','🔥'];
-function goatSay(emoji,duration=2600){const orbit=document.querySelector('#game .dragon-orbit');if(!orbit)return;let bubble=orbit.querySelector('.goat-chat-bubble');if(!bubble){bubble=document.createElement('div');bubble.className='goat-chat-bubble hidden';bubble.setAttribute('aria-live','polite');orbit.append(bubble)}const allowed=['🤣','😭','🔥'];bubble.textContent=allowed.includes(emoji)?emoji:'🤣';bubble.setAttribute('aria-label','Dê phản ứng '+bubble.textContent);bubble.classList.remove('hidden');bubble.classList.remove('goat-chat-pop');void bubble.offsetWidth;bubble.classList.add('goat-chat-pop');clearTimeout(goatBubbleTimer);goatBubbleTimer=setTimeout(()=>bubble.classList.add('hidden'),duration)}
-function scheduleGoatAutoChat(){clearTimeout(goatAutoChatTimer);if(!isHost||!room||room.players.length<2)return;const delay=45000+Math.floor(Math.random()*45000);goatAutoChatTimer=setTimeout(()=>{if(socket.connected&&room&&room.players.length>=2)socket.emit('goat:chat',{message:goatAutoLines[Math.floor(Math.random()*goatAutoLines.length)]});scheduleGoatAutoChat()},delay)}
+let goatIdleTimer=null,goatEffectTimer=null,goatBubbleTimer=null,goatAutoChatTimer=null,lastGoatLine='';
+const goatAutoLines=['Tết vui nha! 🧧','Đánh lẹ lên! 😝','Dê đang hóng! 👀','Ai sắp UNO? 😆','Bài đẹp quá ta! 🍀','Đừng run nha! 😂','Dê chúc phát tài! 💰','Căng nha cả nhà! 🔥','Lật kèo đi nào! 😜','Dê thấy hết nha! 🐐','Nhanh tay nào!','Tết này thắng lớn! 🏆','Ai giữ +4 đó? 🤣','Bình tĩnh nha! 😁','Dê xin lì xì! 🧧'];
+function goatSay(message,duration=4800){const orbit=document.querySelector('#game .dragon-orbit');if(!orbit||!message)return;let bubble=orbit.querySelector('.goat-chat-bubble');if(!bubble){bubble=document.createElement('div');bubble.className='goat-chat-bubble hidden';bubble.setAttribute('aria-live','polite');orbit.append(bubble)}bubble.textContent=String(message).slice(0,54);bubble.setAttribute('aria-label','Dê Tết: '+bubble.textContent);bubble.classList.remove('hidden','goat-chat-pop');void bubble.offsetWidth;bubble.classList.add('goat-chat-pop');clearTimeout(goatBubbleTimer);goatBubbleTimer=setTimeout(()=>bubble.classList.add('hidden'),duration)}
+function scheduleGoatAutoChat(){if(goatAutoChatTimer||!isHost)return;goatAutoChatTimer=setInterval(()=>{if(!socket.connected||!room||room.players.length<2||room.status!=='playing')return;let line;do{line=goatAutoLines[Math.floor(Math.random()*goatAutoLines.length)]}while(line===lastGoatLine&&goatAutoLines.length>1);lastGoatLine=line;socket.emit('goat:chat',{message:line})},20000)}
 function goatEffect(kind,duration=1700){
  const goat=document.querySelector('#game .dragon-orbit');if(!goat)return;
  goat.classList.remove('goat-react-happy','goat-react-shock','goat-react-cry','goat-react-win','goat-sleeping','goat-boost');
@@ -135,10 +135,11 @@ function resetGoatIdle(){
 }
 function goatCardReaction(card){
  const v=String(card?.value||card?.type||'').toLowerCase().replace(/\\s/g,'');
- if(v.includes('+4')||v.includes('draw4')||v.includes('wild4')){goatEffect('goat-react-shock',2200);goatSay('🤣')}
- else if(v.includes('+2')||v.includes('draw2')){goatEffect('goat-react-happy',1800);goatSay('🔥')}
- else if(v.includes('skip'))goatSay('🤣');
- else if(v.includes('reverse'))goatSay('🔥');
+ if(v.includes('+4')||v.includes('draw4')||v.includes('wild4')){goatEffect('goat-react-shock',2200);goatSay('Úi! +4 đau nha! 🤣')}
+ else if(v.includes('+2')||v.includes('draw2')){goatEffect('goat-react-happy',1800);goatSay('+2! Lì xì bài nha! 🎁')}
+ else if(v.includes('skip'))goatSay('Mất lượt rồi nha! 😜');
+ else if(v.includes('reverse'))goatSay('Quay xe! 🔄');
+ else if(v==='wild'||v.includes('wild-card'))goatSay('Đổi màu đi! 🌈');
 }
 // V77: visible hanging lanterns with a gentle pendulum swing.
 function ensureSwingLanterns(){const game=document.querySelector('#game');if(!game)return;for(const side of ['left','right']){if(!game.querySelector('.swing-lantern.'+side)){const el=document.createElement('div');el.className='swing-lantern '+side;el.setAttribute('aria-hidden','true');game.append(el)}}}
@@ -195,7 +196,7 @@ function restoreActiveChatBubbles(){
 }
 socket.on('chat:message',d=>{if(room){room.chat=Array.isArray(room.chat)?room.chat:[];room.chat.push(d);room.chat=room.chat.slice(-30)}addMessage(d)});
 socket.on('chat:bubble',showChatBubble);
-socket.on('goat:chat',d=>{if(d?.message)goatSay(d.message,2600)});
+socket.on('goat:chat',d=>{if(d?.message)goatSay(d.message,4800)});
 function renderMessages(a){$('messages').innerHTML='';a.forEach(addMessage)}function addMessage(d){const e=document.createElement('div');e.className='message';const b=document.createElement('b');b.textContent=d.name+': ';e.append(b,document.createTextNode(d.message));$('messages').append(e);$('messages').scrollTop=$('messages').scrollHeight}
 function showUnoCelebration(d){const layer=document.createElement('div');layer.className='uno-celebration';layer.innerHTML='<div class="uno-celebration-text">UNO!</div><div class="uno-celebration-caption"></div>';layer.querySelector('.uno-celebration-caption').textContent=(d?.name||'Người chơi')+' hô UNO!';document.body.append(layer);for(let i=0;i<8;i++){const spark=document.createElement('i');spark.className='uno-spark';spark.style.setProperty('--a',(i*45)+'deg');layer.append(spark)}playFx('win');setTimeout(()=>layer.remove(),2300)}
 socket.on('game:finished',d=>{playFx(d.winnerId===me?'win':'lose');goatEffect('goat-react-win',2800);goatSay('🔥');if(d.series?.status==='complete'||d.series?.status==='tiebreak'){$('resultModal').classList.add('hidden');return}$('winnerText').textContent=d.winner+' CHIẾN THẮNG!';$('newGame').classList.remove('hidden');$('resultModal').classList.remove('hidden');if(d.series?.status==='playing')$('newGame').textContent=`CHIA VÁN ${d.series.currentRound}/${d.series.totalRounds}`;else $('newGame').textContent='CHƠI VÁN MỚI'});$('newGame').onclick=()=>{if(!isHost)return toast('Chỉ chủ phòng mới được mở ván mới.');if(room?.series?.status==='tiebreak'||room?.series?.status==='complete')return toast('Loạt ván đã kết thúc.');socket.emit('game:start');$('resultModal').classList.add('hidden')};$('closeResult').onclick=()=>$('resultModal').classList.add('hidden');
@@ -216,7 +217,7 @@ function syncVoicePeers(){if(!room||!me)return;room.players.filter(p=>p.connecte
 async function setVoiceMic(on){if(on===voiceMicOn)return;if(on){try{localVoiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});voiceMicOn=true;for(const [id,pc] of voicePeers){const sender=pc.getSenders().find(x=>x.track?.kind==='audio');const track=localVoiceStream.getAudioTracks()[0];if(sender)await sender.replaceTrack(track);else pc.addTrack(track,localVoiceStream)}syncVoicePeers();toast('Micro đã bật. Mọi người trong phòng có thể nghe bạn.')}catch(e){voiceMicOn=false;toast(e.name==='NotAllowedError'?'Bạn chưa cấp quyền micro. Hãy cho phép micro trong trình duyệt.':'Không thể bật micro trên thiết bị này.');return}}else{voiceMicOn=false;if(localVoiceStream){localVoiceStream.getTracks().forEach(t=>t.stop());localVoiceStream=null}for(const pc of voicePeers.values()){const sender=pc.getSenders().find(x=>x.track?.kind==='audio');if(sender)try{await sender.replaceTrack(null)}catch{}}toast('Đã tắt micro.')};$('voiceMic').classList.toggle('voice-on',voiceMicOn);$('voiceMic').textContent=voiceMicOn?'🎙️':'🔇';socket.emit('voice:status',{enabled:voiceMicOn})}
 function setVoiceListen(on){voiceListenOn=on;for(const audio of remoteAudio.values()){audio.muted=!on;if(on)audio.play().catch(()=>{})}$('voiceListen').classList.toggle('voice-on',on);$('voiceListen').textContent=on?'🎧':'🔕';toast(on?'Đang bật nghe giọng nói trong phòng.':'Đã tắt nghe giọng nói.')}
 $('voiceMic').onclick=()=>setVoiceMic(!voiceMicOn);$('voiceListen').onclick=()=>setVoiceListen(!voiceListenOn);
-socket.on('room:state',s=>{room=s;renderRoom();syncVoicePeers();scheduleGoatAutoChat()});
+socket.on('room:state',s=>{room=s;renderRoom();renderBau(s);const multi=!!(s.gameMode&&s.gameMode!=='uno');$('baucuaPanel')?.classList.toggle('hidden',s.gameMode!=='baucua');document.querySelector('.table-area')?.classList.toggle('baucua-active',s.gameMode==='baucua');$('changeGameBtn')?.classList.toggle('hidden',multi);$('returnUnoBtn')?.classList.toggle('hidden',!multi);if(s.modeVote)renderModeVote(s.modeVote);else if(!activeModeVote)$('modeVoteModal')?.classList.add('hidden');syncVoicePeers();scheduleGoatAutoChat()});
 socket.on('voice:signal',async d=>{try{const pc=voicePeer(d.fromId);if(d.description){if(d.description.type==='offer'&&pc.signalingState!=='stable'){try{await pc.setLocalDescription({type:'rollback'})}catch{}}await pc.setRemoteDescription(d.description);if(d.description.type==='offer'){const answer=await pc.createAnswer();await pc.setLocalDescription(answer);socket.emit('voice:signal',{targetId:d.fromId,description:pc.localDescription})}}else if(d.candidate){await pc.addIceCandidate(d.candidate)}}catch(e){console.warn('voice signal',e)}});
 window.addEventListener('pagehide',()=>{if(localVoiceStream)localVoiceStream.getTracks().forEach(t=>t.stop());voicePeers.forEach(pc=>pc.close())});
 
@@ -249,3 +250,25 @@ socket.on('series:tiebreak-progress',d=>{$('rpsStatus').textContent=`Đã có ${
 socket.on('series:tiebreak-result',d=>{if(d.tie){$('rpsStatus').textContent='Hòa! Hai người chọn lại nhé.';document.querySelectorAll('[data-rps]').forEach(b=>{b.disabled=false;b.classList.remove('selected')})}});
 document.querySelectorAll('[data-rps]').forEach(b=>b.onclick=()=>{socket.emit('series:rps-choice',{choice:b.dataset.rps});b.disabled=true;b.classList.add('selected');$('rpsStatus').textContent='Đã chọn. Đang chờ người còn lại…'});
 socket.on('series:complete',d=>{ $('rpsModal').classList.add('hidden');$('resultModal').classList.add('hidden');$('seriesChampion').textContent=`🏆 ${d.championName} VÔ ĐỊCH!`;$('seriesFinalStandings').innerHTML=(d.standings||[]).map((p,i)=>`<div class="rank-row ${p.id===me?'is-me':''}"><span class="rank-number">${i+1}</span><b>${esc(p.name)}</b><strong>${p.wins} 🏆</strong></div>`).join('');$('seriesResultModal').classList.remove('hidden')});$('seriesResultClose').onclick=()=>$('seriesResultModal').classList.add('hidden');
+
+
+// V139 — server-authoritative unanimous vote for in-table game switching.
+let activeModeVote=null, myModeVoteSent=false;
+const modeNames={uno:'UNO Tết',xilat:'Xì Lát Online',baucua:'Bầu Cua Tôm Cá'};
+function renderModeVote(v){activeModeVote=v;$('modeVoteTitle').textContent=`ĐỔI SANG ${modeNames[v.game]||'TRÒ CHƠI'}?`;$('modeVoteInfo').textContent=`${v.requestedByName||'Một người chơi'} đề nghị đổi trò. Cần tất cả ${v.eligible.length} người đồng ý trong 30 giây.`;const yes=Object.values(v.votes||{}).filter(Boolean).length;$('modeVotePlayers').innerHTML=v.eligible.map(p=>{const vote=Object.prototype.hasOwnProperty.call(v.votes||{},p.id)?(v.votes[p.id]?'ĐỒNG Ý':'KHÔNG ĐỒNG Ý'):'CHƯA BỎ PHIẾU';return `<div class="mode-vote-row"><b>${esc(p.name)}${p.id===me?' (Bạn)':''}</b><span>${vote}</span></div>`}).join('')+`<p class="mode-vote-count">Đã đồng ý: ${yes}/${v.eligible.length}</p>`;$('modeVoteYes').disabled=!!v.votes?.[me];$('modeVoteNo').disabled=!!v.votes?.[me];$('modeVoteModal').classList.remove('hidden')}
+$('changeGameBtn')?.addEventListener('click',()=>{if(!room)return;if(room.gameMode&&room.gameMode!=='uno')return toast('Bàn đang chơi '+modeNames[room.gameMode]+'.');$('modeSelectModal').classList.remove('hidden')});
+$('modeSelectClose')?.addEventListener('click',()=>$('modeSelectModal').classList.add('hidden'));
+$('requestXilat')?.addEventListener('click',()=>toast('Xì Lát đang được hoàn thiện; hiện chưa mở để tránh vào màn hình chưa có luật chơi.'));
+$('requestBaucua')?.addEventListener('click',()=>{socket.emit('mode:request',{game:'baucua'});$('modeSelectModal').classList.add('hidden')});
+$('modeVoteYes')?.addEventListener('click',()=>{if(!activeModeVote)return;socket.emit('mode:vote',{id:activeModeVote.id,agree:true});$('modeVoteYes').disabled=true;$('modeVoteNo').disabled=true});
+$('modeVoteNo')?.addEventListener('click',()=>{if(!activeModeVote)return;socket.emit('mode:vote',{id:activeModeVote.id,agree:false});$('modeVoteYes').disabled=true;$('modeVoteNo').disabled=true});
+$('modeVoteClose')?.addEventListener('click',()=>{$('modeVoteModal').classList.add('hidden')});
+$('returnUnoBtn')?.addEventListener('click',()=>socket.emit('mode:return-uno'));
+socket.on('mode:vote-start',renderModeVote);
+socket.on('mode:vote-result',d=>{activeModeVote=null;$('modeVoteModal').classList.add('hidden');toast(d.message||(d.passed?'Đã chuyển trò.':'Không chuyển trò.'))});
+socket.on('mode:changed',d=>toast(d.message||'Đã đổi trò.'));
+
+// V140 — shared server-authoritative Bầu Cua round (no wagers or redeemable rewards).
+const animalNames={bau:'Bầu',cua:'Cua',tom:'Tôm',ca:'Cá',ga:'Gà',nai:'Nai'};const animalEmoji={bau:'🍐',cua:'🦀',tom:'🦐',ca:'🐟',ga:'🐓',nai:'🦌'};let myBauPick=null;
+function renderBau(s){if(!s?.baucua||s.gameMode!=='baucua')return;const b=s.baucua;$('baucuaRound').textContent=`Lượt ${b.round} · ${b.phase==='pick'?'Chọn một linh vật':'Kết quả'}`;document.querySelectorAll('[data-animal]').forEach(x=>{x.classList.toggle('selected',b.picks?.[me]===x.dataset.animal);x.disabled=b.phase!=='pick'});$('baucuaStatus').textContent=b.phase==='pick'?`Đã chọn: ${b.picks?.[me]?animalNames[b.picks[me]]:'chưa chọn'} · ${Object.keys(b.picks||{}).length}/${(s.players||[]).filter(p=>p.connected).length} người đã chọn.`:'Kết quả đã được công bố cho cả bàn.';$('baucuaDice').textContent=b.results?.map(x=>animalEmoji[x]).join('　')||'🎲　🎲　🎲';$('baucuaRoll').classList.toggle('hidden',b.phase!=='pick');$('baucuaRoll').disabled=Object.keys(b.picks||{}).length<(s.players||[]).filter(p=>p.connected).length;$('baucuaNext').classList.toggle('hidden',b.phase!=='result');}
+document.querySelectorAll('[data-animal]').forEach(btn=>btn.addEventListener('click',()=>{if(room?.gameMode!=='baucua')return;myBauPick=btn.dataset.animal;socket.emit('baucua:pick',{animal:myBauPick})}));$('baucuaRoll')?.addEventListener('click',()=>socket.emit('baucua:roll'));$('baucuaNext')?.addEventListener('click',()=>socket.emit('baucua:next'));socket.on('baucua:result',d=>{const faces=d.dice.map(x=>animalEmoji[x]||'🎲');$('baucuaDice').textContent=faces.join('　');const mine=d.picks?.[me];const hits=d.dice.filter(x=>x===mine).length;$('baucuaStatus').textContent=mine?`Bạn chọn ${animalNames[mine]} · xuất hiện ${hits} lần.`:'Kết quả đã mở!';playFx('win')});
