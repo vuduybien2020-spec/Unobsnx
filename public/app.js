@@ -1,20 +1,28 @@
 const socket=io(),$=id=>document.getElementById(id);
 let xiHand=[],xiScore=0,modeVoteLocal=null;
 function ensureMultiGamePanel(){let panel=$('multiGamePanel');if(panel)return panel;panel=document.createElement('section');panel.id='multiGamePanel';panel.className='multi-game-panel hidden';const game=$('game');const heading=game?.querySelector('.game-heading');if(heading)heading.after(panel);else game?.prepend(panel);return panel}
+function ensureGameLauncher(){let b=$('gameLauncher');if(b)return b;const game=$('game');b=document.createElement('button');b.id='gameLauncher';b.className='game-launcher';b.type='button';b.innerHTML='A♠<small>🎲</small>';b.title='Chọn trò chơi';game?.append(b);b.addEventListener('click',()=>{const m=ensureMultiGamePanel();m.classList.toggle('hidden');if(!m.classList.contains('hidden'))renderMultiGame()});return b}
 function xiCard(c){if(!c)return '🂠';const red=c.suit==='♥'||c.suit==='♦';return `<span class="xi-card ${red?'red':''}"><b>${esc(c.rank)}</b><i>${esc(c.suit)}</i></span>`}
 function renderMultiGame(){
  if(!room)return;
  const panel=ensureMultiGamePanel(),mode=room.gameMode||'uno',active=mode!=='uno';
- panel.classList.toggle('hidden',false);
- $('game').classList.toggle('xilat-active',mode==='xilat'||mode==='baucua');
- const voteHtml=room.modeVote?`<div class="xi-vote"><b>Đề nghị chuyển sang ${room.modeVote.game==='xilat'?'Xì Lát':'Bầu Cua'}</b><p>Đồng ý: ${Object.values(room.modeVote.votes||{}).filter(Boolean).length}/${room.modeVote.eligible?.length||0}</p><button id="xiVoteYes">ĐỒNG Ý</button><button id="xiVoteNo">KHÔNG ĐỒNG Ý</button></div>`:'';
+ if(mode!=='uno')panel.classList.remove('hidden');
+ $('game').classList.toggle('xilat-active',mode==='xilat'||mode==='baucua'||mode==='caro');ensureGameLauncher().classList.toggle('hidden',mode!=='uno');
+ const voteHtml=room.modeVote?`<div class="xi-vote"><b>Đề nghị chuyển sang ${({xilat:'Xì Lát',baucua:'Bầu Cua',caro:'Caro'})[room.modeVote.game]||'trò chơi'}</b><p>Đồng ý: ${Object.values(room.modeVote.votes||{}).filter(Boolean).length}/${room.modeVote.eligible?.length||0}</p><button id="xiVoteYes">ĐỒNG Ý</button><button id="xiVoteNo">KHÔNG ĐỒNG Ý</button></div>`:'';
  if(mode==='uno'){
-  panel.innerHTML=`<div class="multi-game-lobby"><b>🎮 TRÒ CHƠI TẠI BÀN</b><button id="requestXi">♠️ YÊU CẦU XÌ LÁT</button><button id="requestBau">🎲 YÊU CẦU BẦU CUA</button>${voteHtml}</div>`;
-  panel.querySelector('#requestXi')?.addEventListener('click',()=>socket.emit('mode:request',{game:'xilat'}));
-  panel.querySelector('#requestBau')?.addEventListener('click',()=>socket.emit('mode:request',{game:'baucua'}));
+  panel.innerHTML=`<div class="multi-game-lobby"><b>🎮 CHỌN TRÒ CHƠI</b><button data-game="xilat">♠️ XÌ LÁT</button><button data-game="baucua">🎲 BẦU CUA</button><button data-game="caro">⭕ CARO</button>${voteHtml}</div>`;
+  panel.querySelectorAll('[data-game]').forEach(btn=>btn.addEventListener('click',()=>socket.emit('mode:request',{game:btn.dataset.game})));
   panel.querySelector('#xiVoteYes')?.addEventListener('click',()=>socket.emit('mode:vote',{id:room.modeVote.id,agree:true}));
   panel.querySelector('#xiVoteNo')?.addEventListener('click',()=>socket.emit('mode:vote',{id:room.modeVote.id,agree:false}));
   return;
+ }
+ panel.classList.remove('hidden');
+ if(mode==='caro'){
+  const c=room.caro||{},board=c.board||Array.from({length:15},()=>Array(15).fill(null));
+  const cells=board.map((row,r)=>row.map((v,col)=>`<button class="caro-cell ${v||''} ${c.lastMove?.row===r&&c.lastMove?.col===col?'last':''}" data-row="${r}" data-col="${col}" ${c.phase!=='playing'||v?'disabled':''}>${v||''}</button>`).join('')).join('');
+  const roster=team=> (c.teams?.[team]||[]).map(pid=>esc(room.players.find(p=>p.id===pid)?.name||'')).join(', ')||'Chưa có người';
+  panel.innerHTML=`<div class="multi-game-head"><div><small>TRÒ CHƠI TẠI BÀN</small><h2>⭕ CARO ONLINE · 15×15</h2><p>Giữ nguyên 6 vị trí ghế</p></div><button class="xi-return" id="caroReturn">↩ VỀ UNO</button></div>${voteHtml}${c.phase==='setup'?`<div class="caro-setup"><b>Chọn chế độ Caro</b><button id="caroDuel">1 ĐẤU 1</button><button id="caroTeam">ĐẤU ĐỘI</button><p>1 đấu 1: hai người chơi, người còn lại xem. Đấu đội: chia người đang có mặt thành hai đội, thay phiên đánh.</p></div>`:`<div class="caro-score"><b>ĐỘI X</b> ${roster('X')} <span>VS</span> <b>ĐỘI O</b> ${roster('O')}<p>${c.phase==='finished'?(c.winner?`ĐỘI ${c.winner} CHIẾN THẮNG`:'VÁN ĐẤU HÒA'):`Đến lượt đội ${c.turn} · ${c.moveNo||0}/225 lượt`}</p></div><div class="caro-board">${cells}</div>${c.phase==='finished'?'<button id="caroAgain">CHƠI VÁN MỚI</button>':''}`}<button id="caroReturn2" class="xi-return">↩ VỀ UNO</button>`;
+  panel.querySelector('#caroDuel')?.addEventListener('click',()=>socket.emit('caro:setup',{mode:'duel'}));panel.querySelector('#caroTeam')?.addEventListener('click',()=>socket.emit('caro:setup',{mode:'team'}));panel.querySelectorAll('.caro-cell:not(:disabled)').forEach(b=>b.addEventListener('click',()=>socket.emit('caro:move',{row:Number(b.dataset.row),col:Number(b.dataset.col)})));panel.querySelector('#caroAgain')?.addEventListener('click',()=>socket.emit('caro:rematch'));panel.querySelector('#caroReturn')?.addEventListener('click',()=>socket.emit('mode:return-uno'));panel.querySelector('#caroReturn2')?.addEventListener('click',()=>socket.emit('mode:return-uno'));panel.querySelector('#xiVoteYes')?.addEventListener('click',()=>socket.emit('mode:vote',{id:room.modeVote.id,agree:true}));panel.querySelector('#xiVoteNo')?.addEventListener('click',()=>socket.emit('mode:vote',{id:room.modeVote.id,agree:false}));return;
  }
  if(mode==='baucua'){
   const b=room.baucua||{},names={bau:'BẦU',cua:'CUA',tom:'TÔM',ca:'CÁ',ga:'GÀ',nai:'NAI'},icons={bau:'🍐',cua:'🦀',tom:'🦐',ca:'🐟',ga:'🐓',nai:'🦌'};
@@ -36,7 +44,7 @@ function renderMultiGame(){
 }
 let xilatDealerCards=[];
 socket.on('xilat:hand',d=>{xiHand=Array.isArray(d.cards)?d.cards:[];xiScore=Number(d.score)||0;if(d.dealerCards)xilatDealerCards=d.dealerCards;renderMultiGame()});
-socket.on('mode:vote-start',d=>{modeVoteLocal=d;toast(`Có đề nghị chuyển sang ${d.game==='xilat'?'Xì Lát':'Bầu Cua'}. Hãy bỏ phiếu.`)});
+socket.on('mode:vote-start',d=>{modeVoteLocal=d;toast(`Có đề nghị chuyển sang ${{xilat:'Xì Lát',baucua:'Bầu Cua',caro:'Caro'}[d.game]||'trò chơi'}. Hãy bỏ phiếu.`)});
 socket.on('mode:vote-result',d=>{modeVoteLocal=null;toast(d.message||d.reason||'Biểu quyết đã kết thúc.')});
 document.querySelectorAll('body > main .modal').forEach(m=>document.body.append(m));let me=null,isHost=false,room=null,hand=[],pendingWild=null;let playerKey=localStorage.getItem('unoPlayerKey');if(!playerKey){playerKey=crypto.randomUUID();localStorage.setItem('unoPlayerKey',playerKey)}const qs=new URLSearchParams(location.search),roomCode=qs.get('room'),hostId=qs.get('host'),labels={skip:'⛔',reverse:'🔄',draw2:'＋2',wild:'🌈',draw4:'＋4'},avatarFiles={long:'long.png',mai:'mai.png',huy:'huy.png',lan:'lan.png',nam:'nam.png',an:'an.png',minh:'minh.png'};
 function cardImagePath(card,chosenColor=null){

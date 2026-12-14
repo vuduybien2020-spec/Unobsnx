@@ -1928,3 +1928,17 @@ body::before, body::after{
 .bau-dice{display:flex;justify-content:center;gap:16px;margin:16px}.bau-dice span{display:grid;place-items:center;width:68px;height:68px;border-radius:16px;background:#fff4d8;border:3px solid #d9a743;font-size:38px;box-shadow:0 5px 12px #0005}
 .bau-note{font-size:11px;opacity:.8;margin:12px 0 0}
 @media(max-width:480px){.bau-animals{gap:6px}.bau-animal{min-height:72px!important;padding:7px!important}.bau-dice span{width:54px;height:54px;font-size:30px}}
+/* V144 compact corner launcher: preserve the UNO table layout */
+#game{position:relative}
+.game-launcher{position:absolute!important;z-index:80;top:8px;right:8px;width:46px;height:46px;padding:3px!important;border-radius:50%!important;border:2px solid #f7d77b!important;background:radial-gradient(circle at 35% 25%,#7c1830,#350b1a)!important;color:#ffe6a0!important;font-size:17px!important;font-weight:1000;box-shadow:0 2px 10px #0008,0 0 0 2px #b88935!important;display:grid;place-items:center;line-height:1}
+.game-launcher small{font-size:13px;line-height:1}.game-launcher.hidden{display:none!important}
+#multiGamePanel{position:absolute!important;z-index:90;top:58px;right:8px;width:min(310px,calc(100% - 16px))!important;max-height:min(68vh,560px);overflow:auto;margin:0!important;padding:10px!important;border-radius:16px!important;box-shadow:0 12px 32px #000b!important}
+#multiGamePanel .multi-game-lobby{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0;padding:8px;background:transparent}
+#multiGamePanel .multi-game-lobby b{grid-column:1/-1;margin:0;text-align:center}
+#multiGamePanel .multi-game-lobby button{padding:9px 6px;font-size:12px}
+.caro-setup{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;text-align:center}.caro-setup>b,.caro-setup>p{width:100%}.caro-setup p{font-size:11px;opacity:.85}
+.caro-score{text-align:center;padding:8px;font-size:12px}.caro-score span{color:#ffdf8b;padding:0 5px}.caro-score p{color:#ffe39b;font-weight:900}
+.caro-board{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:1px;padding:5px;background:#d7ad62;border:2px solid #f7d88d;border-radius:8px;max-width:520px;margin:8px auto;aspect-ratio:1}
+.caro-cell{min-width:0!important;min-height:0!important;padding:0!important;border:1px solid #a57b37!important;border-radius:1px!important;background:#f2d99b!important;color:#132b20!important;font-size:clamp(9px,2vw,18px)!important;font-weight:1000;line-height:1}
+.caro-cell.X{background:#143c32!important;color:#fff!important}.caro-cell.O{background:#fff8e9!important;color:#9b202e!important}.caro-cell.last{box-shadow:inset 0 0 0 2px #ffcf38}.caro-cell:disabled{opacity:1}
+@media(max-width:520px){#multiGamePanel{top:55px;right:6px;width:min(290px,calc(100% - 12px))!important}.caro-board{gap:0;padding:3px}.caro-cell{font-size:10px!important}}
