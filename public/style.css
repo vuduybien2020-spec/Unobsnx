@@ -2045,3 +2045,10 @@ body::before, body::after{
 .balance-fx.gain{color:#8dff9b;background:linear-gradient(145deg,#145b35,#09291b)}
 .balance-fx.loss{color:#ff8585;background:linear-gradient(145deg,#7c1e2a,#3a101a)}
 @keyframes balanceFloatV151{0%{opacity:0;transform:translate(-50%,18px) scale(.55)}12%{opacity:1;transform:translate(-50%,-2px) scale(1.13)}25%{transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-58px) scale(.92)}}
+
+/* V152: room-wide mode vote overlay; independent of the hidden UNO/multigame panel */
+#modeVoteOverlay.mode-vote-overlay{position:absolute;z-index:120;left:50%;top:18%;transform:translateX(-50%);width:min(92%,420px);pointer-events:none}
+#modeVoteOverlay .xi-vote{pointer-events:auto;background:linear-gradient(145deg,#fff8df,#ffe7a4);border:2px solid #d7a63b;border-radius:18px;padding:14px;box-shadow:0 12px 34px #0008;text-align:center;color:#4a2c0b}
+#modeVoteOverlay .xi-vote button{margin:6px 4px;min-height:42px;padding:9px 16px;border:0;border-radius:12px;font-weight:900}
+#modeVoteOverlay #xiVoteYes{background:#168b45;color:white}
+#modeVoteOverlay #xiVoteNo{background:#b32635;color:white}
