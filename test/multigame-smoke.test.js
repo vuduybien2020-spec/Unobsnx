@@ -29,3 +29,8 @@ test('adaptive ace chooses highest total not over 21',()=>{assert.equal(xiScore(
 test('special hands are ranked Xì Bàng > Xì Dách > Ngũ Linh',()=>{assert.equal(xiHandType([card('A','♠'),card('A','♥')]).name,'Xì Bàng');assert.equal(xiHandType([card('A'),card('K')]).name,'Xì Dách');assert.equal(xiHandType([card('2'),card('3'),card('4'),card('5'),card('6')]).name,'Ngũ Linh');assert.ok(xiCompare([card('A','♠'),card('A','♥')],[card('A'),card('K')])>0)});
 test('equal ordinary totals are ties',()=>{assert.equal(xiCompare([card('10'),card('7')],[card('9'),card('8')]),0)});
 test('five-card hand auto-stands and app has Bầu Cua interaction UI',()=>{assert.equal(xiAutoStand([card('2'),card('3'),card('4'),card('5'),card('6')]),true);assert.match(app,/BẦU CUA TÔM CÁ/);assert.match(app,/baucua:roll/);assert.match(app,/baucua:pick/)});
+test('Caro multiplayer server events and compact launcher are present',()=>{
+ assert.match(server,/caro:setup/);assert.match(server,/caro:move/);assert.match(server,/caro:rematch/);
+ assert.match(server,/!\['uno','xilat','baucua','caro'\]\.includes\(game\)/);
+ assert.match(app,/⭕ CARO ONLINE/);assert.match(app,/caro:move/);assert.match(app,/gameLauncher/);
+});
