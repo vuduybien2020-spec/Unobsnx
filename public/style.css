@@ -1895,3 +1895,36 @@ body::before, body::after{
 }
 #game #seats .seat .avatar-wrap > .bubble.hidden { display: none !important; }
 #game #seats .seat .avatar-wrap { overflow: visible !important; }
+
+
+/* V138: Tet goat short speech stays upright while the mascot orbits. */
+#game .dragon-orbit .goat-chat-bubble{
+  left:50%!important;top:-2%!important;
+  max-width:min(52vw,210px)!important;
+  padding:7px 11px!important;font-size:clamp(10px,2.2vw,14px)!important;
+  line-height:1.18!important;white-space:nowrap!important;
+  transform:translate(-50%,-112%)!important;
+  transform-origin:50% 100%!important;
+  rotate:0deg;
+  animation:goat-bubble-counter 22s linear infinite!important;
+  will-change:rotate;
+}
+#game .dragon-orbit.reverse .goat-chat-bubble{animation:goat-bubble-counter-reverse 22s linear infinite!important}
+#game .dragon-orbit .goat-chat-bubble.goat-chat-pop{animation:goat-chat-pop .22s ease-out both,goat-bubble-counter 22s linear infinite!important}
+#game .dragon-orbit.reverse .goat-chat-bubble.goat-chat-pop{animation:goat-chat-pop .22s ease-out both,goat-bubble-counter-reverse 22s linear infinite!important}
+@media(max-width:520px){#game .dragon-orbit .goat-chat-bubble{max-width:58vw!important;padding:6px 9px!important;font-size:10px!important}}
+/* V141 multi-game / Xì Dách table */
+.multi-game-panel{position:relative;z-index:30;width:min(94%,900px);margin:10px auto 14px;padding:14px;border:2px solid rgba(255,211,112,.8);border-radius:20px;background:linear-gradient(145deg,rgba(7,72,48,.97),rgba(3,38,31,.97));color:#fff7df;box-shadow:0 10px 28px #0006;}
+.multi-game-panel.hidden{display:none!important}.multi-game-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.multi-game-head h2{margin:2px 0;font-size:clamp(18px,3vw,27px);color:#ffdf8b}.multi-game-head small{letter-spacing:2px;color:#f4c96e}.multi-game-head p{margin:2px 0;font-size:12px;opacity:.8}.multi-game-panel button{border:1px solid #f5d17c;border-radius:12px;padding:10px 14px;background:linear-gradient(#ffdf8d,#d89b35);color:#42230a;font-weight:900;cursor:pointer}.multi-game-panel button:disabled{opacity:.5}.xi-return{white-space:nowrap}.multi-game-lobby,.xi-lobby,.xi-table{margin-top:12px;padding:12px;border-radius:15px;background:#ffffff12}.multi-game-lobby{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.multi-game-lobby b{margin-right:auto;color:#ffe4a2}.xi-vote{margin:10px 0;padding:12px;border:1px solid #f5d17c;border-radius:12px;background:#5c3d1777}.xi-vote p{margin:5px 0}.xi-vote button{margin:4px}.xi-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 0}.xi-players{display:flex;flex-wrap:wrap;gap:8px}.xi-players span{padding:6px 10px;border-radius:20px;background:#ffffff18;font-size:12px}.xi-dealer,.xi-own{text-align:center;padding:10px}.xi-dealer>b,.xi-own>b{display:block;color:#ffdf8b;margin-bottom:8px}.xi-cards{display:flex;justify-content:center;gap:8px;min-height:78px;align-items:center}.xi-card{display:flex;flex-direction:column;justify-content:space-between;width:52px;height:72px;padding:6px;border-radius:8px;background:#fffdf4;color:#161616;box-shadow:0 3px 8px #0007;font-weight:900;font-size:19px}.xi-card i{font-style:normal;text-align:right;font-size:20px}.xi-card.red{color:#c51e2c}.xi-card.hidden-card{background:repeating-linear-gradient(45deg,#b71928,#b71928 6px,#f2d68b 6px,#f2d68b 9px);color:white}.xi-current{text-align:center;font-weight:900;color:#ffdf8b;padding:8px}.xi-own{border-top:1px solid #ffffff25}.xi-bust{display:block;color:#ff7777;margin-top:8px}.xi-results{display:grid;gap:5px;margin-top:10px}.xi-results>div{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:7px 9px;border-radius:8px;background:#ffffff12;font-size:12px}.xi-results em{font-style:normal;color:#ffdf8b;font-weight:800}
+#game.xilat-active .table-area,#game.xilat-active .my-area,#game.xilat-active .tet-outside-decor{display:none!important}
+
+/* V143 Bầu Cua gameplay panel */
+.bau-board{margin-top:12px;padding:14px;border-radius:16px;background:radial-gradient(ellipse at center,#176b48,#073c30);text-align:center;border:1px solid #e7bd62}
+.bau-board> b{display:block;color:#ffe6a2;margin-bottom:12px}
+.bau-animals{display:grid;grid-template-columns:repeat(3,minmax(76px,1fr));gap:9px;max-width:520px;margin:0 auto 12px}
+.bau-animal{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:84px!important;background:#fff5d9!important;border:2px solid #d7a84c!important;border-radius:14px!important;color:#493015!important}
+.bau-animal span{font-size:30px}.bau-animal.selected{outline:3px solid #fff;box-shadow:0 0 0 5px #f4c65c}
+.bau-picks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0;color:#fff2cc}
+.bau-dice{display:flex;justify-content:center;gap:16px;margin:16px}.bau-dice span{display:grid;place-items:center;width:68px;height:68px;border-radius:16px;background:#fff4d8;border:3px solid #d9a743;font-size:38px;box-shadow:0 5px 12px #0005}
+.bau-note{font-size:11px;opacity:.8;margin:12px 0 0}
+@media(max-width:480px){.bau-animals{gap:6px}.bau-animal{min-height:72px!important;padding:7px!important}.bau-dice span{width:54px;height:54px;font-size:30px}}
