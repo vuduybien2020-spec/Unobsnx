@@ -1942,3 +1942,88 @@ body::before, body::after{
 .caro-cell{min-width:0!important;min-height:0!important;padding:0!important;border:1px solid #a57b37!important;border-radius:1px!important;background:#f2d99b!important;color:#132b20!important;font-size:clamp(9px,2vw,18px)!important;font-weight:1000;line-height:1}
 .caro-cell.X{background:#143c32!important;color:#fff!important}.caro-cell.O{background:#fff8e9!important;color:#9b202e!important}.caro-cell.last{box-shadow:inset 0 0 0 2px #ffcf38}.caro-cell:disabled{opacity:1}
 @media(max-width:520px){#multiGamePanel{top:55px;right:6px;width:min(290px,calc(100% - 12px))!important}.caro-board{gap:0;padding:3px}.caro-cell{font-size:10px!important}}
+
+/* V146 integrated visual assets and balance feedback */
+.game-launcher{padding:2px!important;overflow:hidden}
+.game-launcher img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
+#multiGamePanel .multi-game-lobby button{display:flex;align-items:center;justify-content:center;gap:6px}
+#multiGamePanel .multi-game-lobby button img{width:34px;height:25px;object-fit:contain;filter:drop-shadow(0 1px 2px #0005)}
+.balance-fx{position:absolute;z-index:120;left:50%;top:-8px;transform:translateX(-50%);pointer-events:none;white-space:nowrap;font-weight:1000;font-size:clamp(13px,2vw,18px);text-shadow:0 2px 4px #000,0 0 10px currentColor;animation:balanceFloat 1.8s cubic-bezier(.2,.7,.2,1) forwards}
+.balance-fx.gain{color:#8dff9b}.balance-fx.loss{color:#ff7272}
+.seat{position:relative}
+@keyframes balanceFloat{0%{opacity:0;transform:translate(-50%,12px) scale(.65)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-48px) scale(.92)}}
+
+
+/* V149 — new games use the same UNO oval table, seats and outer decorations. UNO styles remain untouched. */
+#game.multi-mode .table-area{display:grid!important;}
+#game.multi-mode .tet-outside-decor{display:block!important;}
+#game.multi-mode .seats{display:block!important;}
+#game.multi-mode .my-area{display:none!important;}
+#game.multi-mode .table-center{display:block!important;width:100%!important;height:100%;padding:3.5% 4% 2%!important;overflow:visible;}
+#game.multi-mode .table-center>:not(#multiGamePanel){display:none!important;}
+#game.multi-mode #multiGamePanel{display:block!important;position:relative!important;inset:auto!important;width:100%!important;max-width:760px!important;max-height:100%!important;height:100%;overflow:auto;margin:0 auto!important;padding:clamp(5px,1.2vw,12px)!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#fff4d2;}
+#game.multi-mode #multiGamePanel.hidden{display:block!important;}
+#game.multi-mode .multi-game-head{justify-content:center;text-align:center;margin:0 0 5px;}
+#game.multi-mode .multi-game-head>div{width:100%;}
+#game.multi-mode .multi-game-head small{display:none;}
+#game.multi-mode .multi-game-head h2{font:900 clamp(17px,2.4vw,27px) 'Baloo 2',sans-serif;color:#ffe16d;text-shadow:0 2px 0 #6b1020,0 0 10px #ffcf45;margin:0;}
+#game.multi-mode .multi-game-head p{display:none;}
+#game.multi-mode .xi-return{position:absolute;right:0;top:0;padding:4px 8px!important;font-size:10px;opacity:.9;}
+.game-mode-tabs{display:flex;justify-content:center;gap:clamp(3px,1vw,10px);margin:0 auto 7px;max-width:620px;}
+.game-mode-tabs button{flex:1;min-width:0;padding:5px 3px!important;border-radius:18px!important;border:1px solid #ffdf77!important;background:linear-gradient(#9c1c2c,#5b0b1a)!important;color:#ffe7a2!important;font-size:clamp(9px,1.35vw,14px)!important;box-shadow:0 2px 0 #3b0712,0 0 7px #0007!important;white-space:nowrap;}
+.game-mode-tabs button.active{background:linear-gradient(#ffe98c,#d58a20)!important;color:#651323!important;box-shadow:0 0 12px #ffda57!important;}
+#game.multi-mode .xi-vote{padding:5px;margin:4px auto;font-size:10px;max-width:500px;}
+#game.multi-mode .xi-vote p{margin:2px;}
+#game.multi-mode .xi-vote button{padding:4px 9px!important;font-size:10px;}
+#game.multi-mode .xi-table,#game.multi-mode .bau-board{margin:4px auto 0!important;padding:5px!important;border:0!important;border-radius:12px!important;background:linear-gradient(145deg,#0a6744dd,#03452fdd)!important;max-width:620px;}
+#game.multi-mode .xi-lobby{margin:5px auto;padding:8px!important;max-width:520px;background:#073c2d99!important;text-align:center;}
+#game.multi-mode .xi-cards{min-height:clamp(46px,8vh,80px);gap:clamp(5px,1vw,12px);}
+#game.multi-mode .xi-card{width:clamp(38px,6vw,62px);height:clamp(55px,9vh,88px);padding:5px;border:2px solid #fff;border-radius:8px;font-size:clamp(15px,2vw,23px);box-shadow:0 3px 0 #aaa,0 6px 12px #001b14;animation:xiDeal .35s ease both;}
+#game.multi-mode .xi-card i{font-size:clamp(14px,2vw,22px);}
+@keyframes xiDeal{from{opacity:0;transform:translateY(-28px) rotate(-8deg) scale(.8)}to{opacity:1;transform:none}}
+#game.multi-mode .xi-dealer>b,#game.multi-mode .xi-own>b{font-size:clamp(10px,1.5vw,14px);margin-bottom:2px;}
+#game.multi-mode .xi-current{padding:3px;font-size:clamp(10px,1.5vw,14px);}
+#game.multi-mode .xi-actions{margin:5px 0;gap:6px;}
+#game.multi-mode .xi-actions button{padding:7px 13px!important;font-size:clamp(10px,1.4vw,13px);border-radius:20px!important;}
+#game.multi-mode .xi-results{max-height:80px;overflow:auto;gap:2px;margin-top:4px;}
+#game.multi-mode .xi-results>div{padding:3px 6px;font-size:9px;}
+#game.multi-mode .bau-board> b{font-size:clamp(10px,1.5vw,14px);margin-bottom:4px;}
+#game.multi-mode .bau-animals{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1vw,9px);max-width:500px;margin:4px auto;}
+#game.multi-mode .bau-animal{min-height:0!important;padding:3px!important;gap:0!important;border-radius:9px!important;box-shadow:0 3px 0 #9c671d,0 4px 10px #0006!important;}
+#game.multi-mode .bau-animal-art{display:block;width:100%;height:clamp(44px,8vh,78px);object-fit:contain;}
+#game.multi-mode .bau-animal b{font-size:clamp(9px,1.4vw,13px);}
+#game.multi-mode .bau-picks{font-size:10px;margin:3px;}
+#game.multi-mode .bau-dice{gap:10px;margin:5px;}
+#game.multi-mode .bau-dice span{width:clamp(42px,6vw,62px);height:clamp(42px,6vw,62px);padding:3px;border-radius:11px;}
+#game.multi-mode .bau-die-face .bau-animal-art{height:100%;width:100%;}
+#game.multi-mode .bau-note{font-size:9px;margin:4px 0 0;}
+#game.multi-mode .bau-cup{width:clamp(65px,12vw,110px);height:auto;display:block;margin:2px auto;filter:drop-shadow(0 4px 4px #001b14);}
+#game.multi-mode .bau-cup.rolling{animation:cupShake .12s linear infinite;}
+@keyframes cupShake{0%,100%{transform:rotate(-8deg) translateX(-2px)}50%{transform:rotate(8deg) translateX(2px)}}
+#game.multi-mode .caro-setup{padding:5px;gap:5px;}
+#game.multi-mode .caro-setup button{padding:6px 12px!important;}
+#game.multi-mode .caro-score{padding:3px;font-size:10px;}
+#game.multi-mode .caro-score p{margin:2px;}
+#game.multi-mode .caro-board{width:min(62vw,40vh,350px);max-width:100%;padding:4px;margin:4px auto;gap:1px;box-shadow:0 4px 12px #001b14;}
+#game.multi-mode .caro-cell{font-size:clamp(8px,1.2vw,14px)!important;}
+#game.multi-mode .caro-cell.X{color:#fff!important;text-shadow:0 0 5px #ffdf58;}
+#game.multi-mode .caro-cell.O{color:#0867bc!important;text-shadow:0 0 5px #fff;}
+#game.multi-mode .caro-cell.last{animation:caroPlace .35s ease;}
+@keyframes caroPlace{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+#game.multi-mode .caro-setup,#game.multi-mode .caro-score,#game.multi-mode .xi-lobby,#game.multi-mode .xi-table,#game.multi-mode .bau-board{color:#fff3d0;text-shadow:0 1px 2px #002b1b;}
+@media(max-width:700px){
+ #game.multi-mode .table-center{padding:4% 3% 2%!important;}
+ #game.multi-mode #multiGamePanel{max-width:100%!important;}
+ #game.multi-mode .caro-board{width:min(62vw,34vh,300px);}
+ #game.multi-mode .multi-game-head h2{font-size:16px;}
+}
+@media(max-height:700px){#game.multi-mode .table-center{padding-top:2%!important}#game.multi-mode .bau-animal-art{height:42px}#game.multi-mode .xi-results{max-height:48px}}
+/* Persistent game selector matching the supplied multi-game reference. */
+.global-game-mode-tabs{position:relative;z-index:85;width:min(620px,94%);margin:3px auto 0;padding:0 4px;}
+@media(max-width:700px){.global-game-mode-tabs{width:100%;margin:2px auto 0;gap:4px}.global-game-mode-tabs button{padding:5px 2px!important;font-size:10px!important}}
+#game.multi-mode .bau-die-face{animation:bauReveal .55s cubic-bezier(.2,.8,.2,1) both;}
+#game.multi-mode .bau-die-face:nth-child(2){animation-delay:.12s}#game.multi-mode .bau-die-face:nth-child(3){animation-delay:.24s}
+@keyframes bauReveal{0%{opacity:0;transform:translateY(-35px) rotate(-25deg) scale(.55)}65%{opacity:1;transform:translateY(5px) rotate(8deg) scale(1.12)}100%{transform:none}}
+#game.multi-mode .caro-board.finished{animation:caroVictory .9s ease-in-out infinite alternate;}
+@keyframes caroVictory{from{box-shadow:0 0 7px #ffd95b,0 4px 12px #001b14}to{box-shadow:0 0 24px #ffe98a,0 4px 18px #001b14}}
+#game.multi-mode .bau-animal:not(:disabled):active{transform:translateY(2px) scale(.97)}
