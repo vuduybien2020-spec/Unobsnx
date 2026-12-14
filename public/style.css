@@ -2035,3 +2035,13 @@ body::before, body::after{
 .game-picker.hidden{display:none!important}
 .game-picker button{min-height:42px;padding:8px 6px;border:1px solid #f4d27c;border-radius:12px;background:linear-gradient(#ffe99a,#d99a32);color:#5c1420;font-weight:900;font-size:13px}
 .seat-balance{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* V151 — illustrated point gain/loss feedback for the three added games. */
+.balance-fx{position:absolute;z-index:150;left:50%;top:-28px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;min-width:max-content;padding:5px 10px;border:2px solid currentColor;border-radius:18px;background:linear-gradient(145deg,#173b2b,#071d17);box-shadow:0 4px 12px #0009,0 0 14px currentColor;pointer-events:none;animation:balanceFloatV151 2.25s cubic-bezier(.2,.7,.2,1) forwards}
+.balance-fx img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
+.balance-fx-copy{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.balance-fx-copy b{font-size:clamp(15px,2.4vw,20px);font-weight:1000}
+.balance-fx-copy small{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;color:#fff0c7;margin-top:3px}
+.balance-fx.gain{color:#8dff9b;background:linear-gradient(145deg,#145b35,#09291b)}
+.balance-fx.loss{color:#ff8585;background:linear-gradient(145deg,#7c1e2a,#3a101a)}
+@keyframes balanceFloatV151{0%{opacity:0;transform:translate(-50%,18px) scale(.55)}12%{opacity:1;transform:translate(-50%,-2px) scale(1.13)}25%{transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-58px) scale(.92)}}
