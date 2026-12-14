@@ -21,6 +21,7 @@ test('point feedback displays K amount and transaction reason',()=>{
  assert.match(app,/data\.reason/);
  assert.match(css,/balanceFloatV151/);
 });
-test('point feedback is limited to the three added games, leaving UNO untouched',()=>{
- assert.match(app,/if\(room\?\.gameMode==='uno'\)return/);
+test('point feedback is enabled for UNO and the three added games',()=>{
+ assert.match(app,/socket\.on\('points:effect',data=>\{if\(!data\|\|!data\.playerId\|\|!Number\(data\.delta\)\)return;pendingBalanceFx\.push\(data\);flushBalanceFx\(\)\}\)/);
+ assert.doesNotMatch(app,/socket\.on\('points:effect',data=>\{if\(room\?\.gameMode==='uno'\)return/);
 });
