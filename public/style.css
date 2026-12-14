@@ -2027,3 +2027,11 @@ body::before, body::after{
 #game.multi-mode .caro-board.finished{animation:caroVictory .9s ease-in-out infinite alternate;}
 @keyframes caroVictory{from{box-shadow:0 0 7px #ffd95b,0 4px 12px #001b14}to{box-shadow:0 0 24px #ffe98a,0 4px 18px #001b14}}
 #game.multi-mode .bau-animal:not(:disabled):active{transform:translateY(2px) scale(.97)}
+
+/* V150: game picker opens only from the ace+dice launcher; compact K balance labels. */
+.global-game-mode-tabs,#gameModeTabs{display:none!important}
+.game-launcher{display:grid!important;visibility:visible!important}
+.game-picker{position:absolute;z-index:150;top:60px;right:8px;width:min(260px,calc(100vw - 24px));display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:2px solid #f3cf72;border-radius:18px;background:linear-gradient(145deg,#7b1427,#360914);box-shadow:0 12px 32px #000b}
+.game-picker.hidden{display:none!important}
+.game-picker button{min-height:42px;padding:8px 6px;border:1px solid #f4d27c;border-radius:12px;background:linear-gradient(#ffe99a,#d99a32);color:#5c1420;font-weight:900;font-size:13px}
+.seat-balance{font-variant-numeric:tabular-nums;white-space:nowrap}
