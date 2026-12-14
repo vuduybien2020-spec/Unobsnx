@@ -2052,3 +2052,11 @@ body::before, body::after{
 #modeVoteOverlay .xi-vote button{margin:6px 4px;min-height:42px;padding:9px 16px;border:0;border-radius:12px;font-weight:900}
 #modeVoteOverlay #xiVoteYes{background:#168b45;color:white}
 #modeVoteOverlay #xiVoteNo{background:#b32635;color:white}
+
+
+/* V154: render A-spade + dice launcher with native text, no external image dependency. */
+.game-launcher{gap:0!important;grid-template-columns:1fr 1fr!important;align-items:center!important;justify-items:center!important;padding:4px!important;overflow:hidden!important}
+.game-launcher img{display:none!important}
+.game-launcher .launcher-ace{font-family:Georgia,serif;font-size:19px;font-weight:1000;line-height:1;color:#fff2c2;text-shadow:0 1px 0 #8c5420,0 2px 4px #000b;transform:rotate(-8deg)}
+.game-launcher .launcher-dice{font-size:21px;line-height:1;filter:drop-shadow(0 2px 2px #0009);transform:rotate(8deg)}
+.game-launcher:focus-visible{outline:3px solid #fff1a8;outline-offset:3px}
