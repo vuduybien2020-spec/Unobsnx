@@ -34,3 +34,35 @@ test('Caro multiplayer server events and compact launcher are present',()=>{
  assert.match(server,/!\['uno','xilat','baucua','caro'\]\.includes\(game\)/);
  assert.match(app,/⭕ CARO ONLINE/);assert.match(app,/caro:move/);assert.match(app,/gameLauncher/);
 });
+
+test('Bầu Cua payout scales with matching dice',()=>{
+ const match=server.match(/function baucuaNet\(bet,matches\)\{[^}]+\}/);
+ assert.ok(match,'baucuaNet helper exists');
+ const fn=vm.runInNewContext(`(${match[0].replace('function baucuaNet','function')})`);
+ assert.equal(fn(10000,0),-10000);
+ assert.equal(fn(10000,1),10000);
+ assert.equal(fn(10000,2),20000);
+ assert.equal(fn(10000,3),30000);
+});
+test('Xì Dách naming is consistent in the game launcher',()=>{
+ assert.match(app,/XÌ DÁCH/);
+ assert.doesNotMatch(app,/XÌ LÁT/);
+});
+
+
+test('V150 hides persistent game tabs and opens game choices from the launcher',()=>{
+ assert.match(app,/function ensureGamePicker\(\)/);
+ assert.match(app,/data-pick-game/);
+ assert.match(app,/ensureGameLauncher\(\)\.classList\.remove\('hidden'\)/);
+ const css=fs.readFileSync('public/style.css','utf8');
+ assert.match(css,/#gameModeTabs\{display:none!important\}/);
+ assert.match(css,/\.game-picker\.hidden\{display:none!important\}/);
+});
+
+test('V150 leaderboard and seats share balance fallback and K formatting',()=>{
+ assert.match(app,/function formatBalanceK\(value\)/);
+ assert.match(app,/function playerBalance\(player\).*?return Number\.isFinite\(n\)\?n:1000000/s);
+ assert.match(app,/playerBalance\(y\)-playerBalance\(x\)/);
+ assert.match(app,/formatBalanceK\(playerBalance\(p\)\)/);
+ assert.doesNotMatch(app,/seat-balance`\)\.textContent/);
+});
