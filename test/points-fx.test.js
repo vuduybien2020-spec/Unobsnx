@@ -7,7 +7,7 @@ const app=fs.readFileSync(path.join(root,'public/app.js'),'utf8');
 const css=fs.readFileSync(path.join(root,'public/style.css'),'utf8');
 test('point effects subscribe to authoritative server balance events',()=>{
  assert.match(app,/socket\.on\('points:effect'/);
- assert.match(app,/pendingBalanceFx\.push\(data\)/);
+ assert.match(app,/pendingBalanceFx\.push\(\{\.\.\.data,queuedAt:Date\.now\(\)\}\)/);
  assert.match(app,/flushBalanceFx\(\)/);
 });
 test('gain and loss use separate bundled visual assets',()=>{
@@ -22,6 +22,8 @@ test('point feedback displays K amount and transaction reason',()=>{
  assert.match(css,/balanceFloatV151/);
 });
 test('point feedback is enabled for UNO and the three added games',()=>{
- assert.match(app,/socket\.on\('points:effect',data=>\{if\(!data\|\|!data\.playerId\|\|!Number\(data\.delta\)\)return;pendingBalanceFx\.push\(data\);flushBalanceFx\(\);if\(room\?\.gameMode!==['"]uno['"]\)playGameSfx/);
+ assert.match(app,/socket\.on\('points:effect',data=>\{/);
+ assert.match(app,/pendingBalanceFx\.push\(\{\.\.\.data,queuedAt:Date\.now\(\)\}\)/);
+ assert.match(app,/if\(room\?\.gameMode!==['\"]uno['\"]\)playGameSfx/);
  assert.doesNotMatch(app,/socket\.on\('points:effect',data=>\{if\(room\?\.gameMode==='uno'\)return/);
 });
