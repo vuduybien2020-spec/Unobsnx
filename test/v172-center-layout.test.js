@@ -22,8 +22,8 @@ test('V172 keeps compact Caro, Bầu Cua and Xì Dách center content',()=>{
 });
 test('V172 keeps quick chat pinned above Android safe area and cache-busts deployed assets',()=>{
  assert.match(css,/#game \.quick-chat\.sample-quick-chat\{bottom:calc\(env\(safe-area-inset-bottom,0px\) \+ 8px\)!important/);
- assert.match(html,/style\.css\?v=v173-interactions-layout-fx/);
- assert.match(html,/app\.js\?v=v173-interactions-layout-fx/);
+ assert.match(html,/style\.css\?v=v176-uno-controls-restored/);
+ assert.match(html,/app\.js\?v=v176-uno-controls-restored/);
 });
 test('V172 preserves avatar tap and challenge actions in the client',()=>{
  assert.match(app,/data-avatar-target/);
