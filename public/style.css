@@ -2095,3 +2095,75 @@ body::before, body::after{
 @keyframes gamePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
 @keyframes gameGlow{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 15px #ffe46d}}
 @media(prefers-reduced-motion:reduce){#game.multi-mode .bau-die-face,#game.multi-mode .xi-card,#game.multi-mode .caro-cell.last,#game.multi-mode .caro-board.finished,#game.multi-mode .xi-current{animation:none!important}}
+
+
+/* V157: keep shared game information centered and player-specific state at seats. */
+#game.multi-mode #multiGamePanel{
+  overflow:visible!important;
+  max-height:none!important;
+  height:auto!important;
+  display:flex!important;
+  flex-direction:column;
+  justify-content:center;
+  align-items:stretch;
+}
+#game.multi-mode .multi-game-head{min-height:24px}
+#game.multi-mode .xi-table,#game.multi-mode .bau-board{
+  width:min(94%,520px)!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:clamp(5px,1.2vw,10px)!important;
+}
+#game.multi-mode .xi-own{display:none!important}
+#game.multi-mode .xi-results{display:none!important}
+#game.multi-mode .xi-dealer{padding:3px!important}
+#game.multi-mode .bau-animals{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#game.multi-mode .bau-picks{display:none!important}
+#game.multi-mode .bau-note{display:none!important}
+#game.multi-mode .bau-bets{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#game.multi-mode .bau-bets button{padding:5px 8px!important;font-size:11px!important}
+#game.multi-mode .caro-board-fixed{
+  width:clamp(220px, min(66vw, 32vh), 286px)!important;
+  height:clamp(220px, min(66vw, 32vh), 286px)!important;
+  aspect-ratio:1/1!important;
+  grid-template-columns:repeat(15, minmax(0,1fr))!important;
+  grid-template-rows:repeat(15, minmax(0,1fr))!important;
+  gap:1px!important;
+  padding:4px!important;
+  overflow:hidden!important;
+  flex:none!important;
+}
+#game.multi-mode .caro-cell{
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  padding:0!important;margin:0!important;border-radius:1px!important;
+  font-size:clamp(8px,1.3vh,12px)!important;line-height:1!important;
+  transform:none!important;
+}
+#game.multi-mode .caro-cell.last{animation:caroStonePop .22s ease-out!important}
+@keyframes caroStonePop{0%{filter:brightness(1.8)}100%{filter:none}}
+#game.multi-mode .caro-board.finished{animation:none!important}
+.seat-game-tag{
+  position:relative;z-index:40;margin:2px auto 0;padding:2px 6px;max-width:100%;
+  border:1px solid #f7d77c;border-radius:10px;background:#5b1725eF;color:#ffe7a2;
+  font-size:10px;font-weight:900;line-height:1.1;white-space:nowrap;
+  box-shadow:0 2px 5px #0008;pointer-events:none;
+}
+@media(max-width:700px){
+  #game.multi-mode .multi-game-head h2{font-size:14px!important}
+  #game.multi-mode .xi-table,#game.multi-mode .bau-board{width:min(94%,390px)!important}
+  #game.multi-mode .caro-board-fixed{width:clamp(218px,min(66vw,30vh),260px)!important;height:clamp(218px,min(66vw,30vh),260px)!important}
+}
+
+#game.multi-mode .seat.my-seat .xi-own-at-seat{
+  display:block!important;position:absolute;z-index:80;top:100%;left:50%;transform:translateX(-50%);
+  width:max-content;max-width:min(74vw,310px);padding:4px 6px!important;margin:3px 0 0!important;
+  border:1px solid #f5d27a;border-radius:10px;background:#06412feF;box-shadow:0 3px 10px #0009;
+  font-size:9px!important;white-space:nowrap;
+}
+#game.multi-mode .seat.my-seat .xi-own-at-seat>b{font-size:9px!important;margin:0 0 3px!important}
+#game.multi-mode .seat.my-seat .xi-own-at-seat .xi-cards{min-height:0!important;gap:3px!important}
+#game.multi-mode .seat.my-seat .xi-own-at-seat .xi-card{width:clamp(25px,5vw,36px)!important;height:clamp(36px,6vh,50px)!important;padding:3px!important;font-size:12px!important;border-width:1px!important}
+#game.multi-mode .seat.my-seat .xi-own-at-seat .xi-card i{font-size:11px!important}
+#game.multi-mode .seat.my-seat .xi-own-at-seat .xi-bust,
+#game.multi-mode .seat.my-seat .xi-own-at-seat strong{font-size:9px!important}
+#game.multi-mode .xi-table .xi-results{display:none!important}
