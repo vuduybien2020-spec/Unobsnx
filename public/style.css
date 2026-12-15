@@ -2172,3 +2172,22 @@ body::before, body::after{
 .seat{position:relative}
 .seat>.balance-fx{position:absolute;left:50%;top:-30px;z-index:250;transform:translateX(-50%);pointer-events:none}
 .seat>.balance-fx img{flex:0 0 30px}
+
+/* V159: Caro compact center layout, fixed cells and separate challenge action */
+#game.multi-mode .caro-toolbar{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;width:100%;min-height:28px;margin:0 auto 3px;padding:0 4px}
+#game.multi-mode .caro-toolbar .xi-return{position:absolute;right:4px;top:0;padding:4px 9px!important;font-size:10px!important}
+#game.multi-mode .caro-turn-indicator{display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border:1px solid #f7d77c;border-radius:12px;background:#5a1725;color:#ffe7a2;font-weight:900;font-size:11px;line-height:1.2}
+#game.multi-mode .caro-board-fixed{width:clamp(220px,min(68vw,34vh),292px)!important;height:clamp(220px,min(68vw,34vh),292px)!important;max-width:100%!important;max-height:none!important;aspect-ratio:1/1!important;display:grid!important;grid-template-columns:repeat(15,minmax(0,1fr))!important;grid-template-rows:repeat(15,minmax(0,1fr))!important;gap:1px!important;margin:2px auto!important;padding:4px!important;box-sizing:border-box!important;overflow:hidden!important;flex:none!important}
+#game.multi-mode .caro-board-fixed .caro-cell{display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:1px solid #a57b37!important;border-radius:2px!important;background:#f2d99b!important;box-shadow:none!important;transform:none!important;font-size:0!important;line-height:0!important}
+#game.multi-mode .caro-board-fixed .caro-cell.X{background:#c62828!important;border:1px solid #ffaaa0!important;box-shadow:inset 0 0 0 1px #7e1717,0 0 3px #ff6b5f!important}
+#game.multi-mode .caro-board-fixed .caro-cell.O{background:#171717!important;border:1px solid #777!important;box-shadow:inset 0 0 0 1px #000,0 0 3px #aaa!important}
+#game.multi-mode .caro-board-fixed .caro-cell.last{outline:2px solid #ffe27a!important;outline-offset:-2px;animation:none!important}
+#game.multi-mode .caro-board-fixed .caro-cell:disabled{opacity:1!important}
+#game.multi-mode .caro-score{display:none!important}
+#game.multi-mode .multi-game-head:has(+ .caro-board){display:none!important}
+#game.multi-mode .seat .caro-challenge-btn{display:block;position:relative;z-index:95;margin:0 auto 2px;padding:3px 7px!important;border:1px solid #ffe08a!important;border-radius:10px!important;background:linear-gradient(180deg,#ffe9a4,#b56a16)!important;color:#541321!important;font-size:9px!important;font-weight:1000!important;line-height:1.1!important;white-space:nowrap;box-shadow:0 2px 6px #0008}
+#game.multi-mode .seat .caro-challenge-btn:active{transform:scale(.96)}
+@media(max-width:520px){#game.multi-mode .caro-board-fixed{width:clamp(218px,min(68vw,32vh),270px)!important;height:clamp(218px,min(68vw,32vh),270px)!important}#game.multi-mode .caro-toolbar .xi-return{font-size:9px!important;padding:3px 7px!important}}
+#game.multi-mode .game-compact-toolbar{display:flex;justify-content:flex-end;align-items:center;min-height:22px;margin:0 3px 2px}
+#game.multi-mode .game-compact-toolbar .xi-return{padding:3px 8px!important;font-size:9px!important;line-height:1.1!important}
+#game.multi-mode .bau-board> b{font-size:11px!important;margin:1px 0 4px!important}
