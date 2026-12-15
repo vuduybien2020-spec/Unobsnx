@@ -2517,3 +2517,37 @@ body::before, body::after{
 .balance-fx-spot .balance-fx-copy small{font-size:11px!important;max-width:170px!important}
 @keyframes balanceSpotFloat{0%{opacity:0;transform:translateY(22px) scale(.65)}12%{opacity:1;transform:translateY(0) scale(1.12)}24%{transform:translateY(-4px) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-76px) scale(.9)}}
 @media(max-width:520px){#game.multi-mode #multiGamePanel .caro-board-fixed{width:clamp(226px,min(72vw,32vh),272px)!important;height:clamp(226px,min(72vw,32vh),272px)!important;max-width:calc(100vw - 104px)!important}#game.multi-mode #multiGamePanel .bau-board{width:min(78vw,286px)!important;max-width:calc(100vw - 92px)!important}}
+
+
+/* V174: integrated festive game FX; CSS-only particles keep mobile performance light. */
+.game-fx-burst{position:fixed;z-index:2147483601;pointer-events:none;width:1px;height:1px}
+.game-fx-burst span{position:absolute;left:0;top:0;font-size:clamp(20px,5vw,34px);filter:drop-shadow(0 3px 5px #0009);animation:gameFxOrbit 1.35s cubic-bezier(.16,.72,.25,1) var(--fx-delay,0ms) both}
+@keyframes gameFxOrbit{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-30deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(12deg)}100%{opacity:0;transform:translate(calc(-50% + var(--fx-x)),calc(-50% + var(--fx-y))) scale(.7) rotate(35deg)}}
+.coin-shower{position:fixed;left:0;width:100vw;height:1px;z-index:2147483599;pointer-events:none;overflow:visible}
+.coin-shower span{position:absolute;top:0;font-size:clamp(18px,4vw,25px);filter:drop-shadow(0 2px 4px #0009);animation:coinRain 1.65s ease-in both}
+@keyframes coinRain{0%{opacity:0;transform:translateY(-8px) rotateY(0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translateY(115px) rotateY(540deg) scale(1.1)}}
+.balance-fx-spot.gain{color:#ffe36c;background:linear-gradient(145deg,#176b3c,#082b1c);border-color:#ffe36c;box-shadow:0 0 0 3px #fff4,0 5px 20px #000c,0 0 30px #ffe36c}
+.balance-fx-spot.loss{color:#ff9b9b;background:linear-gradient(145deg,#8e2020,#3d0909);border-color:#ff7777;box-shadow:0 0 0 3px #fff3,0 5px 20px #000c,0 0 26px #f33}
+#game.multi-mode #multiGamePanel .bau-animal-art{filter:drop-shadow(0 4px 4px #6b350b88);transform:translateZ(0)}
+#game.multi-mode #multiGamePanel .bau-animal{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+#game.multi-mode #multiGamePanel .bau-animal:active{transform:scale(.94)}
+#game.multi-mode #multiGamePanel .bau-animal.selected{box-shadow:0 0 0 3px #ffe27a,0 0 20px #ffd34f!important;filter:brightness(1.12)}
+#game.multi-mode #multiGamePanel .bau-cup.rolling{animation:bauCupShake .68s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes bauCupShake{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(9deg) translateY(-5px)}50%{transform:rotate(-10deg) translateY(2px)}75%{transform:rotate(8deg) translateY(-3px)}}
+#game.multi-mode #multiGamePanel .bau-die-face{animation:bauDiePop .5s cubic-bezier(.2,.8,.25,1) both;box-shadow:0 0 0 2px #ffe18b,0 5px 12px #0008}
+@keyframes bauDiePop{0%{opacity:0;transform:translateY(-18px) rotate(-18deg) scale(.55)}70%{opacity:1;transform:translateY(3px) rotate(7deg) scale(1.12)}100%{transform:translateY(0) rotate(0) scale(1)}}
+#game.multi-mode #multiGamePanel .bau-board.bau-result-reveal .bau-die-face{animation:bauDiePop .65s cubic-bezier(.2,.8,.25,1) both,animalGlow 1.4s ease-in-out 2}
+@keyframes animalGlow{50%{filter:brightness(1.45) drop-shadow(0 0 12px #ffdf62)}}
+#game.multi-mode #multiGamePanel .caro-cell.last .caro-stone{animation:caroStoneDrop .32s cubic-bezier(.2,.8,.25,1)}
+@keyframes caroStoneDrop{0%{transform:scale(.25) translateY(-10px);opacity:.2}75%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
+#game.multi-mode #multiGamePanel .caro-board.finished{box-shadow:0 0 0 3px #ffe18a,0 0 25px #ffce4d,0 8px 18px #0008!important}
+#game.xilat-active #multiGamePanel .xi-card{transform-origin:50% 85%;animation:xiCardReveal .45s cubic-bezier(.2,.8,.25,1) both}
+#game.xilat-active #multiGamePanel .xi-results .xi-revealed-row{animation:xiRowReveal .4s ease both}
+#game.xilat-active #multiGamePanel .xi-results .xi-awaiting-reveal{border:1px dashed #f4cf72;border-radius:9px}
+@keyframes xiCardReveal{0%{transform:rotateY(85deg) scale(.88);opacity:.45}100%{transform:rotateY(0) scale(1);opacity:1}}
+@keyframes xiRowReveal{0%{filter:brightness(1.7);transform:scale(.98)}100%{filter:none;transform:scale(1)}}
+.reaction-flyer{z-index:2147483602!important;filter:drop-shadow(0 3px 6px #000b)}
+.reaction-arrival{z-index:2147483603!important;filter:drop-shadow(0 3px 8px #000b);animation:reactionArrivalPop .8s cubic-bezier(.2,.8,.25,1) both}
+@keyframes reactionArrivalPop{0%{transform:scale(.35);opacity:0}35%{transform:scale(1.65);opacity:1}100%{transform:scale(1);opacity:0}}
+.quick-chat.sample-quick-chat button:active{transform:translateY(1px) scale(.96)!important;filter:brightness(1.25)}
+@media(prefers-reduced-motion:reduce){.game-fx-burst span,.coin-shower span,#game.multi-mode #multiGamePanel .bau-cup.rolling,#game.multi-mode #multiGamePanel .bau-die-face,#game.xilat-active #multiGamePanel .xi-card{animation-duration:.01ms!important;animation-iteration-count:1!important}.reaction-flyer,.reaction-arrival{animation-duration:.01ms!important}}
