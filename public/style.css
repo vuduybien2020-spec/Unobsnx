@@ -2314,3 +2314,67 @@ body::before, body::after{
 #game.xilat-active .seat .xi-own-at-seat .xi-card{width:30px!important;height:43px!important;font-size:12px!important}
 #game.xilat-active .seat .xi-own-at-seat .xi-card i{font-size:13px!important}
 @media(max-width:520px){#game.xilat-active #multiGamePanel{top:46%!important}#game.xilat-active #multiGamePanel .xi-table{width:min(88vw,370px)!important;padding:10px!important}#game.xilat-active #multiGamePanel .xi-card{width:34px!important;height:49px!important;font-size:14px!important}#game.xilat-active #multiGamePanel .xi-cards{min-height:48px!important;gap:5px!important}}
+
+/* V170: shrink shared game center so all six player seats remain visible and tappable. */
+#game.multi-mode .table-area{position:relative!important;isolation:isolate!important}
+#game.multi-mode #seats{z-index:80!important;pointer-events:none!important}
+#game.multi-mode #seats .seat,
+#game.multi-mode #seats .seat-empty{z-index:82!important;pointer-events:auto!important}
+#game.multi-mode #seats .avatar-tap,
+#game.multi-mode #seats .caro-challenge-btn,
+#game.multi-mode #seats .poke-btn,
+#game.multi-mode #seats .seat-name{pointer-events:auto!important;position:relative!important;z-index:84!important;touch-action:manipulation!important}
+#game.multi-mode #multiGamePanel{position:relative!important;z-index:30!important;pointer-events:none!important;max-width:100%!important}
+#game.multi-mode #multiGamePanel button,
+#game.multi-mode #multiGamePanel select{pointer-events:auto!important;touch-action:manipulation!important}
+
+/* Caro: compact fixed 15x15 board; keep player avatars visible on both sides. */
+#game.multi-mode #multiGamePanel .caro-board-fixed{
+  width:clamp(188px,min(54vw,25vh),238px)!important;
+  height:clamp(188px,min(54vw,25vh),238px)!important;
+  max-width:calc(100vw - 150px)!important;
+  margin:4px auto!important;
+  position:relative!important;z-index:31!important;
+}
+#game.multi-mode #multiGamePanel .caro-toolbar{position:relative!important;z-index:32!important;min-height:22px!important}
+#game.multi-mode #multiGamePanel .caro-setup{max-width:min(82vw,340px)!important;margin:8px auto!important;padding:8px!important;font-size:11px!important}
+#game.multi-mode #multiGamePanel .caro-setup p{font-size:10px!important;margin:3px 0!important}
+
+/* Bầu Cua: compact animal grid and dice area; panel must not cover seat hit targets. */
+#game.multi-mode #multiGamePanel .bau-board{
+  width:min(82vw,340px)!important;max-width:calc(100vw - 90px)!important;
+  margin:5px auto!important;padding:5px!important;position:relative!important;z-index:31!important;
+}
+#game.multi-mode #multiGamePanel .bau-animals{gap:4px!important}
+#game.multi-mode #multiGamePanel .bau-animal{min-height:0!important;padding:3px 2px!important;gap:2px!important}
+#game.multi-mode #multiGamePanel .bau-animal-art{width:clamp(30px,8vw,48px)!important;height:clamp(30px,8vw,48px)!important;object-fit:contain!important}
+#game.multi-mode #multiGamePanel .bau-animal b{font-size:clamp(9px,2.5vw,12px)!important}
+#game.multi-mode #multiGamePanel .bau-cup{width:clamp(42px,11vw,62px)!important;height:auto!important;max-height:54px!important;margin:3px auto!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons{width:min(90%,280px)!important;margin:4px auto!important;gap:6px!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons button{min-height:30px!important;padding:5px 6px!important;font-size:10px!important}
+#game.multi-mode #multiGamePanel .bau-roll-icon{width:38px!important;height:38px!important;font-size:23px!important}
+
+/* Xì Dách: reduce the table footprint from the previous oversized mobile treatment. */
+#game.xilat-active #multiGamePanel .xi-table{
+  width:min(68vw,286px)!important;max-width:calc(100vw - 100px)!important;
+  aspect-ratio:1/1!important;min-height:0!important;max-height:none!important;
+  padding:9px!important;border-width:5px!important;position:relative!important;z-index:31!important;
+}
+#game.xilat-active #multiGamePanel .xi-card{width:clamp(28px,7vw,36px)!important;height:clamp(41px,10vw,52px)!important;font-size:13px!important;padding:4px!important}
+#game.xilat-active #multiGamePanel .xi-cards{min-height:44px!important;gap:4px!important}
+#game.xilat-active #multiGamePanel .xi-actions{gap:5px!important;margin:4px 0!important}
+#game.xilat-active #multiGamePanel .xi-actions button{min-width:0!important;padding:6px 5px!important;font-size:10px!important}
+#game.xilat-active #multiGamePanel .xi-reveal-toolbar button{font-size:9px!important;padding:5px 7px!important}
+#game.xilat-active #multiGamePanel .xi-results{max-height:13vh!important}
+
+/* Avatar tap target stays above all three game boards; delegated emoji-wheel handler remains active. */
+#game.multi-mode #seats .avatar-tap{min-width:48px!important;min-height:48px!important}
+#game.multi-mode #seats .avatar-wrap{pointer-events:none!important}
+#game.multi-mode #seats .avatar-tap{pointer-events:auto!important}
+#game.multi-mode #seats .avatar-tap .avatar-img{pointer-events:none!important}
+@media(max-width:520px){
+  #game.multi-mode #multiGamePanel .caro-board-fixed{width:clamp(184px,min(52vw,23vh),218px)!important;height:clamp(184px,min(52vw,23vh),218px)!important;max-width:calc(100vw - 142px)!important}
+  #game.multi-mode #multiGamePanel .bau-board{width:min(80vw,300px)!important;max-width:calc(100vw - 80px)!important}
+  #game.xilat-active #multiGamePanel{top:43%!important}
+  #game.xilat-active #multiGamePanel .xi-table{width:min(66vw,260px)!important;max-width:calc(100vw - 100px)!important;padding:7px!important}
+}
