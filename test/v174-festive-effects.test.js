@@ -1,0 +1,6 @@
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const base=path.join(__dirname,'..','public');const app=fs.readFileSync(path.join(base,'app.js'),'utf8');const css=fs.readFileSync(path.join(base,'style.css'),'utf8');
+test('V174 adds transition-triggered celebrations for Caro, Xì Dách and Bầu Cua',()=>{assert.match(app,/gameFxBurst\('caro'/);assert.match(app,/gameFxBurst\('xi'/);assert.match(app,/gameFxBurst\('bau'/)});
+test('V174 has reusable coin shower and highlighted positive/negative balance effects',()=>{assert.match(app,/function showCoinShower/);assert.match(app,/showCoinShower\(anchor\)/);assert.match(css,/\.balance-fx-spot\.gain/);assert.match(css,/\.balance-fx-spot\.loss/)});
+test('V174 includes Bầu Cua dice, Caro stone and Xì Dách reveal animations',()=>{assert.match(css,/bauCupShake/);assert.match(css,/bauDiePop/);assert.match(css,/caroStoneDrop/);assert.match(css,/xiCardReveal/)});
+test('V174 preserves sender-to-recipient emoji flight',()=>{assert.match(app,/reactionAnchor\(d\.fromId\)/);assert.match(app,/reactionAnchor\(d\.targetId\|\|d\.playerId\)/);assert.match(app,/reaction-flyer/)});
+test('V174 respects reduced-motion preferences',()=>{assert.match(css,/@media\(prefers-reduced-motion:reduce\)/)});
