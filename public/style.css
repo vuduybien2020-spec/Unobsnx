@@ -2253,3 +2253,64 @@ body::before, body::after{
 #game.multi-mode .xi-card-back{animation:xiCardBackDeal .48s cubic-bezier(.2,.8,.2,1) both}
 @keyframes xiCardBackDeal{0%{opacity:0;transform:translateY(-14px) rotateY(75deg) scale(.88)}100%{opacity:1;transform:translateY(0) rotateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#game.multi-mode .xi-card-back{animation:none!important}}
+
+/* V168: Bầu Cua and Caro visual polish; gameplay and UNO styling remain untouched. */
+#game.multi-mode .bau-animal{
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 18%,#fff9df 0%,#f8df9c 62%,#d49b3c 100%)!important;
+  border:2px solid #f7d77c!important;
+  box-shadow:inset 0 0 0 1px #fff8d8,0 3px 0 #8e5518,0 6px 12px #0007!important;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+#game.multi-mode .bau-animal-art{filter:drop-shadow(0 3px 2px #57340c66);transform:translateZ(0)}
+#game.multi-mode .bau-animal.selected{
+  outline:0!important;border-color:#fff4a8!important;
+  box-shadow:inset 0 0 0 2px #fff4a8,0 0 0 2px #e8ad34,0 0 18px #ffdf64,0 4px 0 #8e5518!important;
+  animation:bauSelectedPulse 1.15s ease-in-out infinite alternate;
+}
+@keyframes bauSelectedPulse{from{filter:brightness(1)}to{filter:brightness(1.18)}}
+#game.multi-mode .bau-cup{filter:drop-shadow(0 5px 5px #001b14aa);transform-origin:50% 80%}
+#game.multi-mode .bau-cup.rolling{animation:cupShake .095s linear infinite,gameGlow .5s ease-in-out infinite alternate}
+#game.multi-mode .bau-die-face{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff9e6,#f0d18a);border:2px solid #ffe7a1;box-shadow:inset 0 0 0 2px #b67a25,0 5px 12px #0008;overflow:hidden}
+#game.multi-mode .bau-die-face .bau-animal-art{filter:drop-shadow(0 2px 2px #54330c77)}
+#game.multi-mode .caro-board-fixed{
+  background:linear-gradient(135deg,#a86d25,#f5d98d 18%,#a86d25 35%,#f6d98c 52%,#9b6322 72%,#f0cd78)!important;
+  border:2px solid #ffe7a1!important;border-radius:9px!important;
+  box-shadow:inset 0 0 0 2px #95601f,0 0 0 2px #6b3c12,0 7px 18px #0009!important;
+}
+#game.multi-mode .caro-board-fixed .caro-cell{
+  position:relative;display:flex!important;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#fff1c8 0%,#e8c987 78%,#c79b58 100%)!important;
+  border:1px solid #9a713d!important;overflow:visible!important;
+}
+#game.multi-mode .caro-board-fixed .caro-cell.X,
+#game.multi-mode .caro-board-fixed .caro-cell.O{background:radial-gradient(circle at 35% 28%,#fff0c6 0%,#e6c27d 80%,#bd8b48 100%)!important;box-shadow:none!important}
+#game.multi-mode .caro-stone{display:flex;align-items:center;justify-content:center;width:88%;height:88%;border-radius:50%;font-size:clamp(8px,1.45vw,17px);font-weight:1000;line-height:1;transform:translateZ(0);animation:caroStoneDrop .24s cubic-bezier(.2,.8,.2,1) both}
+#game.multi-mode .caro-stone.X{color:#fff4cf;text-shadow:0 1px 2px #4a0505;background:radial-gradient(circle at 32% 25%,#ff8c72 0%,#d82c27 48%,#741016 100%);border:1px solid #ffd0a1;box-shadow:inset 0 1px 3px #fff8,0 2px 4px #5b130d99}
+#game.multi-mode .caro-stone.O{color:#fff;background:radial-gradient(circle at 32% 25%,#777 0%,#252525 55%,#050505 100%);border:1px solid #e8d9b7;box-shadow:inset 0 1px 3px #fff6,0 2px 4px #0009}
+#game.multi-mode .caro-cell.last .caro-stone{filter:drop-shadow(0 0 5px #fff0a0);animation:caroStoneDrop .24s ease-out,caroStoneGlow .9s ease-in-out 2}
+#game.multi-mode .caro-board.finished .caro-stone{filter:drop-shadow(0 0 4px #ffdc6a)}
+@keyframes caroStoneDrop{0%{opacity:0;transform:scale(.25) rotate(-18deg)}75%{opacity:1;transform:scale(1.12) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes caroStoneGlow{0%,100%{filter:drop-shadow(0 0 2px #ffdc6a)}50%{filter:drop-shadow(0 0 9px #fff2a6)}}
+@media(prefers-reduced-motion:reduce){#game.multi-mode .bau-animal.selected,#game.multi-mode .bau-cup.rolling,#game.multi-mode .caro-stone{animation:none!important}}
+
+
+/* V169: repair Xì Dách mobile alignment and dealer reveal controls. */
+#game.xilat-active{min-height:calc(100dvh - 58px)!important;overflow-x:hidden!important;overflow-y:auto!important}
+#game.xilat-active .table-area{display:none!important}
+#game.xilat-active #multiGamePanel{position:absolute!important;z-index:35!important;top:47%!important;left:50%!important;transform:translate(-50%,-50%)!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#game.xilat-active #multiGamePanel .xi-table{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:min(86vw,410px)!important;max-width:calc(100vw - 24px)!important;min-height:0!important;height:auto!important;aspect-ratio:1/1!important;max-height:none!important;margin:0 auto!important;padding:clamp(12px,3vw,22px)!important;box-sizing:border-box!important;border:7px solid #e8bd57!important;border-radius:50%!important;background:radial-gradient(ellipse at center,#08704b 0%,#075438 68%,#03432e 100%)!important;box-shadow:inset 0 0 0 4px #f6d982,0 8px 22px #0009!important;overflow:visible!important}
+#game.xilat-active #multiGamePanel .xi-dealer{width:100%!important;flex:0 0 auto!important;padding:0!important}
+#game.xilat-active #multiGamePanel .xi-actions{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:12px!important;width:100%!important;margin:8px 0!important}
+#game.xilat-active #multiGamePanel .xi-actions button{flex:1 1 0!important;min-width:0!important;max-width:155px!important;padding:10px 6px!important;font-size:clamp(11px,3vw,14px)!important;white-space:normal!important}
+#game.xilat-active #multiGamePanel .xi-reveal-toolbar{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:5px 0!important;flex-wrap:wrap!important}
+#game.xilat-active #multiGamePanel .xi-reveal-toolbar b{font-size:clamp(9px,2.5vw,12px)!important;color:#ffe49a!important}
+#game.xilat-active #multiGamePanel .xi-reveal-toolbar button{padding:7px 10px!important;font-size:11px!important;white-space:nowrap!important}
+#game.xilat-active #multiGamePanel .xi-results{display:grid!important;grid-template-columns:1fr!important;gap:4px!important;width:100%!important;max-height:22vh!important;overflow:auto!important;margin-top:4px!important}
+#game.xilat-active #multiGamePanel .xi-results>div{grid-template-columns:minmax(48px,1fr) minmax(45px,1.3fr) auto auto!important;gap:4px!important;padding:4px 5px!important;font-size:9px!important;min-width:0!important}
+#game.xilat-active #multiGamePanel .xi-results button{padding:4px 6px!important;font-size:9px!important}
+#game.xilat-active #multiGamePanel .xi-own-at-seat{position:relative!important;z-index:42!important;max-width:112px!important;margin:5px auto!important;padding:4px!important;border:1px solid #f5d17c!important;border-radius:12px!important;background:rgba(5,67,47,.96)!important}
+#game.xilat-active .seat .xi-own-at-seat .xi-cards{min-height:0!important;gap:4px!important}
+#game.xilat-active .seat .xi-own-at-seat .xi-card{width:30px!important;height:43px!important;font-size:12px!important}
+#game.xilat-active .seat .xi-own-at-seat .xi-card i{font-size:13px!important}
+@media(max-width:520px){#game.xilat-active #multiGamePanel{top:46%!important}#game.xilat-active #multiGamePanel .xi-table{width:min(88vw,370px)!important;padding:10px!important}#game.xilat-active #multiGamePanel .xi-card{width:34px!important;height:49px!important;font-size:14px!important}#game.xilat-active #multiGamePanel .xi-cards{min-height:48px!important;gap:5px!important}}
