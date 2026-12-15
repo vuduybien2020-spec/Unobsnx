@@ -2075,3 +2075,23 @@ body::before, body::after{
   line-height:1!important;white-space:nowrap!important;transform:rotate(5deg)!important}
 #game .game-launcher:after{pointer-events:none}
 @media(max-width:520px){#game .game-launcher{top:10px!important;right:10px!important;width:58px!important;height:58px!important}}
+
+/* V156: real multi-game polish, touch-friendly stakes and result motion. */
+#game.multi-mode .bau-bets{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,9px);flex-wrap:wrap;margin:6px auto 8px}
+#game.multi-mode .bau-bets>b{font-size:clamp(10px,1.5vw,13px);color:#ffe7a0;margin-right:4px}
+#game.multi-mode .bau-bets button{min-width:48px;min-height:34px;padding:5px 9px!important;border:1px solid #e9bd55!important;border-radius:18px!important;background:linear-gradient(180deg,#8d2a19,#4b0d0c)!important;color:#ffe8a5!important;font-weight:900;box-shadow:0 3px 0 #5a270e!important}
+#game.multi-mode .bau-bets button.selected{background:linear-gradient(180deg,#ffe78b,#d88a18)!important;color:#4a1709!important;box-shadow:0 0 0 2px #fff2b4,0 0 16px #ffd34d!important;transform:translateY(-2px)}
+#game.multi-mode .bau-cup.rolling{animation:cupShake .12s linear infinite;filter:drop-shadow(0 0 13px #ffd34d)}
+#game.multi-mode .bau-die-face{animation:bauReveal .55s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 0 8px #ffdc70)}
+#game.multi-mode .bau-payouts p{animation:gameResultRise .65s ease both}
+#game.multi-mode .xi-card{animation:xiDeal .42s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom center}
+#game.multi-mode .xi-card:nth-child(2){animation-delay:.12s}#game.multi-mode .xi-card:nth-child(3){animation-delay:.22s}#game.multi-mode .xi-card:nth-child(4){animation-delay:.32s}
+#game.multi-mode .xi-current{border:1px solid #e9c45d;border-radius:14px;background:linear-gradient(90deg,#6d160f,#a43b16,#6d160f);box-shadow:0 0 14px #f6c54b88;animation:gamePulse 1.6s ease-in-out infinite}
+#game.multi-mode .xi-results em{font-weight:1000;color:#ffe38a}
+#game.multi-mode .caro-cell.last{animation:caroPlace .4s ease,gameGlow 1.2s ease-in-out 2}
+#game.multi-mode .caro-board.finished{animation:caroVictory .9s ease-in-out infinite alternate;box-shadow:0 0 0 2px #ffe58b,0 0 24px #ffc83d}
+#game.multi-mode .multi-game-head h2{text-shadow:0 0 10px #ffc94d88}
+@keyframes gameResultRise{0%{opacity:0;transform:translateY(12px) scale(.92)}70%{opacity:1;transform:translateY(-3px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+@keyframes gamePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
+@keyframes gameGlow{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 15px #ffe46d}}
+@media(prefers-reduced-motion:reduce){#game.multi-mode .bau-die-face,#game.multi-mode .xi-card,#game.multi-mode .caro-cell.last,#game.multi-mode .caro-board.finished,#game.multi-mode .xi-current{animation:none!important}}
