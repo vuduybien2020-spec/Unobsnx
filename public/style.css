@@ -2191,3 +2191,52 @@ body::before, body::after{
 #game.multi-mode .game-compact-toolbar{display:flex;justify-content:flex-end;align-items:center;min-height:22px;margin:0 3px 2px}
 #game.multi-mode .game-compact-toolbar .xi-return{padding:3px 8px!important;font-size:9px!important;line-height:1.1!important}
 #game.multi-mode .bau-board> b{font-size:11px!important;margin:1px 0 4px!important}
+
+/* V160: compact dealer/player controls, balanced on the shared table */
+#game.multi-mode .bau-role-buttons{display:flex;justify-content:center;align-items:center;gap:10px;width:min(92%,320px);margin:8px auto 6px}
+#game.multi-mode .bau-role-buttons button{flex:1;min-width:0;min-height:38px;padding:7px 10px!important;border:1px solid #f3cf72!important;border-radius:22px!important;background:linear-gradient(180deg,#8d2819,#4b0d0c)!important;color:#ffe9ad!important;font-weight:1000!important;box-shadow:0 3px 0 #4c1b0e!important}
+#game.multi-mode .bau-role-buttons button:disabled{opacity:.55;filter:saturate(.7)}
+#game.multi-mode #bauRoll{display:flex;align-items:center;justify-content:center;width:48px;height:44px;min-height:44px;margin:7px auto!important;padding:0!important;border-radius:50%!important;font-size:25px!important;line-height:1!important}
+#game.multi-mode .xi-lobby>p{display:none!important}
+#game.multi-mode .xi-lobby .xi-actions{display:flex;justify-content:center;gap:10px;flex-wrap:nowrap}
+#game.multi-mode .xi-lobby .xi-actions button{min-width:120px;flex:1;max-width:170px}
+#game.multi-mode .bau-note{display:none!important}
+#game.multi-mode .dragon-orbit,#game.multi-mode .goat-orbit-sprite{display:none!important}
+
+/* V161 compact shared-table layout */
+#game.multi-mode.hide-goat-multigame .dragon-orbit{display:none!important}
+#game.multi-mode .multi-game-head{display:none!important}
+#game.multi-mode .bau-board{margin:0 auto!important;padding:4px!important;max-width:560px!important}
+#game.multi-mode .bau-animals{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+#game.multi-mode .bau-animal{min-width:0!important;padding:5px 2px!important}
+#game.multi-mode .bau-roll-icon{width:48px!important;height:48px!important;padding:0!important;font-size:30px!important;border-radius:50%!important}
+#game.multi-mode .bau-picks,#game.multi-mode .bau-board> b{display:none!important}
+#game.multi-mode .xi-table{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important}
+#game.multi-mode .xi-dealer{grid-column:1/-1!important}
+#game.multi-mode .xi-current{padding:0!important;min-height:5px!important;font-size:0!important}
+#game.multi-mode .xi-own{border:0!important}
+#game.multi-mode .xi-results{grid-column:1/-1!important}
+#game.multi-mode .caro-toolbar{position:absolute!important;right:4px!important;top:2px!important;z-index:4!important}
+#game.multi-mode .caro-board-fixed{margin:0 auto!important}
+#game.multi-mode .seat.active .avatar-wrap{filter:drop-shadow(0 0 8px #ffe36a)!important}
+
+/* V163: compact per-seat Bầu Cua wager control; each device edits only its own stake. */
+.seat-bau-wager{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px;padding:3px 5px;border:1px solid rgba(255,215,120,.65);border-radius:8px;background:rgba(20,65,48,.94);max-width:92px;position:relative;z-index:5}
+.seat-bau-wager small{font-size:8px;line-height:1;color:#ffe4a0;font-weight:800;white-space:nowrap}
+.seat-bau-wager select{width:78px;max-width:100%;font-size:10px;font-weight:800;color:#fff;background:#174b39;border:1px solid #d8b65d;border-radius:5px;padding:2px;text-align:center}
+
+/* V164: Xì Dách uses the shared round UNO table; hide goat and all instructional copy. */
+#game.multi-mode .xi-table{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:min(76vw,340px)!important;min-height:250px!important;max-height:44vh!important;margin:4px auto!important;padding:8px!important;border:5px solid #e8bd57!important;border-radius:50%!important;background:radial-gradient(ellipse at center,#08704b 0%,#075438 68%,#03432e 100%)!important;box-shadow:inset 0 0 0 4px #f6d982,0 5px 16px #0008!important;overflow:visible!important}
+#game.multi-mode .xi-table .xi-dealer{width:100%!important;padding:2px!important}
+#game.multi-mode .xi-table .xi-dealer>b{font-size:11px!important;letter-spacing:.4px!important}
+#game.multi-mode .xi-table .xi-cards{min-height:58px!important;gap:6px!important}
+#game.multi-mode .xi-table .xi-card{width:38px!important;height:55px!important;font-size:15px!important}
+#game.multi-mode .xi-table .xi-current{display:none!important}
+#game.multi-mode .xi-table .xi-actions{display:flex!important;gap:8px!important;margin:4px 0!important}
+#game.multi-mode .xi-table .xi-actions button{min-width:90px!important;padding:7px 10px!important;font-size:11px!important}
+#game.multi-mode .xi-lobby{background:transparent!important;padding:4px!important}
+#game.multi-mode .xi-lobby .xi-players{justify-content:center;margin-top:5px}
+#game.multi-mode .xi-lobby .xi-players span{font-size:9px!important;padding:3px 6px!important}
+#game.multi-mode .seat .xi-own-at-seat>b{font-size:9px!important}
+#game.multi-mode .seat .xi-own-at-seat .xi-bust{font-size:9px!important}
+#game.multi-mode .dragon-orbit,#game.multi-mode .goat-orbit-sprite{display:none!important;visibility:hidden!important;opacity:0!important}
