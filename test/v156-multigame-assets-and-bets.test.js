@@ -13,13 +13,13 @@ test('Bầu Cua server validates all five wager tiers and uses selected bet for 
   assert.match(server,/Number\(r\.baucua\.bets\?\.\[x\.id\]\|\|10000\)\*3/);
 });
 test('Bầu Cua UI sends selected wager and shows selected stake',()=>{
-  assert.match(app,/data-bau-bet/);
-  assert.match(app,/bet:selectedBauBet/);
-  assert.match(app,/MỨC CƯỢC/);
+  assert.match(app,/seat-bau-wager/);
+  assert.match(app,/selectedBauBets\[me\]=Number\(sel\.value\)/);
+  assert.match(app,/bet:myBauBet\(\)/);
 });
 test('Bundled local sound effects exist and game animations are scoped away from UNO',()=>{
   for(const f of ['sfx-tap.wav','sfx-dice.wav','sfx-win.wav','sfx-loss.wav'])assert.ok(fs.statSync(path.join(root,'public/assets/games',f)).size>100);
   assert.match(app,/function playGameSfx/);
-  assert.match(css,/#game\.multi-mode \.bau-bets/);
+  assert.match(css,/seat-bau-wager/);
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
 });
