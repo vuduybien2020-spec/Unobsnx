@@ -2577,3 +2577,40 @@ body::before, body::after{
 @keyframes bauRevealDice{from{opacity:0;transform:scale(.45) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes bauDiePop{0%{opacity:0;transform:rotate(-25deg) scale(.4)}70%{transform:rotate(8deg) scale(1.16)}100%{opacity:1;transform:rotate(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#game.multi-mode .bau-cover,#game.multi-mode .bau-die-face,#game.multi-mode .bau-dice{animation:none!important;transition:none!important}}
+
+/* V176: restore visible UNO action controls on portrait phones. */
+#game:not(.multi-mode) .my-area{display:flex!important;flex-direction:column!important;overflow:visible!important;z-index:80!important}
+#game:not(.multi-mode) .my-area .controls{
+  display:grid!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:90!important;isolation:isolate!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-areas:"uno catch draw pass"!important;
+  gap:clamp(5px,1.2vw,10px)!important;width:100%!important;
+  min-height:48px!important;margin:7px auto 5px!important;overflow:visible!important;
+}
+#game:not(.multi-mode) .my-area .controls #uno,
+#game:not(.multi-mode) .my-area .controls #catch,
+#game:not(.multi-mode) .my-area .controls #draw,
+#game:not(.multi-mode) .my-area .controls #pass{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:91!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;width:100%!important;min-height:46px!important;
+  padding:6px 3px!important;font-size:clamp(9px,2.5vw,12px)!important;
+  line-height:1.05!important;white-space:normal!important;
+}
+#game:not(.multi-mode) .my-area .controls #uno{grid-area:uno!important}
+#game:not(.multi-mode) .my-area .controls #catch{grid-area:catch!important}
+#game:not(.multi-mode) .my-area .controls #draw,
+#game:not(.multi-mode) .my-area .controls #wild4Accept{grid-area:draw!important}
+#game:not(.multi-mode) .my-area .controls #pass{grid-area:pass!important}
+#game:not(.multi-mode) .my-area .controls #chatFab{display:none!important}
+#game:not(.multi-mode) .my-area .hand-wrap{position:relative!important;z-index:82!important;overflow-x:auto!important;overflow-y:visible!important}
+#game:not(.multi-mode) .my-area .quick-chat{position:relative!important;z-index:81!important;margin-top:6px!important}
+@media(max-width:700px){
+  #game:not(.multi-mode) .my-area{left:2%!important;right:2%!important;bottom:calc(env(safe-area-inset-bottom,0px) + 7px)!important;padding:0 2px 3px!important}
+  #game:not(.multi-mode) .my-area .controls{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin:5px auto 4px!important}
+  #game:not(.multi-mode) .my-area .controls #uno,
+  #game:not(.multi-mode) .my-area .controls #catch,
+  #game:not(.multi-mode) .my-area .controls #draw,
+  #game:not(.multi-mode) .my-area .controls #pass{min-height:44px!important;padding:5px 2px!important;font-size:clamp(8px,2.35vw,11px)!important}
+}
