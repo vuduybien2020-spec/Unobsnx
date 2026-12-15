@@ -2424,3 +2424,74 @@ body::before, body::after{
  #game .quick-chat.sample-quick-chat{bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;width:calc(100vw - 12px)!important;max-width:calc(100vw - 12px)!important}
  #game .quick-chat.sample-quick-chat button{padding:6px 8px!important;font-size:9px!important}
 }
+
+
+/* V172: center every mini-game in the free play area; keep six seat hit-zones clear. */
+#game.multi-mode{position:relative!important;overflow:hidden!important;min-height:calc(100dvh - 58px)!important;padding-bottom:76px!important}
+#game.multi-mode .table-area{display:none!important}
+#game.multi-mode #multiGamePanel{
+  position:absolute!important;left:50%!important;right:auto!important;top:48%!important;
+  transform:translate(-50%,-50%)!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;z-index:45!important;pointer-events:none!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+#game.multi-mode #multiGamePanel>*{pointer-events:auto!important}
+#game.multi-mode #seats{z-index:80!important;pointer-events:none!important}
+#game.multi-mode #seats .seat,#game.multi-mode #seats .seat-empty{z-index:82!important;pointer-events:auto!important}
+#game.multi-mode #seats .avatar-tap,#game.multi-mode #seats .caro-challenge-btn,
+#game.multi-mode #seats .poke-btn,#game.multi-mode #seats .seat-name{pointer-events:auto!important;touch-action:manipulation!important}
+
+/* Caro board sits in the center lane, not at the top edge or over the side seats. */
+#game.multi-mode #multiGamePanel .caro-board-fixed{
+  width:clamp(178px,min(51vw,24vh),218px)!important;
+  height:clamp(178px,min(51vw,24vh),218px)!important;
+  max-width:calc(100vw - 150px)!important;max-height:calc(100dvh - 300px)!important;
+  margin:0 auto!important;flex:0 0 auto!important;
+}
+#game.multi-mode #multiGamePanel .caro-setup{width:min(62vw,280px)!important;max-width:calc(100vw - 132px)!important;margin:0 auto!important}
+
+/* Bau Cua: one compact green-and-gold board, all six animals and controls visible. */
+#game.multi-mode #multiGamePanel .bau-board{
+  width:min(60vw,258px)!important;max-width:calc(100vw - 132px)!important;
+  max-height:calc(100dvh - 300px)!important;overflow:visible!important;
+  margin:0 auto!important;padding:8px 7px!important;box-sizing:border-box!important;
+  position:relative!important;z-index:46!important;border:3px solid #e9c66c!important;
+  border-radius:24px!important;background:radial-gradient(ellipse at center,#08704a 0%,#075438 72%,#03432d 100%)!important;
+  box-shadow:inset 0 0 0 2px #f8e2a0,0 7px 20px #0009!important;
+}
+#game.multi-mode #multiGamePanel .bau-animals{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:2px auto 5px!important}
+#game.multi-mode #multiGamePanel .bau-animal{min-height:0!important;height:auto!important;padding:3px 2px!important;gap:1px!important}
+#game.multi-mode #multiGamePanel .bau-animal-art{width:clamp(25px,6.4vw,38px)!important;height:clamp(25px,6.4vw,38px)!important}
+#game.multi-mode #multiGamePanel .bau-animal b{font-size:clamp(8px,2vw,10px)!important;line-height:1!important}
+#game.multi-mode #multiGamePanel .bau-cup{width:clamp(34px,8vw,46px)!important;max-height:42px!important;margin:2px auto!important}
+#game.multi-mode #multiGamePanel .bau-dice{gap:4px!important;margin:3px auto!important}
+#game.multi-mode #multiGamePanel .bau-die-face{width:clamp(31px,7.5vw,42px)!important;height:clamp(31px,7.5vw,42px)!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons{width:100%!important;gap:4px!important;margin:3px auto!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons button{min-height:26px!important;padding:4px 3px!important;font-size:clamp(8px,2vw,10px)!important}
+#game.multi-mode #multiGamePanel .bau-roll-icon{width:32px!important;height:32px!important;min-height:32px!important;margin:2px auto!important;font-size:20px!important}
+#game.multi-mode #multiGamePanel .bau-payouts{max-height:10vh!important;overflow:auto!important;font-size:9px!important}
+
+/* Xi Dach: keep table and reveal controls in the same center lane. */
+#game.xilat-active #multiGamePanel{top:48%!important;width:100%!important}
+#game.xilat-active #multiGamePanel .xi-table{
+  width:min(62vw,250px)!important;max-width:calc(100vw - 132px)!important;
+  aspect-ratio:1/1!important;min-height:0!important;height:auto!important;padding:8px!important;
+  overflow:hidden!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
+}
+#game.xilat-active #multiGamePanel .xi-results{max-height:12vh!important;overflow:auto!important}
+#game.xilat-active #multiGamePanel .xi-actions{gap:5px!important;margin:4px 0!important}
+#game.xilat-active #multiGamePanel .xi-actions button{padding:6px 4px!important;font-size:9px!important}
+
+/* Keep the quick-chat bar above Android navigation, without covering seat controls. */
+#game .quick-chat.sample-quick-chat{bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;z-index:10010!important}
+@media(max-width:520px){
+  #game.multi-mode #multiGamePanel{top:47%!important}
+  #game.multi-mode #multiGamePanel .caro-board-fixed{width:clamp(172px,min(49vw,22vh),202px)!important;height:clamp(172px,min(49vw,22vh),202px)!important;max-width:calc(100vw - 142px)!important}
+  #game.multi-mode #multiGamePanel .bau-board{width:min(58vw,226px)!important;max-width:calc(100vw - 138px)!important;padding:6px 5px!important}
+  #game.xilat-active #multiGamePanel .xi-table{width:min(60vw,228px)!important;max-width:calc(100vw - 138px)!important;padding:6px!important}
+}
+@media(max-height:700px) and (orientation:portrait){
+  #game.multi-mode #multiGamePanel{top:45%!important}
+  #game.multi-mode #multiGamePanel .bau-board{max-height:calc(100dvh - 270px)!important}
+}
