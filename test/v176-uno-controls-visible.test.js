@@ -11,7 +11,7 @@ test('UNO action controls remain present in the served game page', () => {
   for (const id of ['uno', 'catch', 'pass']) assert.match(html, new RegExp(`id="${id}"`));
 });
 
-test('UNO controls are explicitly restored above the hand and quick chat on mobile', () => {
+test('UNO controls are explicitly restored in a compact row below the hand and above quick chat on mobile', () => {
   assert.match(css, /#game:not\(\.multi-mode\) \.my-area \.controls\s*\{[^}]*display:grid!important/s);
   assert.match(css, /#game:not\(\.multi-mode\) \.my-area \.controls #uno/);
   assert.match(css, /#game:not\(\.multi-mode\) \.my-area \.controls #catch/);
