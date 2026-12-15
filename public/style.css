@@ -2378,3 +2378,49 @@ body::before, body::after{
   #game.xilat-active #multiGamePanel{top:43%!important}
   #game.xilat-active #multiGamePanel .xi-table{width:min(66vw,260px)!important;max-width:calc(100vw - 100px)!important;padding:7px!important}
 }
+
+
+/* V171: Bầu Cua compact center and persistent bottom quick-chat strip. */
+#game.multi-mode #multiGamePanel .bau-board{
+  width:min(68vw,270px)!important;max-width:calc(100vw - 112px)!important;
+  margin:0 auto!important;padding:5px!important;position:relative!important;z-index:31!important;
+  border:2px solid #e5bd66!important;border-radius:16px!important;
+  box-shadow:0 5px 16px #0007!important;
+}
+#game.multi-mode #multiGamePanel .bau-animals{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;
+  width:100%!important;margin:2px auto 4px!important;
+}
+#game.multi-mode #multiGamePanel .bau-animal{
+  min-height:0!important;height:auto!important;min-width:0!important;padding:3px 2px!important;
+  gap:1px!important;border-radius:8px!important;
+}
+#game.multi-mode #multiGamePanel .bau-animal-art{
+  width:clamp(28px,7vw,42px)!important;height:clamp(28px,7vw,42px)!important;object-fit:contain!important;
+}
+#game.multi-mode #multiGamePanel .bau-animal b{font-size:clamp(8px,2.2vw,10px)!important;line-height:1!important}
+#game.multi-mode #multiGamePanel .bau-cup{width:clamp(38px,9vw,52px)!important;max-height:46px!important;margin:2px auto!important}
+#game.multi-mode #multiGamePanel .bau-dice{gap:6px!important;margin:4px auto!important}
+#game.multi-mode #multiGamePanel .bau-die-face{width:clamp(36px,9vw,48px)!important;height:clamp(36px,9vw,48px)!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons{width:96%!important;gap:5px!important;margin:3px auto!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons button{min-height:28px!important;padding:4px!important;font-size:9px!important}
+#game.multi-mode #multiGamePanel .bau-roll-icon{width:34px!important;height:34px!important;min-height:34px!important;margin:3px auto!important;font-size:21px!important}
+#game .quick-chat.sample-quick-chat{
+  position:fixed!important;left:50%!important;right:auto!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;
+  transform:translateX(-50%)!important;width:min(calc(100vw - 16px),720px)!important;
+  max-width:calc(100vw - 16px)!important;min-height:42px!important;
+  margin:0!important;padding:5px 6px!important;z-index:10010!important;
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  overflow-x:auto!important;overflow-y:hidden!important;pointer-events:auto!important;
+  background:linear-gradient(180deg,#700f27f5,#3c0718f7)!important;
+  border:2px solid #e8bc55!important;border-radius:24px!important;
+  box-shadow:0 3px 16px #0009,0 0 12px #f4b83c55!important;
+}
+#game .quick-chat.sample-quick-chat button{flex:0 0 auto!important;padding:6px 9px!important;font-size:clamp(9px,2.4vw,11px)!important}
+#game.multi-mode #multiGamePanel{padding-bottom:58px!important}
+@media(max-width:520px){
+ #game.multi-mode #multiGamePanel .bau-board{width:min(66vw,246px)!important;max-width:calc(100vw - 112px)!important}
+ #game .quick-chat.sample-quick-chat{bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;width:calc(100vw - 12px)!important;max-width:calc(100vw - 12px)!important}
+ #game .quick-chat.sample-quick-chat button{padding:6px 8px!important;font-size:9px!important}
+}
