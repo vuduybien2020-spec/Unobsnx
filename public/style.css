@@ -2167,3 +2167,8 @@ body::before, body::after{
 #game.multi-mode .seat.my-seat .xi-own-at-seat .xi-bust,
 #game.multi-mode .seat.my-seat .xi-own-at-seat strong{font-size:9px!important}
 #game.multi-mode .xi-table .xi-results{display:none!important}
+
+/* V158: persistent balance feedback anchored to player seat */
+.seat{position:relative}
+.seat>.balance-fx{position:absolute;left:50%;top:-30px;z-index:250;transform:translateX(-50%);pointer-events:none}
+.seat>.balance-fx img{flex:0 0 30px}
