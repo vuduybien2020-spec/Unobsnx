@@ -2240,3 +2240,16 @@ body::before, body::after{
 #game.multi-mode .seat .xi-own-at-seat>b{font-size:9px!important}
 #game.multi-mode .seat .xi-own-at-seat .xi-bust{font-size:9px!important}
 #game.multi-mode .dragon-orbit,#game.multi-mode .goat-orbit-sprite{display:none!important;visibility:hidden!important;opacity:0!important}
+
+/* V166: single game-picker launcher icon; game switching is only through the picker. */
+#game .game-launcher{display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:4px!important}
+#game .game-launcher .launcher-gamepad{display:block!important;font-size:30px!important;line-height:1!important;transform:none!important;filter:drop-shadow(0 2px 3px #0009)}
+#game .game-launcher .launcher-ace,#game .game-launcher .launcher-dice{display:none!important}
+
+
+/* V167: bespoke Tet card back for Xì Dách; preserve card faces and UNO artwork. */
+#game.multi-mode .xi-card-back{padding:0!important;overflow:hidden!important;border:2px solid #f5d36b!important;border-radius:9px!important;background:#8d101d!important;box-shadow:0 3px 8px #21040a99, inset 0 0 0 1px #fff4c4!important;perspective:500px}
+#game.multi-mode .xi-card-back img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;user-select:none;pointer-events:none}
+#game.multi-mode .xi-card-back{animation:xiCardBackDeal .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xiCardBackDeal{0%{opacity:0;transform:translateY(-14px) rotateY(75deg) scale(.88)}100%{opacity:1;transform:translateY(0) rotateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#game.multi-mode .xi-card-back{animation:none!important}}
