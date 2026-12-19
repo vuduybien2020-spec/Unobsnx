@@ -252,7 +252,7 @@ function goatCardReaction(card){
 // V77: visible hanging lanterns with a gentle pendulum swing.
 function ensureSwingLanterns(){const game=document.querySelector('#game');if(!game)return;for(const side of ['left','right']){if(!game.querySelector('.swing-lantern.'+side)){const el=document.createElement('div');el.className='swing-lantern '+side;el.setAttribute('aria-hidden','true');game.append(el)}}}
 ensureSwingLanterns();
-const reactionChoices=['😡','😭','👍','👏','😂','❤️','🥚','🍰','🧨','😛'];
+const reactionChoices=['😡','😭','👍','👏','😂','❤️','🥚','🍰','🍅','🍌','🐟','💦','🧨','😛'];
 let openEmojiWheel=null;
 function closeEmojiWheel(){if(openEmojiWheel){openEmojiWheel.remove();openEmojiWheel=null}}
 function openWheelFor(seat,targetId){closeEmojiWheel();const wheel=document.createElement('div');wheel.className='emoji-wheel';reactionChoices.forEach((emoji,i)=>{const b=document.createElement('button');b.type='button';b.className='emoji-choice';b.textContent=emoji;b.setAttribute('aria-label','Gửi '+emoji);b.onclick=ev=>{ev.stopPropagation();socket.emit('reaction:send',{targetId,emoji});closeEmojiWheel()};wheel.append(b)});document.body.append(wheel);openEmojiWheel=wheel;setTimeout(()=>{const close=e=>{if(!wheel.contains(e.target)){closeEmojiWheel();document.removeEventListener('pointerdown',close,true)}};document.addEventListener('pointerdown',close,true)},0)}
@@ -263,14 +263,31 @@ $('seatSwapClose').onclick=()=>$('seatSwapDecline').click();
 
 function reactionAnchor(playerId){return [...$('seats').children].find(x=>x.dataset.pid===playerId)?.querySelector('.avatar-wrap')||(playerId===me?(document.querySelector('.my-area .my-title')||document.querySelector('.my-area')):null)}
 socket.on('reaction:show',d=>{
- if(!d?.emoji)return;const source=reactionAnchor(d.fromId),dest=reactionAnchor(d.targetId||d.playerId);if(!source||!dest)return;
- const kind=d.emoji==='🥚'?'egg':d.emoji==='🍰'?'cake':d.emoji==='🧨'?'firecracker':d.emoji==='😛'?'tease':'normal';
- const a=source.getBoundingClientRect(),b=dest.getBoundingClientRect(),fly=document.createElement('span');fly.className='reaction-flyer reaction-'+kind;
- if(kind==='egg'||kind==='cake'){const pic=document.createElement('img');pic.src='/assets/reaction-'+kind+'.png';pic.alt='';fly.append(pic)}else fly.textContent=d.emoji;
- fly.style.left=(a.left+a.width/2-26)+'px';fly.style.top=(a.top+a.height/2-26)+'px';document.body.append(fly);
+ if(!d?.emoji)return;
+ const source=reactionAnchor(d.fromId),dest=reactionAnchor(d.targetId||d.playerId);if(!source||!dest)return;
+ const kinds={'🥚':'egg','🍰':'cake','🍅':'tomato','🍌':'banana','🐟':'fish','💦':'water','🧨':'firecracker','😛':'tease'};
+ const captions={egg:'TRỨNG ƠI LÀ TRỨNG! 🤣',cake:'BÁNH KEM TỚI ĐÂY! 😂',tomato:'CÀ CHUA BAY! 🍅',banana:'TRƯỢT VỎ CHUỐI! 🍌',fish:'CÁ TỚI ĐÂY! 🐟',water:'ƯỚT NHƯ CHUỘT! 💦',firecracker:'BÙM CHÍU! 🎆',tease:'Ú ÒA! 😛'};
+ const kind=kinds[d.emoji]||'normal',a=source.getBoundingClientRect(),b=dest.getBoundingClientRect();
+ const fly=document.createElement('span');fly.className='reaction-flyer reaction-'+kind;
+ const hasAsset=['egg','cake','tomato','banana','fish','water'].includes(kind);
+ if(hasAsset){const pic=document.createElement('img');pic.src='/assets/reaction-'+kind+'.gif';pic.alt='';fly.append(pic)}else fly.textContent=d.emoji;
+ fly.style.left=(a.left+a.width/2-30)+'px';fly.style.top=(a.top+a.height/2-30)+'px';document.body.append(fly);
  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
- const frames=kind==='egg'||kind==='cake'?[{transform:'translate(0,0) rotate(-35deg) scale(.45)',opacity:0},{transform:`translate(${dx*.45}px,${dy*.45-48}px) rotate(240deg) scale(1.18)`,opacity:1,offset:.48},{transform:`translate(${dx}px,${dy}px) rotate(540deg) scale(.95)`,opacity:1}]:kind==='firecracker'?[{transform:'translate(0,0) scale(.35) rotate(0deg)',opacity:0},{transform:`translate(${dx*.5}px,${dy*.5-35}px) scale(1.3) rotate(300deg)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.7) rotate(720deg)`,opacity:1}]:kind==='tease'?[{transform:'translate(0,0) scale(.4) rotate(-20deg)',opacity:0},{transform:`translate(${dx*.5}px,${dy*.5-24}px) scale(1.3) rotate(18deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(1) rotate(-12deg)`,opacity:1}]:[{transform:'translate(0,0) scale(.55)',opacity:0},{transform:`translate(${dx*.45}px,${dy*.45}px) scale(1.05)`,opacity:1,offset:.48},{transform:`translate(${dx}px,${dy}px) scale(1.2)`,opacity:1}];
- const anim=fly.animate(frames,{duration:kind==='firecracker'?1250:kind==='cake'?1150:1100,easing:(kind==='egg'||kind==='cake')?'cubic-bezier(.2,.7,.3,1)':'cubic-bezier(.35,.05,.25,1)'});anim.onfinish=()=>{fly.remove();const big=document.createElement('span');big.className='reaction-arrival reaction-arrival-'+kind;if(kind==='egg'||kind==='cake'){const pic=document.createElement('img');pic.src='/assets/reaction-'+kind+'-splat.png';pic.alt='';big.append(pic)}else big.textContent=kind==='firecracker'?'🎆':d.emoji;big.style.left=(b.left+b.width/2-48)+'px';big.style.top=(b.top-34)+'px';document.body.append(big);if(kind==='egg'||kind==='cake'||kind==='firecracker'){ for(let i=0;i<6;i++){const spark=document.createElement('i');spark.className='reaction-spark';spark.textContent=kind==='firecracker'?'🎇':kind==='cake'?'🍒':'✨';spark.style.left=(b.left+b.width/2-8)+'px';spark.style.top=(b.top+b.height/2-8)+'px';document.body.append(spark);spark.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${Math.cos(i*Math.PI/3)*42}px,${Math.sin(i*Math.PI/3)*42}px) scale(1.1)`,opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>spark.remove()}}setTimeout(()=>big.remove(),900)};
+ const frames=[{transform:'translate(0,0) rotate(-25deg) scale(.3)',opacity:0,offset:0},
+ {transform:`translate(${dx*.25}px,${dy*.25-75}px) rotate(220deg) scale(1.35)`,opacity:1,offset:.28},
+ {transform:`translate(${dx*.68}px,${dy*.68-42}px) rotate(520deg) scale(1.18)`,opacity:1,offset:.72},
+ {transform:`translate(${dx}px,${dy}px) rotate(760deg) scale(.95)`,opacity:1,offset:1}];
+ const duration=kind==='firecracker'?2700:kind==='normal'?1900:2600;
+ const anim=fly.animate(frames,{duration,easing:'cubic-bezier(.18,.72,.22,1)'});
+ anim.onfinish=()=>{
+  fly.remove();const big=document.createElement('span');big.className='reaction-arrival reaction-arrival-'+kind;
+  if(hasAsset){const pic=document.createElement('img');pic.src='/assets/reaction-'+kind+'.gif';pic.alt='';big.append(pic)}else big.textContent=kind==='firecracker'?'🎆':d.emoji;
+  big.style.left=(b.left+b.width/2-52)+'px';big.style.top=(b.top-46)+'px';document.body.append(big);
+  const caption=document.createElement('span');caption.className='reaction-caption';caption.textContent=captions[kind]||'😂';caption.style.left=(b.left+b.width/2-100)+'px';caption.style.top=(b.top-88)+'px';document.body.append(caption);
+  dest.classList.add('reaction-hit');
+  for(let i=0;i<10;i++){const spark=document.createElement('i');spark.className='reaction-spark';spark.textContent=kind==='cake'?'🍒':kind==='egg'?'✨':kind==='tomato'?'🍅':kind==='banana'?'⭐':kind==='fish'?'💧':kind==='water'?'💦':'🎇';spark.style.left=(b.left+b.width/2-8)+'px';spark.style.top=(b.top+b.height/2-8)+'px';document.body.append(spark);spark.animate([{transform:'translate(0,0) scale(.25) rotate(0deg)',opacity:1},{transform:`translate(${Math.cos(i*Math.PI/5)*65}px,${Math.sin(i*Math.PI/5)*65}px) scale(1.25) rotate(260deg)`,opacity:0}],{duration:1100,easing:'ease-out'}).onfinish=()=>spark.remove()}
+  setTimeout(()=>{big.remove();caption.remove();dest.classList.remove('reaction-hit')},2300);
+ };
 });
 
 socket.on('turn:handoff',d=>{if(!d?.fromId||!d?.message)return;showChatBubble({playerId:d.fromId,message:d.message})});
