@@ -2812,3 +2812,12 @@ body::before, body::after{
 .controls #draw:not(.hidden){grid-area:draw!important}
 .controls #wild4Accept:not(.hidden){grid-area:draw!important}
 .controls #draw,.controls #wild4Accept{min-width:0!important;max-width:100%!important}
+
+/* V185: image-based egg and cake throw reactions */
+.reaction-flyer.reaction-egg,.reaction-flyer.reaction-cake{width:58px!important;height:58px!important;background:transparent!important;border:0!important;border-radius:0!important;display:grid!important;place-items:center!important}
+.reaction-flyer.reaction-egg img,.reaction-flyer.reaction-cake img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 5px #0008)}
+.reaction-arrival-egg,.reaction-arrival-cake{width:96px!important;height:82px!important;display:grid!important;place-items:center!important;background:transparent!important}
+.reaction-arrival-egg img,.reaction-arrival-cake img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #0008)}
+.reaction-arrival-cake{animation:cakeSplatPop .9s cubic-bezier(.2,1.4,.3,1) both!important}
+@keyframes cakeSplatPop{0%{opacity:0;transform:scale(.15) rotate(-18deg)}48%{opacity:1;transform:scale(1.28) rotate(8deg)}100%{opacity:0;transform:scale(1) rotate(0)}}
+.emoji-choice[aria-label="Gửi 🍰"]{background:linear-gradient(145deg,#fff0e8,#f6a2b5)!important}
