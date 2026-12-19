@@ -33,5 +33,5 @@ test('V173 dealer can draw during reveal phase and point effects are prominent',
  assert.match(app,/document\.body\.append\(fx\)/);
 });
 test('V173 cache busts deployed client assets',()=>{
- assert.match(html,/v178-uno-controls-below-hand/);
+ assert.match(html,/v188-fair-shuffle-sorted-hand/);
 });

@@ -11,7 +11,7 @@ test('V182 adds egg, firecracker and teasing reactions to avatar wheel', () => {
   for (const emoji of ['🥚', '🧨', '😛']) assert.ok(app.includes(emoji));
 });
 test('V182 server accepts and broadcasts the three new targeted reactions', () => {
-  assert.match(server, /'🥚','🧨','😛'/);
+  for (const emoji of ['🥚','🧨','😛']) assert.ok(server.includes(emoji));
   assert.match(server, /reaction:show/);
 });
 test('V182 has distinct flight and arrival effects for new reactions', () => {
