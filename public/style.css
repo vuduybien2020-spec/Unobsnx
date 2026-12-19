@@ -2774,3 +2774,41 @@ body::before, body::after{
 @keyframes firecrackerBurst{0%{transform:scale(.15) rotate(-45deg);opacity:0}35%{transform:scale(1.6) rotate(15deg);opacity:1}100%{transform:scale(1.05) rotate(0);opacity:0}}
 @keyframes teaseWiggle{0%{transform:scale(.2) rotate(-25deg);opacity:0}35%{transform:scale(1.35) rotate(20deg);opacity:1}65%{transform:scale(1) rotate(-15deg)}100%{transform:scale(.9) rotate(0);opacity:0}}
 @media(max-width:420px){.emoji-wheel{width:min(96vw,360px)!important;gap:1px!important;padding:5px!important}.emoji-choice{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:20px!important}}
+
+
+/* V183: prevent UNO action buttons (especially DRAW) from collapsing/overlapping on phones. */
+#game:not(.multi-mode) .my-area .controls{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-areas:"uno catch draw pass"!important;
+  align-items:stretch!important;gap:clamp(4px,1.2vw,7px)!important;
+  width:100%!important;min-width:0!important;height:auto!important;min-height:44px!important;
+  overflow:visible!important;
+}
+#game:not(.multi-mode) .my-area .controls #uno{grid-area:uno!important}
+#game:not(.multi-mode) .my-area .controls #catch{grid-area:catch!important}
+#game:not(.multi-mode) .my-area .controls #draw,
+#game:not(.multi-mode) .my-area .controls #wild4Accept{grid-area:draw!important}
+#game:not(.multi-mode) .my-area .controls #pass{grid-area:pass!important}
+#game:not(.multi-mode) .my-area .controls .action{
+  box-sizing:border-box!important;position:relative!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+  min-width:0!important;max-width:100%!important;width:100%!important;
+  min-height:42px!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:5px 2px!important;
+  font-size:clamp(8px,2.45vw,11px)!important;line-height:1.12!important;
+  letter-spacing:0!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;transform:none!important;
+}
+@media(max-width:420px){
+  #game:not(.multi-mode) .my-area .controls{gap:3px!important;min-height:42px!important}
+  #game:not(.multi-mode) .my-area .controls .action{min-height:42px!important;padding:4px 1px!important;font-size:clamp(8px,2.35vw,10px)!important}
+}
+
+
+/* V184: prevent the normal draw and pending +4 draw buttons from overlapping.
+   The buttons intentionally share the draw grid slot, but only one may render. */
+.controls #draw[style*="display: none"],
+.controls #wild4Accept[style*="display: none"]{pointer-events:none!important}
+.controls #draw:not(.hidden){grid-area:draw!important}
+.controls #wild4Accept:not(.hidden){grid-area:draw!important}
+.controls #draw,.controls #wild4Accept{min-width:0!important;max-width:100%!important}
