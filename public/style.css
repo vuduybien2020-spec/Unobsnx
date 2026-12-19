@@ -2821,3 +2821,26 @@ body::before, body::after{
 .reaction-arrival-cake{animation:cakeSplatPop .9s cubic-bezier(.2,1.4,.3,1) both!important}
 @keyframes cakeSplatPop{0%{opacity:0;transform:scale(.15) rotate(-18deg)}48%{opacity:1;transform:scale(1.28) rotate(8deg)}100%{opacity:0;transform:scale(1) rotate(0)}}
 .emoji-choice[aria-label="Gửi 🍰"]{background:linear-gradient(145deg,#fff0e8,#f6a2b5)!important}
+
+
+/* V186: longer, larger comic reactions */
+.reaction-flyer{width:66px!important;height:66px!important;border:0!important;border-radius:0!important;background:transparent!important;filter:drop-shadow(0 6px 9px #0009)!important;z-index:10032!important}
+.reaction-flyer img{width:100%;height:100%;object-fit:contain}
+.reaction-arrival{width:96px!important;height:96px!important}
+.reaction-arrival img{width:100%;height:100%;object-fit:contain}
+.reaction-caption{position:fixed!important;z-index:10034!important;pointer-events:none!important;white-space:nowrap;background:linear-gradient(180deg,#fff5b6,#ffcf4a);border:2px solid #9b3b16;border-radius:18px;padding:6px 11px;color:#70152a;font-weight:1000;font-size:15px;text-shadow:0 1px #fff;box-shadow:0 4px 12px #0007;animation:reaction-caption-pop .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes reaction-caption-pop{0%{opacity:0;transform:translateY(12px) scale(.4)}70%{opacity:1;transform:translateY(-5px) scale(1.12)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.seat.reaction-hit .avatar-wrap{animation:reactionHit .8s ease-in-out 2!important}
+
+
+/* V190: use one still PNG character and move it around the UNO table. */
+#game .dragon-orbit .baby-orbit-sprite{
+  width:clamp(76px,14%,132px)!important;
+  height:auto!important;
+  animation:none!important;
+  filter:drop-shadow(0 3px 4px #401400aa) drop-shadow(0 0 7px #ffc34cbb)!important;
+  object-fit:contain!important;
+}
+#game .dragon-orbit.reverse .baby-orbit-sprite{
+  transform:translate(-50%,-50%) scaleX(-1)!important;
+}

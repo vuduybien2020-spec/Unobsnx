@@ -65,7 +65,7 @@ function showCoinShower(anchor){const rect=(anchor||document.querySelector('#mul
 socket.on('xilat:hand',d=>{xiHand=Array.isArray(d.cards)?d.cards:[];xiScore=Number(d.score)||0;if(d.dealerCards)xilatDealerCards=d.dealerCards;renderMultiGame()});
 socket.on('mode:vote-start',d=>{modeVoteLocal=d;toast(`Có đề nghị chuyển sang ${{xilat:'Xì Dách',baucua:'Bầu Cua',caro:'Caro'}[d.game]||'trò chơi'}. Hãy bỏ phiếu.`)});
 socket.on('mode:vote-result',d=>{modeVoteLocal=null;toast(d.message||d.reason||'Biểu quyết đã kết thúc.')});
-document.querySelectorAll('body > main .modal').forEach(m=>document.body.append(m));let me=null,isHost=false,room=null,hand=[],pendingWild=null;let playerKey=localStorage.getItem('unoPlayerKey');if(!playerKey){playerKey=crypto.randomUUID();localStorage.setItem('unoPlayerKey',playerKey)}const qs=new URLSearchParams(location.search),roomCode=qs.get('room'),hostId=qs.get('host'),labels={skip:'⛔',reverse:'🔄',draw2:'＋2',wild:'🌈',draw4:'＋4'},avatarFiles={long:'long.png',mai:'mai.png',huy:'huy.png',lan:'lan.png',nam:'nam.png',an:'an.png',minh:'minh.png'};
+document.querySelectorAll('body > main .modal').forEach(m=>document.body.append(m));let me=null,isHost=false,room=null,hand=[],pendingWild=null,newlyDrawnCardId=null;let playerKey=localStorage.getItem('unoPlayerKey');if(!playerKey){playerKey=crypto.randomUUID();localStorage.setItem('unoPlayerKey',playerKey)}const qs=new URLSearchParams(location.search),roomCode=qs.get('room'),hostId=qs.get('host'),labels={skip:'⛔',reverse:'🔄',draw2:'＋2',wild:'🌈',draw4:'＋4'},avatarFiles={long:'long.png',mai:'mai.png',huy:'huy.png',lan:'lan.png',nam:'nam.png',an:'an.png',minh:'minh.png'};
 function cardImagePath(card,chosenColor=null){
  const kind=cardKind(card);
  const color=String(card.color||'').toLowerCase();
@@ -104,7 +104,7 @@ socket.on('seat:swap-expired',d=>{if(pendingSeatSwap?.requestId===d.requestId){p
 socket.on('seat:swap-result',d=>{if(d.status==='accepted')toast(`Đã đổi chỗ với ${d.otherName}.`);else if(d.status==='declined')toast(`${d.otherName} không đồng ý đổi chỗ.`);else if(d.status==='declined-sent')toast('Bạn đã từ chối lời mời đổi chỗ.');else toast(d.message||'Lời mời đổi chỗ đã kết thúc.')});socket.on('game:error',message=>{
  toast(message);
  if(!me){$('lobby').classList.remove('hidden');$('game').classList.add('hidden');}
-});socket.on('hand:state',h=>{const old=hand.length;hand=Array.isArray(h)?h:[];renderHand();if(hand.length>old){playFx('draw');if(room?.pendingDraw?.targetId===me){goatEffect('goat-react-cry',1800);goatSay('😭');}}});
+});socket.on('hand:state',h=>{const previousIds=new Set(hand.map(c=>String(c.id)));const nextHand=Array.isArray(h)?h:[];const added=nextHand.filter(c=>!previousIds.has(String(c.id)));hand=nextHand;if(added.length)newlyDrawnCardId=String(added[added.length-1].id);else if(newlyDrawnCardId&&!hand.some(c=>String(c.id)===newlyDrawnCardId))newlyDrawnCardId=null;renderHand();if(added.length){playFx('draw');if(room?.pendingDraw?.targetId===me){goatEffect('goat-react-cry',1800);goatSay('😭');}}});
 socket.on('card:flight',d=>animateCardFlight(d));
 function animateCardFlight(d){
  if(!d?.card||!$('discardPile'))return;
@@ -132,7 +132,7 @@ function renderHand(){
  const colorOrder={yellow:0,red:1,green:2,blue:3,wild:4};
  const displayHand=[...hand].sort((a,b)=>(colorOrder[a.color]??9)-(colorOrder[b.color]??9));
  displayHand.forEach((card,index)=>{
-  const b=document.createElement('button'); b.type='button'; b.className='hand-card'; b.dataset.cardId=card.id; b.style.setProperty('--i',index); b.setAttribute('aria-label',`Đánh lá ${card.value} ${card.color}`);
+  const b=document.createElement('button'); b.type='button'; b.className='hand-card'+(String(card.id)===newlyDrawnCardId?' just-drawn':''); b.dataset.cardId=card.id; b.style.setProperty('--i',index); if(String(card.id)===newlyDrawnCardId)b.title='LÁ MỚI BỐC'; b.setAttribute('aria-label',`Đánh lá ${card.value} ${card.color}`);
   putCardArt(b,card); b.addEventListener('click',()=>playHandCard(card)); host.append(b);
  });
  const canPlay=!!room&&room.status==='playing'&&room.currentPlayerId===me;
@@ -219,7 +219,7 @@ function ensureTurnFlow(){
  stopTurnFlow();orbitSignature=signature;
  if(!document.querySelector('#game .tet-petal-layer')){const petals=document.createElement('div');petals.className='tet-petal-layer';petals.setAttribute('aria-hidden','true');petals.innerHTML=Array.from({length:9},(_,i)=>`<i style="--i:${i}">${i%2?'🌸':'🌼'}</i>`).join('');document.querySelector('#game').append(petals)}
  const orbit=document.createElement('div');orbit.className='dragon-orbit '+(dir<0?'reverse':'forward');orbit.setAttribute('aria-hidden','true');
- orbit.innerHTML='<img class="goat-orbit-sprite" src="/assets/tet-goat-runner.gif" alt="Dê Tết chạy quanh mép bàn UNO" draggable="false"><div class="goat-chat-bubble hidden" aria-live="polite"></div>';
+ orbit.innerHTML='<img class="goat-orbit-sprite baby-orbit-sprite" src="/assets/tet-baby-orbit.png" alt="Nhân vật bé Tết di chuyển quanh bàn UNO" draggable="false"><div class="goat-chat-bubble hidden" aria-live="polite"></div>';
  table.append(orbit);orbitNode=orbit;resetGoatIdle();
 }
 
