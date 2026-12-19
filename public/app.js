@@ -65,7 +65,7 @@ function showCoinShower(anchor){const rect=(anchor||document.querySelector('#mul
 socket.on('xilat:hand',d=>{xiHand=Array.isArray(d.cards)?d.cards:[];xiScore=Number(d.score)||0;if(d.dealerCards)xilatDealerCards=d.dealerCards;renderMultiGame()});
 socket.on('mode:vote-start',d=>{modeVoteLocal=d;toast(`Có đề nghị chuyển sang ${{xilat:'Xì Dách',baucua:'Bầu Cua',caro:'Caro'}[d.game]||'trò chơi'}. Hãy bỏ phiếu.`)});
 socket.on('mode:vote-result',d=>{modeVoteLocal=null;toast(d.message||d.reason||'Biểu quyết đã kết thúc.')});
-document.querySelectorAll('body > main .modal').forEach(m=>document.body.append(m));let me=null,isHost=false,room=null,hand=[],pendingWild=null;let playerKey=localStorage.getItem('unoPlayerKey');if(!playerKey){playerKey=crypto.randomUUID();localStorage.setItem('unoPlayerKey',playerKey)}const qs=new URLSearchParams(location.search),roomCode=qs.get('room'),hostId=qs.get('host'),labels={skip:'⛔',reverse:'🔄',draw2:'＋2',wild:'🌈',draw4:'＋4'},avatarFiles={long:'long.png',mai:'mai.png',huy:'huy.png',lan:'lan.png',nam:'nam.png',an:'an.png',minh:'minh.png'};
+document.querySelectorAll('body > main .modal').forEach(m=>document.body.append(m));let me=null,isHost=false,room=null,hand=[],pendingWild=null,newlyDrawnCardId=null;let playerKey=localStorage.getItem('unoPlayerKey');if(!playerKey){playerKey=crypto.randomUUID();localStorage.setItem('unoPlayerKey',playerKey)}const qs=new URLSearchParams(location.search),roomCode=qs.get('room'),hostId=qs.get('host'),labels={skip:'⛔',reverse:'🔄',draw2:'＋2',wild:'🌈',draw4:'＋4'},avatarFiles={long:'long.png',mai:'mai.png',huy:'huy.png',lan:'lan.png',nam:'nam.png',an:'an.png',minh:'minh.png'};
 function cardImagePath(card,chosenColor=null){
  const kind=cardKind(card);
  const color=String(card.color||'').toLowerCase();
@@ -104,7 +104,7 @@ socket.on('seat:swap-expired',d=>{if(pendingSeatSwap?.requestId===d.requestId){p
 socket.on('seat:swap-result',d=>{if(d.status==='accepted')toast(`Đã đổi chỗ với ${d.otherName}.`);else if(d.status==='declined')toast(`${d.otherName} không đồng ý đổi chỗ.`);else if(d.status==='declined-sent')toast('Bạn đã từ chối lời mời đổi chỗ.');else toast(d.message||'Lời mời đổi chỗ đã kết thúc.')});socket.on('game:error',message=>{
  toast(message);
  if(!me){$('lobby').classList.remove('hidden');$('game').classList.add('hidden');}
-});socket.on('hand:state',h=>{const old=hand.length;hand=Array.isArray(h)?h:[];renderHand();if(hand.length>old){playFx('draw');if(room?.pendingDraw?.targetId===me){goatEffect('goat-react-cry',1800);goatSay('😭');}}});
+});socket.on('hand:state',h=>{const previousIds=new Set(hand.map(c=>String(c.id)));const nextHand=Array.isArray(h)?h:[];const added=nextHand.filter(c=>!previousIds.has(String(c.id)));hand=nextHand;if(added.length)newlyDrawnCardId=String(added[added.length-1].id);else if(newlyDrawnCardId&&!hand.some(c=>String(c.id)===newlyDrawnCardId))newlyDrawnCardId=null;renderHand();if(added.length){playFx('draw');if(room?.pendingDraw?.targetId===me){goatEffect('goat-react-cry',1800);goatSay('😭');}}});
 socket.on('card:flight',d=>animateCardFlight(d));
 function animateCardFlight(d){
  if(!d?.card||!$('discardPile'))return;
@@ -121,14 +121,18 @@ function animateCardFlight(d){
  anim.oncancel=()=>card.remove();
 }
 socket.on('game:started',()=>toast('Đã chia bài! Chúc mọi người chơi vui vẻ.'));
+socket.on('fairness:commit',d=>{if(d?.commit)toast('Đã khóa mã kiểm chứng bộ bài trước khi chia.');});
+socket.on('fairness:reveal',d=>{if(!d?.commit||!Array.isArray(d.deck))return;try{const payload=JSON.stringify(d.deck);crypto.subtle.digest('SHA-256',new TextEncoder().encode(payload)).then(buf=>{const hash=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');toast(hash===d.commit?'Đã xác minh mã bộ bài khớp.':'Cảnh báo: mã kiểm chứng bộ bài không khớp!');});}catch(e){console.warn('Không thể kiểm chứng bộ bài trên thiết bị này.',e)}});
 socket.on('uno:shout',d=>{showUnoCelebration(d);goatEffect('goat-boost',2200);});
 $('startGame').onclick=()=>{if(!isHost)return toast('Chỉ chủ phòng mới được bắt đầu.');if(!room||room.players.length<2)return toast('Cần ít nhất 2 người chơi để chia bài.');socket.emit('game:start')};
 function renderHand(){
  const host=$('hand'); if(!host)return; host.replaceChildren();
  $('myCount').textContent=String(hand.length);
  const mine=room?.players?.find(p=>p.id===me); if(mine)$('myName').textContent=mine.name;
- hand.forEach((card,index)=>{
-  const b=document.createElement('button'); b.type='button'; b.className='hand-card'; b.dataset.cardId=card.id; b.style.setProperty('--i',index); b.setAttribute('aria-label',`Đánh lá ${card.value} ${card.color}`);
+ const colorOrder={yellow:0,red:1,green:2,blue:3,wild:4};
+ const displayHand=[...hand].sort((a,b)=>(colorOrder[a.color]??9)-(colorOrder[b.color]??9));
+ displayHand.forEach((card,index)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='hand-card'+(String(card.id)===newlyDrawnCardId?' just-drawn':''); b.dataset.cardId=card.id; b.style.setProperty('--i',index); if(String(card.id)===newlyDrawnCardId)b.title='LÁ MỚI BỐC'; b.setAttribute('aria-label',`Đánh lá ${card.value} ${card.color}`);
   putCardArt(b,card); b.addEventListener('click',()=>playHandCard(card)); host.append(b);
  });
  const canPlay=!!room&&room.status==='playing'&&room.currentPlayerId===me;
