@@ -219,11 +219,10 @@ function ensureTurnFlow(){
  stopTurnFlow();orbitSignature=signature;
  if(!document.querySelector('#game .tet-petal-layer')){const petals=document.createElement('div');petals.className='tet-petal-layer';petals.setAttribute('aria-hidden','true');petals.innerHTML=Array.from({length:9},(_,i)=>`<i style="--i:${i}">${i%2?'🌸':'🌼'}</i>`).join('');document.querySelector('#game').append(petals)}
  const flow=document.createElement('div');flow.className='turn-flow-arrows '+(dir<0?'reverse':'forward');flow.setAttribute('aria-hidden','true');
- flow.innerHTML=`<svg viewBox="0 0 1000 500" preserveAspectRatio="none" focusable="false"><defs><marker id="unoTurnArrowGold" markerWidth="13" markerHeight="13" refX="9" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Q4 6 0 0Z" fill="#fff3a0" stroke="#d98b18" stroke-width="1"/></marker></defs><g class="turn-flow-track"><path d="M145 105 C285 28 715 28 855 105"/><path d="M895 145 C965 205 965 295 855 355"/><path d="M855 395 C715 472 285 472 145 395"/><path d="M105 355 C35 295 35 205 145 145"/></g></svg>`;
+ flow.innerHTML=`<svg viewBox="0 0 1000 500" preserveAspectRatio="none" focusable="false"><defs><marker id="unoTurnArrowGold" markerWidth="24" markerHeight="24" refX="19" refY="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 2 L21 12 L2 22 Q7 12 2 2Z" fill="#fff3a0" stroke="#b97812" stroke-width="1.6"/></marker></defs><g class="turn-flow-track"><path d="M145 105 C285 28 715 28 855 105"/><path d="M895 145 C965 205 965 295 855 355"/><path d="M855 395 C715 472 285 472 145 395"/><path d="M105 355 C35 295 35 205 145 145"/></g><g class="turn-flow-track-highlight"><path d="M145 105 C285 28 715 28 855 105"/><path d="M895 145 C965 205 965 295 855 355"/><path d="M855 395 C715 472 285 472 145 395"/><path d="M105 355 C35 295 35 205 145 145"/></g></svg>`;
  table.append(flow);arrowNode=flow;
- const orbit=document.createElement('div');orbit.className='dragon-orbit '+(dir<0?'reverse':'forward');orbit.setAttribute('aria-hidden','true');
- orbit.innerHTML='<img class="goat-orbit-sprite baby-orbit-sprite" src="/assets/tet-baby-orbit.png" alt="Nhân vật bé Tết di chuyển quanh bàn UNO" draggable="false"><div class="goat-chat-bubble hidden" aria-live="polite"></div>';
- table.append(orbit);orbitNode=orbit;resetGoatIdle();
+ // V195: chỉ giữ vòng mũi tên chuyển lượt; bỏ hoàn toàn mascot chạy/xoay quanh bàn.
+ orbitNode=null;
 }
 
 // V90: playful reactions for the single animated Tet goat.

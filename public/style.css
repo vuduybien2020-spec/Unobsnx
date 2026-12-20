@@ -2860,12 +2860,14 @@ body::before, body::after{
 #game .hand-wrap{padding-top:48px!important;overflow-y:hidden!important}
 #game #hand .hand-card.just-drawn::before{top:-42px!important}
 
-/* V194: smooth oval gold turn-flow arrows, animated independently from the red new-card pointer. */
-#game .table-area .turn-flow-arrows{position:absolute!important;inset:2.5% 2.2%!important;z-index:3!important;pointer-events:none!important;overflow:visible!important;opacity:1!important;filter:drop-shadow(0 0 5px #ffe16a) drop-shadow(0 0 11px #ffb52c)!important;}
+/* V195: premium curved turn arrows; remove the orbiting mascot and keep the table flow clear. */
+#game .table-area .turn-flow-arrows{position:absolute!important;inset:1.5% 1.2%!important;z-index:8!important;pointer-events:none!important;overflow:visible!important;opacity:1!important;filter:drop-shadow(0 0 3px #fff5b7) drop-shadow(0 0 8px #ffd44c) drop-shadow(0 0 15px #f59a19)!important;}
 #game .table-area .turn-flow-arrows svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important;}
-#game .table-area .turn-flow-track{fill:none;stroke:#ffcf42;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24 15;animation:unoGoldFlow 1.2s linear infinite,unoGoldPulse 1.2s ease-in-out infinite;}
+#game .table-area .turn-flow-track{fill:none;stroke:#ffc928;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34 18;animation:unoGoldFlow 1.2s linear infinite,unoGoldPulse 1.2s ease-in-out infinite;}
 #game .table-area .turn-flow-track path{marker-end:url(#unoTurnArrowGold);}
+#game .table-area .turn-flow-track-highlight{fill:none;stroke:#fff7c2;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:12 40;animation:unoGoldFlow 1.2s linear infinite;opacity:.95;}
 #game .table-area .turn-flow-arrows.reverse{transform:scaleX(-1)!important;transform-origin:center!important;}
-@keyframes unoGoldFlow{to{stroke-dashoffset:-156}}
-@keyframes unoGoldPulse{0%,100%{opacity:.62;stroke-width:5}50%{opacity:1;stroke-width:8}}
-@media(prefers-reduced-motion:reduce){#game .table-area .turn-flow-track{animation:unoGoldPulse 2.4s ease-in-out infinite!important}}
+#game .table-area .dragon-orbit{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+@keyframes unoGoldFlow{to{stroke-dashoffset:-208}}
+@keyframes unoGoldPulse{0%,100%{opacity:.72;stroke-width:8}50%{opacity:1;stroke-width:11}}
+@media(prefers-reduced-motion:reduce){#game .table-area .turn-flow-track,#game .table-area .turn-flow-track-highlight{animation:none!important;stroke-dasharray:none!important}}
