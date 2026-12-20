@@ -231,11 +231,10 @@ function ensureTurnFlow(){
  if(signature===orbitSignature&&orbitNode?.isConnected)return;
  stopTurnFlow();orbitSignature=signature;
  if(!document.querySelector('#game .tet-petal-layer')){const petals=document.createElement('div');petals.className='tet-petal-layer';petals.setAttribute('aria-hidden','true');petals.innerHTML=Array.from({length:9},(_,i)=>`<i style="--i:${i}">${i%2?'🌸':'🌼'}</i>`).join('');document.querySelector('#game').append(petals)}
- const flow=document.createElement('div');flow.className='turn-flow-arrows '+(dir<0?'reverse':'forward');flow.setAttribute('aria-hidden','true');
- flow.innerHTML=`<svg viewBox="0 0 1000 500" preserveAspectRatio="none" focusable="false"><defs><marker id="unoTurnArrowGold" markerWidth="24" markerHeight="24" refX="19" refY="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 2 L21 12 L2 22 Q7 12 2 2Z" fill="#fff3a0" stroke="#b97812" stroke-width="1.6"/></marker></defs><g class="turn-flow-track"><path d="M145 105 C285 28 715 28 855 105"/><path d="M895 145 C965 205 965 295 855 355"/><path d="M855 395 C715 472 285 472 145 395"/><path d="M105 355 C35 295 35 205 145 145"/></g><g class="turn-flow-track-highlight"><path d="M145 105 C285 28 715 28 855 105"/><path d="M895 145 C965 205 965 295 855 355"/><path d="M855 395 C715 472 285 472 145 395"/><path d="M105 355 C35 295 35 205 145 145"/></g></svg>`;
- table.append(flow);arrowNode=flow;
- // V195: chỉ giữ vòng mũi tên chuyển lượt; bỏ hoàn toàn mascot chạy/xoay quanh bàn.
- orbitNode=null;
+ // V205: replace the table arrows with the approved animated Tet goat orbit.
+ const orbit=document.createElement('div');orbit.className='dragon-orbit goat-orbit '+(dir<0?'reverse':'forward');orbit.setAttribute('aria-hidden','true');
+ orbit.innerHTML='<span class="dragon-orbit-glow"></span><img class="goat-orbit-sprite" src="/assets/tet-goat-runner.gif" alt="">';
+ table.append(orbit);orbitNode=orbit;arrowNode=null;
 }
 
 // V90: playful reactions for the single animated Tet goat.
@@ -318,8 +317,9 @@ const chatPanel=$('chatPanel');if(chatPanel&&chatPanel.parentElement!==document.
 const quickChatBar=document.querySelector('.quick-chat.sample-quick-chat');
 if(quickChatBar&&quickChatBar.parentElement!==$('game'))$('game').append(quickChatBar);
 // V179: the full chat launcher must remain available in UNO, Xì Dách, Bầu Cua and Caro.
-const chatFab=$('chatFab');if(chatFab){chatFab.classList.add('chat-floating');chatFab.setAttribute('aria-label','Mở khung chat');chatFab.title='Mở khung chat';if(chatFab.parentElement!==$('game'))$('game').append(chatFab)}
+const chatFab=$('chatFab');if(chatFab){chatFab.classList.remove('chat-floating','chat-row-button');chatFab.setAttribute('aria-label','Mở khung chat');chatFab.title='Tin nhắn';const controls=document.querySelector('#game .my-area .controls');if(controls&&chatFab.parentElement!==controls)controls.append(chatFab)}
 chatFab.onclick=()=>{chatPanel.classList.remove('hidden');$('chatInput').focus();requestAnimationFrame(()=>$('messages').scrollTop=$('messages').scrollHeight)};
+const audioTrayToggle=$('audioTrayToggle'),audioTrayPanel=$('audioTrayPanel');if(audioTrayToggle&&audioTrayPanel){audioTrayToggle.onclick=()=>{const open=audioTrayPanel.classList.toggle('hidden')===false;audioTrayToggle.setAttribute('aria-expanded',String(open));audioTrayToggle.classList.toggle('active',open)};document.addEventListener('pointerdown',e=>{const tray=$('audioTray');if(tray&&!tray.contains(e.target)){audioTrayPanel.classList.add('hidden');audioTrayToggle.setAttribute('aria-expanded','false');audioTrayToggle.classList.remove('active')}})}
 // V95: delegated quick-chat handling survives room/UI re-renders and prevents accidental form submission.
 const quickChatClick=e=>{if(e.__quickChatHandled)return;const b=e.target.closest('.quick-chat button');if(!b)return;e.__quickChatHandled=true;e.preventDefault();e.stopPropagation();const message=(b.dataset.message||b.textContent||'').trim();if(!message)return;if(!socket.connected){toast('Mất kết nối. Đang chờ kết nối lại…');return}socket.emit('chat:send',{message});showChatBubble({playerId:me,message})};
 document.addEventListener('click',quickChatClick,true);
