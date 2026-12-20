@@ -106,6 +106,29 @@ socket.on('seat:swap-result',d=>{if(d.status==='accepted')toast(`Đã đổi ch�
  if(!me){$('lobby').classList.remove('hidden');$('game').classList.add('hidden');}
 });socket.on('hand:state',h=>{const previousIds=new Set(hand.map(c=>String(c.id)));const nextHand=Array.isArray(h)?h:[];const added=nextHand.filter(c=>!previousIds.has(String(c.id)));hand=nextHand;if(added.length)newlyDrawnCardId=String(added[added.length-1].id);else if(newlyDrawnCardId&&!hand.some(c=>String(c.id)===newlyDrawnCardId))newlyDrawnCardId=null;renderHand();if(added.length){playFx('draw');if(room?.pendingDraw?.targetId===me){goatEffect('goat-react-cry',1800);goatSay('😭');}}});
 socket.on('card:flight',d=>animateCardFlight(d));
+function unoSpecialAnchor(playerId){return reactionAnchor(playerId)}
+socket.on('uno:special-card-fx',d=>{
+ if(!d?.fromId||!d?.targetId||!d?.emoji)return;
+ const source=unoSpecialAnchor(d.fromId),dest=unoSpecialAnchor(d.targetId);if(!source||!dest)return;
+ const a=source.getBoundingClientRect(),b=dest.getBoundingClientRect();
+ const sx=a.left+a.width/2,sy=a.top+a.height/2,tx=b.left+b.width/2,ty=b.top+b.height/2;
+ const fly=document.createElement('div');fly.className='uno-special-fly uno-special-'+String(d.kind||'action');fly.textContent=d.emoji;
+ fly.style.left=(sx-27)+'px';fly.style.top=(sy-27)+'px';document.body.append(fly);
+ const dx=tx-sx,dy=ty-sy;
+ const anim=fly.animate([
+  {transform:'translate(0,0) scale(.35) rotate(-18deg)',opacity:0,offset:0},
+  {transform:`translate(${dx*.48}px,${dy*.48-55}px) scale(1.22) rotate(18deg)`,opacity:1,offset:.58},
+  {transform:`translate(${dx}px,${dy}px) scale(1.05) rotate(0deg)`,opacity:1,offset:1}
+ ],{duration:850,easing:'cubic-bezier(.2,.78,.22,1)'});
+ anim.onfinish=()=>{
+  fly.remove();const burst=document.createElement('div');burst.className='uno-special-burst uno-special-'+String(d.kind||'action');burst.textContent=d.emoji;
+  burst.style.left=(tx-42)+'px';burst.style.top=(ty-55)+'px';document.body.append(burst);
+  const caption=document.createElement('div');caption.className='uno-special-caption';caption.textContent=d.message||'';caption.style.left=Math.max(6,Math.min(innerWidth-230,tx-112))+'px';caption.style.top=Math.max(8,ty-108)+'px';document.body.append(caption);
+  dest.classList.remove('uno-special-hit');void dest.offsetWidth;dest.classList.add('uno-special-hit');
+  setTimeout(()=>{burst.remove();caption.remove();dest.classList.remove('uno-special-hit')},2100);
+ };
+ anim.oncancel=()=>fly.remove();
+});
 function animateCardFlight(d){
  if(!d?.card||!$('discardPile'))return;
  const source=d.playerId===me?document.querySelector(`.hand-card[data-card-id="${CSS.escape(String(d.card.id))}"]`):document.querySelector(`.seat[data-pid="${CSS.escape(String(d.playerId))}"] .avatar-wrap`);
