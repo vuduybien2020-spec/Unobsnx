@@ -2844,3 +2844,13 @@ body::before, body::after{
 #game .dragon-orbit.reverse .baby-orbit-sprite{
   transform:translate(-50%,-50%) scaleX(-1)!important;
 }
+
+
+/* V191: compact 5-column emoji picker and continuous turn handoff arrow. */
+.emoji-wheel{position:fixed!important;left:auto;top:auto;width:min(300px,calc(100vw - 16px))!important;height:auto!important;min-height:0!important;padding:9px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important;align-content:center;border:2px solid #ffe36a!important;border-radius:18px!important;background:linear-gradient(145deg,#76152cF2,#350817F5)!important;box-shadow:0 0 0 3px #8b461d,0 0 24px #ffd34f!important;transform:none!important;z-index:10040!important;animation:wheelIn .18s ease-out!important}
+.emoji-wheel .emoji-choice{position:relative!important;inset:auto!important;width:100%!important;height:42px!important;margin:0!important;border:1px solid #ffe58b!important;border-radius:12px!important;font-size:23px!important;transform:none!important;display:grid!important;place-items:center!important}
+.emoji-wheel .emoji-choice:active{transform:scale(1.1)!important}
+.emoji-wheel .emoji-choice small{font-size:9px!important;line-height:1.05!important}
+.turn-flight-arrow{position:fixed;z-index:10020;pointer-events:none;color:#fff078;font-size:clamp(26px,5vw,42px);line-height:1;font-weight:1000;text-shadow:0 0 5px #ffea73,0 0 13px #ff9c22,0 3px 4px #421000;transform-origin:center;filter:drop-shadow(0 0 5px #ffd84a)}
+.turn-flight-arrow:after{content:'';position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(circle,#ffe66b55,transparent 68%);z-index:-1}
+@media(max-width:520px){.emoji-wheel{width:min(270px,calc(100vw - 16px))!important;gap:5px!important;padding:7px!important}.emoji-wheel .emoji-choice{height:38px!important;font-size:21px!important}.turn-flight-arrow{font-size:29px}}
