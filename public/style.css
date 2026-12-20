@@ -2966,3 +2966,83 @@ body::before, body::after{
     min-height:40px!important;padding:4px 1px!important;font-size:8px!important;border-width:2px!important
   }
 }
+
+
+/* V198: Bầu Cua layout correction — reserve the board/result area and move notices away from dice. */
+#game.baucua-active #toast{
+  top:calc(env(safe-area-inset-top,0px) + 58px)!important;
+  bottom:auto!important;left:50%!important;right:auto!important;
+  width:max-content!important;max-width:min(88vw,420px)!important;
+  padding:7px 12px!important;font-size:11px!important;line-height:1.25!important;
+  z-index:55!important;transform:translate(-50%,-10px)!important;
+}
+#game.baucua-active #toast.show{transform:translate(-50%,0)!important}
+#game.baucua-active #multiGamePanel{
+  top:49%!important;z-index:46!important;
+  padding:0 0 58px!important;
+}
+#game.baucua-active #multiGamePanel .bau-board{
+  width:min(64vw,310px)!important;
+  max-width:calc(100vw - 150px)!important;
+  max-height:calc(100dvh - 280px)!important;
+  padding:9px 8px!important;overflow:visible!important;
+}
+#game.baucua-active #multiGamePanel .bau-animals{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:6px!important;margin:3px auto 7px!important;
+}
+#game.baucua-active #multiGamePanel .bau-animal{
+  min-width:0!important;min-height:clamp(58px,13vw,82px)!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+}
+#game.baucua-active #multiGamePanel .bau-animal-art{
+  width:clamp(34px,8vw,52px)!important;height:clamp(34px,8vw,52px)!important;
+  object-fit:contain!important;
+}
+#game.baucua-active #multiGamePanel .bau-animal b{
+  font-size:clamp(9px,2.5vw,12px)!important;line-height:1.1!important;
+}
+#game.baucua-active #multiGamePanel .bau-dice{
+  position:relative!important;z-index:90!important;
+  display:flex!important;justify-content:center!important;gap:9px!important;
+  margin:8px auto 10px!important;padding:5px!important;
+  background:#064b35eF!important;border:2px solid #f4d277!important;
+  border-radius:16px!important;box-shadow:0 4px 12px #0008!important;
+}
+#game.baucua-active #multiGamePanel .bau-die-face{
+  width:clamp(42px,11vw,58px)!important;height:clamp(42px,11vw,58px)!important;
+  display:grid!important;place-items:center!important;
+}
+#game.baucua-active #multiGamePanel .bau-payouts{
+  position:relative!important;z-index:91!important;
+  max-height:14vh!important;overflow-y:auto!important;
+  margin:6px 0!important;padding:7px 9px!important;
+  background:#064b35f2!important;border:1px solid #f4d277!important;
+  border-radius:12px!important;font-size:clamp(9px,2.3vw,11px)!important;
+}
+#game.baucua-active #multiGamePanel .bau-payouts p{margin:3px 0!important}
+#game.baucua-active #multiGamePanel #bauNext{
+  position:relative!important;z-index:92!important;margin:5px auto 0!important;
+}
+#game.baucua-active #seats .seat-empty{display:none!important}
+#game.baucua-active #seats .seat{width:clamp(58px,18vw,76px)!important;z-index:82!important}
+#game.baucua-active #seats .seat.p4{right:0!important;left:auto!important;top:39%!important}
+#game.baucua-active #seats .seat.p5{left:0!important;right:auto!important;top:39%!important}
+#game.baucua-active #seats .seat.p1{left:4%!important;top:2%!important}
+#game.baucua-active #seats .seat.p2{left:calc(50% - 34px)!important;top:1%!important}
+#game.baucua-active #seats .seat.p3{right:4%!important;left:auto!important;top:2%!important}
+#game.baucua-active #seats .seat.p6{left:calc(50% - 34px)!important;bottom:1%!important;top:auto!important}
+#game.baucua-active #seats .seat .avatar-wrap{width:clamp(44px,12vw,54px)!important;height:clamp(44px,12vw,54px)!important}
+#game.baucua-active #seats .seat .seat-name{max-width:100%!important;font-size:9px!important}
+#game.baucua-active .dragon-orbit .goat-chat-bubble{display:none!important}
+@media(max-width:520px){
+  #game.baucua-active #multiGamePanel{top:48%!important}
+  #game.baucua-active #multiGamePanel .bau-board{
+    width:min(66vw,286px)!important;max-width:calc(100vw - 142px)!important;
+    max-height:calc(100dvh - 300px)!important;padding:7px 6px!important;
+  }
+  #game.baucua-active #multiGamePanel .bau-animal{min-height:clamp(54px,14vw,68px)!important}
+  #game.baucua-active #multiGamePanel .bau-payouts{max-height:13vh!important}
+  #game.baucua-active #seats .seat.p4,#game.baucua-active #seats .seat.p5{top:41%!important}
+}
