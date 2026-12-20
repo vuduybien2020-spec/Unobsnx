@@ -2945,3 +2945,15 @@ body::before, body::after{
  #game:not(.multi-mode) #seats .seat.p5{top:67%!important;left:1%!important;right:auto!important;bottom:auto!important}
  #game:not(.multi-mode) #seats .seat.p6{top:67%!important;left:auto!important;right:1%!important;bottom:auto!important}
 }
+
+/* V208 – lower only the empty top-center seat #4 below the top toolbar. */
+@media(max-width:700px) and (orientation:portrait){
+ #game:not(.multi-mode) #seats .seat-empty.p4{
+  top:13%!important;
+  bottom:auto!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  z-index:70!important;
+ }
+}
