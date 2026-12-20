@@ -3046,3 +3046,75 @@ body::before, body::after{
   #game.baucua-active #multiGamePanel .bau-payouts{max-height:13vh!important}
   #game.baucua-active #seats .seat.p4,#game.baucua-active #seats .seat.p5{top:41%!important}
 }
+
+
+/* V199: Caro 1v1 focus mode — only the active pair remains visible; the 15x15 board owns the center. */
+#game.caro-duel-active #seats .seat-empty{display:none!important}
+#game.caro-duel-active #seats .seat:not(.caro-duel-seat-top):not(.caro-duel-seat-bottom){display:none!important}
+#game.caro-duel-active #seats{
+  position:absolute!important;inset:0!important;z-index:70!important;
+  pointer-events:none!important;
+}
+#game.caro-duel-active #seats .caro-duel-seat-top,
+#game.caro-duel-active #seats .caro-duel-seat-bottom{
+  display:block!important;position:absolute!important;
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:min(46vw,180px)!important;max-width:180px!important;
+  padding:3px 5px!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#671329d9,#310b19d9)!important;
+  box-shadow:0 3px 14px #0008!important;
+  pointer-events:auto!important;z-index:75!important;
+}
+#game.caro-duel-active #seats .caro-duel-seat-top{top:5%!important;bottom:auto!important}
+#game.caro-duel-active #seats .caro-duel-seat-bottom{bottom:5%!important;top:auto!important}
+#game.caro-duel-active #seats .avatar-wrap{
+  width:clamp(42px,11vw,58px)!important;height:clamp(42px,11vw,58px)!important;
+  margin:0 auto 2px!important;border-width:3px!important;font-size:30px!important;
+}
+#game.caro-duel-active #seats .seat-number{font-size:11px!important}
+#game.caro-duel-active #seats .seat-name{
+  display:block!important;max-width:100%!important;margin:2px auto!important;
+  padding:2px 8px!important;font-size:clamp(10px,2.5vw,13px)!important;
+}
+#game.caro-duel-active #seats .seat-balance,
+#game.caro-duel-active #seats .poke-btn{display:none!important}
+#game.caro-duel-active #seats .caro-challenge-btn{display:block!important;margin:0 auto 3px!important;padding:3px 7px!important;font-size:9px!important}
+#game.caro-duel-active #multiGamePanel{
+  position:absolute!important;left:50%!important;top:50%!important;right:auto!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(94vw,620px)!important;max-width:620px!important;
+  max-height:none!important;overflow:visible!important;
+  margin:0!important;padding:5px!important;
+  border:1px solid #f4d27a!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#064b3aef,#052f27ef)!important;
+  z-index:45!important;box-sizing:border-box!important;
+}
+#game.caro-duel-active #multiGamePanel .caro-board-fixed{
+  width:min(88vw,52vh,560px)!important;height:min(88vw,52vh,560px)!important;
+  max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 300px)!important;
+  aspect-ratio:1/1!important;box-sizing:border-box!important;
+  grid-template-columns:repeat(15,minmax(0,1fr))!important;
+  grid-template-rows:repeat(15,minmax(0,1fr))!important;
+  gap:1px!important;padding:4px!important;margin:0 auto!important;
+}
+#game.caro-duel-active #multiGamePanel .caro-cell{
+  min-width:0!important;min-height:0!important;padding:0!important;
+  font-size:clamp(8px,1.8vw,14px)!important;
+}
+#game.caro-duel-active #multiGamePanel #caroAgain{
+  display:block!important;margin:8px auto 2px!important;
+}
+#game.caro-duel-active #multiGamePanel .caro-setup{
+  text-align:center!important;padding:10px!important;
+}
+@media(max-width:520px){
+  #game.caro-duel-active #multiGamePanel{
+    width:94vw!important;padding:3px!important;
+  }
+  #game.caro-duel-active #multiGamePanel .caro-board-fixed{
+    width:min(91vw,48vh)!important;height:min(91vw,48vh)!important;
+    max-height:calc(100dvh - 280px)!important;
+  }
+  #game.caro-duel-active #seats .caro-duel-seat-top{top:3%!important}
+  #game.caro-duel-active #seats .caro-duel-seat-bottom{bottom:3%!important}
+}
