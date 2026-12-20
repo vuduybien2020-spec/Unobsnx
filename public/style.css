@@ -2884,14 +2884,55 @@ body::before, body::after{
 @media(max-width:700px) and (orientation:portrait){#game:not(.multi-mode) .table-area{transform:translateY(-26px)!important}#game:not(.multi-mode) #seats .seat.my-seat{top:auto!important;bottom:17%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:90!important}#game:not(.multi-mode) #seats .seat{z-index:85!important}}
 @media(prefers-reduced-motion:reduce){.uno-special-flyer,.uno-special-arrival,.uno-special-caption,.uno-special-hit{animation:none!important}}
 
-/* V209 – stronger override for top-center empty seat #4. */
-@media(max-width:700px) and (orientation:portrait){
-  #game #seats .seat-empty.p4{
-    top:24%!important;
-    bottom:auto!important;
-    left:50%!important;
-    right:auto!important;
-    transform:translateX(-50%)!important;
-    z-index:72!important;
+/* V210 — unified portrait UNO table + seat map.
+   Keep the table on the viewport centerline and place seats around its perimeter. */
+@media (max-width:700px) and (orientation:portrait){
+  #game{position:relative!important;overflow:hidden!important;}
+  #game .game-heading{left:5px!important;right:5px!important;top:4px!important;z-index:30!important;}
+  #game .seats{position:absolute!important;inset:48px 4px 0!important;z-index:12!important;pointer-events:none!important;}
+  #game .seats .seat,
+  #game .seats .seat-empty{
+    position:absolute!important;
+    width:clamp(68px,20vw,82px)!important;
+    min-width:0!important;
+    margin:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:2px!important;
+    transform:none!important;
+    z-index:12!important;
+    pointer-events:auto!important;
+  }
+  #game .seats .seat .avatar-wrap{width:clamp(43px,12vw,52px)!important;height:clamp(43px,12vw,52px)!important;}
+  #game .seats .seat .seat-name{width:100%!important;max-width:100%!important;font-size:9px!important;line-height:1.05!important;white-space:normal!important;}
+  #game .seats .seat .seat-balance,#game .seats .seat .poke-btn{font-size:9px!important;}
+  /* Seat 4: centered above the table, below the top controls and title ribbon. */
+  #game .seats .seat.p4,#game .seats .seat-empty.p4{
+    top:12%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;
+  }
+  /* Seat 1 (host's own seat): centered below the table. */
+  #game .seats .seat.p1,#game .seats .seat-empty.p1{
+    top:70%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;
+  }
+  /* Side seats stay outside the circular table footprint. */
+  #game .seats .seat.p2,#game .seats .seat-empty.p2{
+    top:34%!important;left:0!important;right:auto!important;bottom:auto!important;
+  }
+  #game .seats .seat.p3,#game .seats .seat-empty.p3{
+    top:59%!important;left:0!important;right:auto!important;bottom:auto!important;
+  }
+  #game .seats .seat.p5,#game .seats .seat-empty.p5{
+    top:34%!important;right:0!important;left:auto!important;bottom:auto!important;
+  }
+  #game .seats .seat.p6,#game .seats .seat-empty.p6{
+    top:59%!important;right:0!important;left:auto!important;bottom:auto!important;
+  }
+  #game .table-area{
+    position:absolute!important;left:50%!important;right:auto!important;top:36%!important;bottom:auto!important;
+    transform:translateX(-50%)!important;width:min(56vw,270px)!important;height:min(56vw,270px)!important;
+    min-height:0!important;aspect-ratio:1/1!important;margin:0!important;border-radius:50%!important;
+    z-index:2!important;
   }
 }
