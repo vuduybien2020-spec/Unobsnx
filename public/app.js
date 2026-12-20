@@ -5,7 +5,9 @@ function ensureGameTabs(mode){const nav=$('gameModeTabs');if(nav)nav.remove();re
 function formatBalanceK(value){const n=Math.max(0,Number(value)||0);return `${Math.round(n/1000).toLocaleString('vi-VN')}K`}
 function playerBalance(player){const n=Number(player?.balance);return Number.isFinite(n)?n:1000000}
 function bauArt(key){return `<img class="bau-animal-art" src="/assets/games/bau-${key}.svg" alt="${({bau:'Bầu',cua:'Cua',tom:'Tôm',ca:'Cá',ga:'Gà',nai:'Nai'})[key]}">`}
-function ensureGameLauncher(){let b=$('gameLauncher');if(!b){const game=$('game');b=document.createElement('button');b.id='gameLauncher';b.className='game-launcher';b.type='button';b.innerHTML='<span class="launcher-gamepad" aria-hidden="true">🎮</span>';b.title='Chọn trò chơi';b.setAttribute('aria-label','Mở danh sách trò chơi');game?.querySelector('.game-heading')?.append(b);b.addEventListener('click',()=>{const pop=ensureGamePicker();pop.classList.toggle('hidden');b.setAttribute('aria-expanded',String(!pop.classList.contains('hidden')))});}const heading=$('game')?.querySelector('.game-heading');if(heading&&b.parentElement!==heading)heading.append(b);ensureGamePicker();return b}
+function ensureGameLauncher(){let b=$('gameLauncher');if(!b){b=document.createElement('button');b.id='gameLauncher';b.className='game-launcher';b.type='button';b.innerHTML='<span class="launcher-gamepad" aria-hidden="true">🎮</span>';b.title='Chọn trò chơi';b.setAttribute('aria-label','Mở danh sách trò chơi');b.addEventListener('click',()=>{const pop=ensureGamePicker();pop.classList.toggle('hidden');b.setAttribute('aria-expanded',String(!pop.classList.contains('hidden')))});}const tools=$('game')?.querySelector('.head-tools');if(tools&&b.parentElement!==tools)tools.append(b);ensureGamePicker();return b}
+function ensureSoundTray(){const tools=$('game')?.querySelector('.head-tools');if(!tools)return;let tray=$('soundTray');if(!tray){tray=document.createElement('div');tray.id='soundTray';tray.className='sound-tray';tray.innerHTML='<button type="button" id="soundTrayToggle" class="icon-tool sound-tray-toggle" aria-label="Mở cài đặt âm thanh" aria-expanded="false" title="Âm thanh">🔊</button><div class="sound-tray-panel hidden" id="soundTrayPanel" aria-label="Cài đặt âm thanh"></div>';tools.append(tray);tray.querySelector('#soundTrayToggle').addEventListener('click',()=>{const panel=tray.querySelector('#soundTrayPanel');panel.classList.toggle('hidden');tray.querySelector('#soundTrayToggle').setAttribute('aria-expanded',String(!panel.classList.contains('hidden')))})}const panel=tray.querySelector('#soundTrayPanel');['musicToggle','voiceMic','voiceListen','fxToggle'].forEach(id=>{const el=$(id);if(el&&el.parentElement!==panel)panel.append(el)});}
+function ensureChatButtonRow(){const controls=document.querySelector('#game .controls'),chat=$('chatFab');if(!controls||!chat)return;controls.classList.add('controls-with-chat');chat.classList.remove('chat-floating');chat.classList.add('chat-row-button');if(chat.parentElement!==controls)controls.append(chat);const catchBtn=$('catch'),drawBtn=$('draw');if(catchBtn&&drawBtn&&catchBtn.nextElementSibling!==drawBtn)controls.insertBefore(catchBtn,drawBtn);}
 function ensureGamePicker(){let menu=$('gamePicker');if(menu)return menu;menu=document.createElement('div');menu.id='gamePicker';menu.className='game-picker hidden';menu.setAttribute('role','menu');menu.setAttribute('aria-label','Chọn trò chơi');menu.innerHTML=[['uno','🃏','UNO Tết'],['xilat','♠️','Xì Dách'],['baucua','🎲','Bầu Cua'],['caro','❌','Caro']].map(([m,i,t])=>`<button type="button" role="menuitem" data-pick-game="${m}">${i} ${t}</button>`).join('');$('game')?.querySelector('.game-heading')?.append(menu);menu.addEventListener('click',e=>{const btn=e.target.closest('[data-pick-game]');if(!btn)return;const game=btn.dataset.pickGame;menu.classList.add('hidden');$('gameLauncher')?.setAttribute('aria-expanded','false');if(game==='uno')socket.emit('mode:return-uno');else socket.emit('mode:request',{game})});return menu}
 function xiCard(c){if(!c)return '<span class="xi-card xi-card-back"><img src="/assets/games/xidach-card-back.png" alt="Lá bài úp" draggable="false"></span>';const red=c.suit==='♥'||c.suit==='♦';return `<span class="xi-card ${red?'red':''}"><b>${esc(c.rank)}</b><i>${esc(c.suit)}</i></span>`}
 function renderMultiGame(){
@@ -15,7 +17,7 @@ function renderMultiGame(){
  game.classList.toggle('multi-mode',active);game.classList.toggle('xilat-active',mode==='xilat');game.classList.toggle('hide-goat-multigame',active);
  if(active){if(panel.parentElement!==game)game.append(panel);panel.classList.remove('hidden')}
  else{if(heading&&panel.parentElement!==heading.parentElement)heading.after(panel);panel.classList.add('hidden')}
- ensureGameLauncher().classList.remove('hidden');
+ ensureGameLauncher().classList.remove('hidden');ensureSoundTray();ensureChatButtonRow();
  const voteHtml=room.modeVote?`<div class="xi-vote"><b>Đề nghị chuyển sang ${({xilat:'Xì Dách',baucua:'Bầu Cua',caro:'Caro'})[room.modeVote.game]||'trò chơi'}</b><p>Đồng ý: ${Object.values(room.modeVote.votes||{}).filter(Boolean).length}/${room.modeVote.eligible?.length||room.modeVote.eligibleIds?.length||0}</p><button id="xiVoteYes">ĐỒNG Ý</button><button id="xiVoteNo">TỪ CHỐI</button></div>`:'';
  let voteOverlay=game.querySelector('#modeVoteOverlay');if(!voteOverlay){voteOverlay=document.createElement('div');voteOverlay.id='modeVoteOverlay';voteOverlay.className='mode-vote-overlay';game.append(voteOverlay)}voteOverlay.innerHTML=voteHtml;voteOverlay.classList.toggle('hidden',!room.modeVote);voteOverlay.querySelector('#xiVoteYes')?.addEventListener('click',()=>socket.emit('mode:vote',{id:room.modeVote.id,agree:true}));voteOverlay.querySelector('#xiVoteNo')?.addEventListener('click',()=>socket.emit('mode:vote',{id:room.modeVote.id,agree:false}));
  if(mode==='uno'){
@@ -212,17 +214,14 @@ $('wild4Accept').textContent=canChallenge?`RÚT ${room.pendingDraw.amount} LÁ`:
 let orbitNode=null,arrowNode=null,orbitSignature='';
 function stopTurnFlow(){if(orbitNode){orbitNode.remove();orbitNode=null}if(arrowNode){arrowNode.remove();arrowNode=null}orbitSignature=''}
 function ensureTurnFlow(){
- const table=document.querySelector('.table-area');
- if(!table||!room||room.players.length<2){stopTurnFlow();return}
- const dir=room.direction===-1?-1:1,signature=String(dir);
- if(signature===orbitSignature&&orbitNode?.isConnected)return;
- stopTurnFlow();orbitSignature=signature;
- if(!document.querySelector('#game .tet-petal-layer')){const petals=document.createElement('div');petals.className='tet-petal-layer';petals.setAttribute('aria-hidden','true');petals.innerHTML=Array.from({length:9},(_,i)=>`<i style="--i:${i}">${i%2?'🌸':'🌼'}</i>`).join('');document.querySelector('#game').append(petals)}
- const flow=document.createElement('div');flow.className='turn-flow-arrows '+(dir<0?'reverse':'forward');flow.setAttribute('aria-hidden','true');
- flow.innerHTML=`<svg viewBox="0 0 1000 500" preserveAspectRatio="none" focusable="false"><defs><marker id="unoTurnArrowGold" markerWidth="24" markerHeight="24" refX="19" refY="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 2 L21 12 L2 22 Q7 12 2 2Z" fill="#fff3a0" stroke="#b97812" stroke-width="1.6"/></marker></defs><g class="turn-flow-track"><path d="M145 105 C285 28 715 28 855 105"/><path d="M895 145 C965 205 965 295 855 355"/><path d="M855 395 C715 472 285 472 145 395"/><path d="M105 355 C35 295 35 205 145 145"/></g><g class="turn-flow-track-highlight"><path d="M145 105 C285 28 715 28 855 105"/><path d="M895 145 C965 205 965 295 855 355"/><path d="M855 395 C715 472 285 472 145 395"/><path d="M105 355 C35 295 35 205 145 145"/></g></svg>`;
- table.append(flow);arrowNode=flow;
- // V195: chỉ giữ vòng mũi tên chuyển lượt; bỏ hoàn toàn mascot chạy/xoay quanh bàn.
- orbitNode=null;
+ const table=document.querySelector('#game .table-area');
+ if(!table||!room||room.gameMode!=='uno'||room.players.length<2){stopTurnFlow();return}
+ const dir=room.direction===-1?-1:1;
+ if(orbitNode?.isConnected){orbitNode.classList.toggle('reverse',dir<0);return}
+ stopTurnFlow();
+ const goat=document.createElement('div');goat.className='dragon-orbit'+(dir<0?' reverse':'');goat.setAttribute('aria-hidden','true');
+ const sprite=document.createElement('img');sprite.className='goat-orbit-sprite';sprite.src='/assets/tet-goat-runner.gif';sprite.alt='';sprite.draggable=false;
+ goat.append(sprite);table.append(goat);orbitNode=goat;arrowNode=null;
 }
 
 // V90: playful reactions for the single animated Tet goat.
