@@ -672,8 +672,8 @@ body{background:#650d20 url('/assets/tet-background.png') center top/cover fixed
 @media(max-width:700px){.direction-orbit-runner{inset:3.5%}.direction-orbit-arrow{top:-11px;width:24px;height:24px;margin-left:-12px;font-size:23px}}
 
 /* Six exact emoji choices displayed at the top of the phone */
-.emoji-wheel{position:fixed!important;left:50%!important;top:calc(env(safe-area-inset-top,0px) + 68px)!important;width:min(94vw,390px)!important;height:62px!important;transform:translateX(-50%)!important;z-index:10020!important;display:flex!important;align-items:center!important;justify-content:space-evenly!important;gap:4px!important;padding:7px 9px!important;border:2px solid #ffe36a!important;border-radius:40px!important;background:linear-gradient(145deg,#76132cF2,#390817F2)!important;box-shadow:0 0 0 3px #8b461d,0 0 22px #ffd34f!important;animation:wheelIn .18s ease-out}
-.emoji-choice{position:static!important;left:auto!important;top:auto!important;width:46px!important;height:46px!important;flex:0 0 46px!important;margin:0!important;transform:none!important;border:2px solid #ffe58b!important;border-radius:50%!important;background:linear-gradient(145deg,#fff2bd,#eaa52d)!important;font-size:27px!important;display:grid!important;place-items:center!important;box-shadow:0 3px 7px #17020a!important}
+.emoji-wheel{position:fixed!important;left:50%!important;top:calc(env(safe-area-inset-top,0px) + 68px)!important;width:min(96vw,520px)!important;height:62px!important;transform:translateX(-50%)!important;z-index:10020!important;display:flex!important;align-items:center!important;justify-content:space-evenly!important;gap:2px!important;padding:6px 7px!important;border:2px solid #ffe36a!important;border-radius:40px!important;background:linear-gradient(145deg,#76132cF2,#390817F2)!important;box-shadow:0 0 0 3px #8b461d,0 0 22px #ffd34f!important;animation:wheelIn .18s ease-out}
+.emoji-choice{position:static!important;left:auto!important;top:auto!important;width:auto!important;min-width:0!important;height:46px!important;flex:1 1 0!important;margin:0!important;transform:none!important;border:2px solid #ffe58b!important;border-radius:50%!important;background:linear-gradient(145deg,#fff2bd,#eaa52d)!important;font-size:27px!important;display:grid!important;place-items:center!important;box-shadow:0 3px 7px #17020a!important}
 .emoji-choice:active{filter:brightness(1.25);transform:scale(1.14)!important}
 .reaction-flyer{position:fixed!important;width:48px!important;height:48px!important;display:grid!important;place-items:center!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;z-index:10030!important;pointer-events:none!important;font-size:42px!important;line-height:1!important;filter:drop-shadow(0 4px 8px #0009)}
 .reaction-arrival{position:fixed!important;z-index:10031!important;pointer-events:none!important;display:grid!important;place-items:center!important;width:70px!important;height:70px!important;font-size:64px!important;line-height:1!important;filter:drop-shadow(0 5px 9px #26000b99);animation:reaction-arrival-pop .35s ease-out both}
@@ -2224,3 +2224,732 @@ body::before, body::after{
 .seat-bau-wager{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px;padding:3px 5px;border:1px solid rgba(255,215,120,.65);border-radius:8px;background:rgba(20,65,48,.94);max-width:92px;position:relative;z-index:5}
 .seat-bau-wager small{font-size:8px;line-height:1;color:#ffe4a0;font-weight:800;white-space:nowrap}
 .seat-bau-wager select{width:78px;max-width:100%;font-size:10px;font-weight:800;color:#fff;background:#174b39;border:1px solid #d8b65d;border-radius:5px;padding:2px;text-align:center}
+
+/* V164: Xì Dách uses the shared round UNO table; hide goat and all instructional copy. */
+#game.multi-mode .xi-table{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:min(76vw,340px)!important;min-height:250px!important;max-height:44vh!important;margin:4px auto!important;padding:8px!important;border:5px solid #e8bd57!important;border-radius:50%!important;background:radial-gradient(ellipse at center,#08704b 0%,#075438 68%,#03432e 100%)!important;box-shadow:inset 0 0 0 4px #f6d982,0 5px 16px #0008!important;overflow:visible!important}
+#game.multi-mode .xi-table .xi-dealer{width:100%!important;padding:2px!important}
+#game.multi-mode .xi-table .xi-dealer>b{font-size:11px!important;letter-spacing:.4px!important}
+#game.multi-mode .xi-table .xi-cards{min-height:58px!important;gap:6px!important}
+#game.multi-mode .xi-table .xi-card{width:38px!important;height:55px!important;font-size:15px!important}
+#game.multi-mode .xi-table .xi-current{display:none!important}
+#game.multi-mode .xi-table .xi-actions{display:flex!important;gap:8px!important;margin:4px 0!important}
+#game.multi-mode .xi-table .xi-actions button{min-width:90px!important;padding:7px 10px!important;font-size:11px!important}
+#game.multi-mode .xi-lobby{background:transparent!important;padding:4px!important}
+#game.multi-mode .xi-lobby .xi-players{justify-content:center;margin-top:5px}
+#game.multi-mode .xi-lobby .xi-players span{font-size:9px!important;padding:3px 6px!important}
+#game.multi-mode .seat .xi-own-at-seat>b{font-size:9px!important}
+#game.multi-mode .seat .xi-own-at-seat .xi-bust{font-size:9px!important}
+#game.multi-mode .dragon-orbit,#game.multi-mode .goat-orbit-sprite{display:none!important;visibility:hidden!important;opacity:0!important}
+
+/* V166: single game-picker launcher icon; game switching is only through the picker. */
+#game .game-launcher{display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:4px!important}
+#game .game-launcher .launcher-gamepad{display:block!important;font-size:30px!important;line-height:1!important;transform:none!important;filter:drop-shadow(0 2px 3px #0009)}
+#game .game-launcher .launcher-ace,#game .game-launcher .launcher-dice{display:none!important}
+
+
+/* V167: bespoke Tet card back for Xì Dách; preserve card faces and UNO artwork. */
+#game.multi-mode .xi-card-back{padding:0!important;overflow:hidden!important;border:2px solid #f5d36b!important;border-radius:9px!important;background:#8d101d!important;box-shadow:0 3px 8px #21040a99, inset 0 0 0 1px #fff4c4!important;perspective:500px}
+#game.multi-mode .xi-card-back img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;user-select:none;pointer-events:none}
+#game.multi-mode .xi-card-back{animation:xiCardBackDeal .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xiCardBackDeal{0%{opacity:0;transform:translateY(-14px) rotateY(75deg) scale(.88)}100%{opacity:1;transform:translateY(0) rotateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#game.multi-mode .xi-card-back{animation:none!important}}
+
+/* V168: Bầu Cua and Caro visual polish; gameplay and UNO styling remain untouched. */
+#game.multi-mode .bau-animal{
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 18%,#fff9df 0%,#f8df9c 62%,#d49b3c 100%)!important;
+  border:2px solid #f7d77c!important;
+  box-shadow:inset 0 0 0 1px #fff8d8,0 3px 0 #8e5518,0 6px 12px #0007!important;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+#game.multi-mode .bau-animal-art{filter:drop-shadow(0 3px 2px #57340c66);transform:translateZ(0)}
+#game.multi-mode .bau-animal.selected{
+  outline:0!important;border-color:#fff4a8!important;
+  box-shadow:inset 0 0 0 2px #fff4a8,0 0 0 2px #e8ad34,0 0 18px #ffdf64,0 4px 0 #8e5518!important;
+  animation:bauSelectedPulse 1.15s ease-in-out infinite alternate;
+}
+@keyframes bauSelectedPulse{from{filter:brightness(1)}to{filter:brightness(1.18)}}
+#game.multi-mode .bau-cup{filter:drop-shadow(0 5px 5px #001b14aa);transform-origin:50% 80%}
+#game.multi-mode .bau-cup.rolling{animation:cupShake .095s linear infinite,gameGlow .5s ease-in-out infinite alternate}
+#game.multi-mode .bau-die-face{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff9e6,#f0d18a);border:2px solid #ffe7a1;box-shadow:inset 0 0 0 2px #b67a25,0 5px 12px #0008;overflow:hidden}
+#game.multi-mode .bau-die-face .bau-animal-art{filter:drop-shadow(0 2px 2px #54330c77)}
+#game.multi-mode .caro-board-fixed{
+  background:linear-gradient(135deg,#a86d25,#f5d98d 18%,#a86d25 35%,#f6d98c 52%,#9b6322 72%,#f0cd78)!important;
+  border:2px solid #ffe7a1!important;border-radius:9px!important;
+  box-shadow:inset 0 0 0 2px #95601f,0 0 0 2px #6b3c12,0 7px 18px #0009!important;
+}
+#game.multi-mode .caro-board-fixed .caro-cell{
+  position:relative;display:flex!important;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#fff1c8 0%,#e8c987 78%,#c79b58 100%)!important;
+  border:1px solid #9a713d!important;overflow:visible!important;
+}
+#game.multi-mode .caro-board-fixed .caro-cell.X,
+#game.multi-mode .caro-board-fixed .caro-cell.O{background:radial-gradient(circle at 35% 28%,#fff0c6 0%,#e6c27d 80%,#bd8b48 100%)!important;box-shadow:none!important}
+#game.multi-mode .caro-stone{display:flex;align-items:center;justify-content:center;width:88%;height:88%;border-radius:50%;font-size:clamp(8px,1.45vw,17px);font-weight:1000;line-height:1;transform:translateZ(0);animation:caroStoneDrop .24s cubic-bezier(.2,.8,.2,1) both}
+#game.multi-mode .caro-stone.X{color:#fff4cf;text-shadow:0 1px 2px #4a0505;background:radial-gradient(circle at 32% 25%,#ff8c72 0%,#d82c27 48%,#741016 100%);border:1px solid #ffd0a1;box-shadow:inset 0 1px 3px #fff8,0 2px 4px #5b130d99}
+#game.multi-mode .caro-stone.O{color:#fff;background:radial-gradient(circle at 32% 25%,#777 0%,#252525 55%,#050505 100%);border:1px solid #e8d9b7;box-shadow:inset 0 1px 3px #fff6,0 2px 4px #0009}
+#game.multi-mode .caro-cell.last .caro-stone{filter:drop-shadow(0 0 5px #fff0a0);animation:caroStoneDrop .24s ease-out,caroStoneGlow .9s ease-in-out 2}
+#game.multi-mode .caro-board.finished .caro-stone{filter:drop-shadow(0 0 4px #ffdc6a)}
+@keyframes caroStoneDrop{0%{opacity:0;transform:scale(.25) rotate(-18deg)}75%{opacity:1;transform:scale(1.12) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes caroStoneGlow{0%,100%{filter:drop-shadow(0 0 2px #ffdc6a)}50%{filter:drop-shadow(0 0 9px #fff2a6)}}
+@media(prefers-reduced-motion:reduce){#game.multi-mode .bau-animal.selected,#game.multi-mode .bau-cup.rolling,#game.multi-mode .caro-stone{animation:none!important}}
+
+
+/* V169: repair Xì Dách mobile alignment and dealer reveal controls. */
+#game.xilat-active{min-height:calc(100dvh - 58px)!important;overflow-x:hidden!important;overflow-y:auto!important}
+#game.xilat-active .table-area{display:none!important}
+#game.xilat-active #multiGamePanel{position:absolute!important;z-index:35!important;top:47%!important;left:50%!important;transform:translate(-50%,-50%)!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#game.xilat-active #multiGamePanel .xi-table{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:min(86vw,410px)!important;max-width:calc(100vw - 24px)!important;min-height:0!important;height:auto!important;aspect-ratio:1/1!important;max-height:none!important;margin:0 auto!important;padding:clamp(12px,3vw,22px)!important;box-sizing:border-box!important;border:7px solid #e8bd57!important;border-radius:50%!important;background:radial-gradient(ellipse at center,#08704b 0%,#075438 68%,#03432e 100%)!important;box-shadow:inset 0 0 0 4px #f6d982,0 8px 22px #0009!important;overflow:visible!important}
+#game.xilat-active #multiGamePanel .xi-dealer{width:100%!important;flex:0 0 auto!important;padding:0!important}
+#game.xilat-active #multiGamePanel .xi-actions{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:12px!important;width:100%!important;margin:8px 0!important}
+#game.xilat-active #multiGamePanel .xi-actions button{flex:1 1 0!important;min-width:0!important;max-width:155px!important;padding:10px 6px!important;font-size:clamp(11px,3vw,14px)!important;white-space:normal!important}
+#game.xilat-active #multiGamePanel .xi-reveal-toolbar{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;margin:5px 0!important;flex-wrap:wrap!important}
+#game.xilat-active #multiGamePanel .xi-reveal-toolbar b{font-size:clamp(9px,2.5vw,12px)!important;color:#ffe49a!important}
+#game.xilat-active #multiGamePanel .xi-reveal-toolbar button{padding:7px 10px!important;font-size:11px!important;white-space:nowrap!important}
+#game.xilat-active #multiGamePanel .xi-results{display:grid!important;grid-template-columns:1fr!important;gap:4px!important;width:100%!important;max-height:22vh!important;overflow:auto!important;margin-top:4px!important}
+#game.xilat-active #multiGamePanel .xi-results>div{grid-template-columns:minmax(48px,1fr) minmax(45px,1.3fr) auto auto!important;gap:4px!important;padding:4px 5px!important;font-size:9px!important;min-width:0!important}
+#game.xilat-active #multiGamePanel .xi-results button{padding:4px 6px!important;font-size:9px!important}
+#game.xilat-active #multiGamePanel .xi-own-at-seat{position:relative!important;z-index:42!important;max-width:112px!important;margin:5px auto!important;padding:4px!important;border:1px solid #f5d17c!important;border-radius:12px!important;background:rgba(5,67,47,.96)!important}
+#game.xilat-active .seat .xi-own-at-seat .xi-cards{min-height:0!important;gap:4px!important}
+#game.xilat-active .seat .xi-own-at-seat .xi-card{width:30px!important;height:43px!important;font-size:12px!important}
+#game.xilat-active .seat .xi-own-at-seat .xi-card i{font-size:13px!important}
+@media(max-width:520px){#game.xilat-active #multiGamePanel{top:46%!important}#game.xilat-active #multiGamePanel .xi-table{width:min(88vw,370px)!important;padding:10px!important}#game.xilat-active #multiGamePanel .xi-card{width:34px!important;height:49px!important;font-size:14px!important}#game.xilat-active #multiGamePanel .xi-cards{min-height:48px!important;gap:5px!important}}
+
+/* V170: shrink shared game center so all six player seats remain visible and tappable. */
+#game.multi-mode .table-area{position:relative!important;isolation:isolate!important}
+#game.multi-mode #seats{z-index:80!important;pointer-events:none!important}
+#game.multi-mode #seats .seat,
+#game.multi-mode #seats .seat-empty{z-index:82!important;pointer-events:auto!important}
+#game.multi-mode #seats .avatar-tap,
+#game.multi-mode #seats .caro-challenge-btn,
+#game.multi-mode #seats .poke-btn,
+#game.multi-mode #seats .seat-name{pointer-events:auto!important;position:relative!important;z-index:84!important;touch-action:manipulation!important}
+#game.multi-mode #multiGamePanel{position:relative!important;z-index:30!important;pointer-events:none!important;max-width:100%!important}
+#game.multi-mode #multiGamePanel button,
+#game.multi-mode #multiGamePanel select{pointer-events:auto!important;touch-action:manipulation!important}
+
+/* Caro: compact fixed 15x15 board; keep player avatars visible on both sides. */
+#game.multi-mode #multiGamePanel .caro-board-fixed{
+  width:clamp(188px,min(54vw,25vh),238px)!important;
+  height:clamp(188px,min(54vw,25vh),238px)!important;
+  max-width:calc(100vw - 150px)!important;
+  margin:4px auto!important;
+  position:relative!important;z-index:31!important;
+}
+#game.multi-mode #multiGamePanel .caro-toolbar{position:relative!important;z-index:32!important;min-height:22px!important}
+#game.multi-mode #multiGamePanel .caro-setup{max-width:min(82vw,340px)!important;margin:8px auto!important;padding:8px!important;font-size:11px!important}
+#game.multi-mode #multiGamePanel .caro-setup p{font-size:10px!important;margin:3px 0!important}
+
+/* Bầu Cua: compact animal grid and dice area; panel must not cover seat hit targets. */
+#game.multi-mode #multiGamePanel .bau-board{
+  width:min(82vw,340px)!important;max-width:calc(100vw - 90px)!important;
+  margin:5px auto!important;padding:5px!important;position:relative!important;z-index:31!important;
+}
+#game.multi-mode #multiGamePanel .bau-animals{gap:4px!important}
+#game.multi-mode #multiGamePanel .bau-animal{min-height:0!important;padding:3px 2px!important;gap:2px!important}
+#game.multi-mode #multiGamePanel .bau-animal-art{width:clamp(30px,8vw,48px)!important;height:clamp(30px,8vw,48px)!important;object-fit:contain!important}
+#game.multi-mode #multiGamePanel .bau-animal b{font-size:clamp(9px,2.5vw,12px)!important}
+#game.multi-mode #multiGamePanel .bau-cup{width:clamp(42px,11vw,62px)!important;height:auto!important;max-height:54px!important;margin:3px auto!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons{width:min(90%,280px)!important;margin:4px auto!important;gap:6px!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons button{min-height:30px!important;padding:5px 6px!important;font-size:10px!important}
+#game.multi-mode #multiGamePanel .bau-roll-icon{width:38px!important;height:38px!important;font-size:23px!important}
+
+/* Xì Dách: reduce the table footprint from the previous oversized mobile treatment. */
+#game.xilat-active #multiGamePanel .xi-table{
+  width:min(68vw,286px)!important;max-width:calc(100vw - 100px)!important;
+  aspect-ratio:1/1!important;min-height:0!important;max-height:none!important;
+  padding:9px!important;border-width:5px!important;position:relative!important;z-index:31!important;
+}
+#game.xilat-active #multiGamePanel .xi-card{width:clamp(28px,7vw,36px)!important;height:clamp(41px,10vw,52px)!important;font-size:13px!important;padding:4px!important}
+#game.xilat-active #multiGamePanel .xi-cards{min-height:44px!important;gap:4px!important}
+#game.xilat-active #multiGamePanel .xi-actions{gap:5px!important;margin:4px 0!important}
+#game.xilat-active #multiGamePanel .xi-actions button{min-width:0!important;padding:6px 5px!important;font-size:10px!important}
+#game.xilat-active #multiGamePanel .xi-reveal-toolbar button{font-size:9px!important;padding:5px 7px!important}
+#game.xilat-active #multiGamePanel .xi-results{max-height:13vh!important}
+
+/* Avatar tap target stays above all three game boards; delegated emoji-wheel handler remains active. */
+#game.multi-mode #seats .avatar-tap{min-width:48px!important;min-height:48px!important}
+#game.multi-mode #seats .avatar-wrap{pointer-events:none!important}
+#game.multi-mode #seats .avatar-tap{pointer-events:auto!important}
+#game.multi-mode #seats .avatar-tap .avatar-img{pointer-events:none!important}
+@media(max-width:520px){
+  #game.multi-mode #multiGamePanel .caro-board-fixed{width:clamp(184px,min(52vw,23vh),218px)!important;height:clamp(184px,min(52vw,23vh),218px)!important;max-width:calc(100vw - 142px)!important}
+  #game.multi-mode #multiGamePanel .bau-board{width:min(80vw,300px)!important;max-width:calc(100vw - 80px)!important}
+  #game.xilat-active #multiGamePanel{top:43%!important}
+  #game.xilat-active #multiGamePanel .xi-table{width:min(66vw,260px)!important;max-width:calc(100vw - 100px)!important;padding:7px!important}
+}
+
+
+/* V171: Bầu Cua compact center and persistent bottom quick-chat strip. */
+#game.multi-mode #multiGamePanel .bau-board{
+  width:min(68vw,270px)!important;max-width:calc(100vw - 112px)!important;
+  margin:0 auto!important;padding:5px!important;position:relative!important;z-index:31!important;
+  border:2px solid #e5bd66!important;border-radius:16px!important;
+  box-shadow:0 5px 16px #0007!important;
+}
+#game.multi-mode #multiGamePanel .bau-animals{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;
+  width:100%!important;margin:2px auto 4px!important;
+}
+#game.multi-mode #multiGamePanel .bau-animal{
+  min-height:0!important;height:auto!important;min-width:0!important;padding:3px 2px!important;
+  gap:1px!important;border-radius:8px!important;
+}
+#game.multi-mode #multiGamePanel .bau-animal-art{
+  width:clamp(28px,7vw,42px)!important;height:clamp(28px,7vw,42px)!important;object-fit:contain!important;
+}
+#game.multi-mode #multiGamePanel .bau-animal b{font-size:clamp(8px,2.2vw,10px)!important;line-height:1!important}
+#game.multi-mode #multiGamePanel .bau-cup{width:clamp(38px,9vw,52px)!important;max-height:46px!important;margin:2px auto!important}
+#game.multi-mode #multiGamePanel .bau-dice{gap:6px!important;margin:4px auto!important}
+#game.multi-mode #multiGamePanel .bau-die-face{width:clamp(36px,9vw,48px)!important;height:clamp(36px,9vw,48px)!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons{width:96%!important;gap:5px!important;margin:3px auto!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons button{min-height:28px!important;padding:4px!important;font-size:9px!important}
+#game.multi-mode #multiGamePanel .bau-roll-icon{width:34px!important;height:34px!important;min-height:34px!important;margin:3px auto!important;font-size:21px!important}
+#game .quick-chat.sample-quick-chat{
+  position:fixed!important;left:50%!important;right:auto!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;
+  transform:translateX(-50%)!important;width:min(calc(100vw - 16px),720px)!important;
+  max-width:calc(100vw - 16px)!important;min-height:42px!important;
+  margin:0!important;padding:5px 6px!important;z-index:10010!important;
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  overflow-x:auto!important;overflow-y:hidden!important;pointer-events:auto!important;
+  background:linear-gradient(180deg,#700f27f5,#3c0718f7)!important;
+  border:2px solid #e8bc55!important;border-radius:24px!important;
+  box-shadow:0 3px 16px #0009,0 0 12px #f4b83c55!important;
+}
+#game .quick-chat.sample-quick-chat button{flex:0 0 auto!important;padding:6px 9px!important;font-size:clamp(9px,2.4vw,11px)!important}
+#game.multi-mode #multiGamePanel{padding-bottom:58px!important}
+@media(max-width:520px){
+ #game.multi-mode #multiGamePanel .bau-board{width:min(66vw,246px)!important;max-width:calc(100vw - 112px)!important}
+ #game .quick-chat.sample-quick-chat{bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;width:calc(100vw - 12px)!important;max-width:calc(100vw - 12px)!important}
+ #game .quick-chat.sample-quick-chat button{padding:6px 8px!important;font-size:9px!important}
+}
+
+
+/* V172: center every mini-game in the free play area; keep six seat hit-zones clear. */
+#game.multi-mode{position:relative!important;overflow:hidden!important;min-height:calc(100dvh - 58px)!important;padding-bottom:76px!important}
+#game.multi-mode .table-area{display:none!important}
+#game.multi-mode #multiGamePanel{
+  position:absolute!important;left:50%!important;right:auto!important;top:48%!important;
+  transform:translate(-50%,-50%)!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;z-index:45!important;pointer-events:none!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+#game.multi-mode #multiGamePanel>*{pointer-events:auto!important}
+#game.multi-mode #seats{z-index:80!important;pointer-events:none!important}
+#game.multi-mode #seats .seat,#game.multi-mode #seats .seat-empty{z-index:82!important;pointer-events:auto!important}
+#game.multi-mode #seats .avatar-tap,#game.multi-mode #seats .caro-challenge-btn,
+#game.multi-mode #seats .poke-btn,#game.multi-mode #seats .seat-name{pointer-events:auto!important;touch-action:manipulation!important}
+
+/* Caro board sits in the center lane, not at the top edge or over the side seats. */
+#game.multi-mode #multiGamePanel .caro-board-fixed{
+  width:clamp(178px,min(51vw,24vh),218px)!important;
+  height:clamp(178px,min(51vw,24vh),218px)!important;
+  max-width:calc(100vw - 150px)!important;max-height:calc(100dvh - 300px)!important;
+  margin:0 auto!important;flex:0 0 auto!important;
+}
+#game.multi-mode #multiGamePanel .caro-setup{width:min(62vw,280px)!important;max-width:calc(100vw - 132px)!important;margin:0 auto!important}
+
+/* Bau Cua: one compact green-and-gold board, all six animals and controls visible. */
+#game.multi-mode #multiGamePanel .bau-board{
+  width:min(60vw,258px)!important;max-width:calc(100vw - 132px)!important;
+  max-height:calc(100dvh - 300px)!important;overflow:visible!important;
+  margin:0 auto!important;padding:8px 7px!important;box-sizing:border-box!important;
+  position:relative!important;z-index:46!important;border:3px solid #e9c66c!important;
+  border-radius:24px!important;background:radial-gradient(ellipse at center,#08704a 0%,#075438 72%,#03432d 100%)!important;
+  box-shadow:inset 0 0 0 2px #f8e2a0,0 7px 20px #0009!important;
+}
+#game.multi-mode #multiGamePanel .bau-animals{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:2px auto 5px!important}
+#game.multi-mode #multiGamePanel .bau-animal{min-height:0!important;height:auto!important;padding:3px 2px!important;gap:1px!important}
+#game.multi-mode #multiGamePanel .bau-animal-art{width:clamp(25px,6.4vw,38px)!important;height:clamp(25px,6.4vw,38px)!important}
+#game.multi-mode #multiGamePanel .bau-animal b{font-size:clamp(8px,2vw,10px)!important;line-height:1!important}
+#game.multi-mode #multiGamePanel .bau-cup{width:clamp(34px,8vw,46px)!important;max-height:42px!important;margin:2px auto!important}
+#game.multi-mode #multiGamePanel .bau-dice{gap:4px!important;margin:3px auto!important}
+#game.multi-mode #multiGamePanel .bau-die-face{width:clamp(31px,7.5vw,42px)!important;height:clamp(31px,7.5vw,42px)!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons{width:100%!important;gap:4px!important;margin:3px auto!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons button{min-height:26px!important;padding:4px 3px!important;font-size:clamp(8px,2vw,10px)!important}
+#game.multi-mode #multiGamePanel .bau-roll-icon{width:32px!important;height:32px!important;min-height:32px!important;margin:2px auto!important;font-size:20px!important}
+#game.multi-mode #multiGamePanel .bau-payouts{max-height:10vh!important;overflow:auto!important;font-size:9px!important}
+
+/* Xi Dach: keep table and reveal controls in the same center lane. */
+#game.xilat-active #multiGamePanel{top:48%!important;width:100%!important}
+#game.xilat-active #multiGamePanel .xi-table{
+  width:min(62vw,250px)!important;max-width:calc(100vw - 132px)!important;
+  aspect-ratio:1/1!important;min-height:0!important;height:auto!important;padding:8px!important;
+  overflow:hidden!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
+}
+#game.xilat-active #multiGamePanel .xi-results{max-height:12vh!important;overflow:auto!important}
+#game.xilat-active #multiGamePanel .xi-actions{gap:5px!important;margin:4px 0!important}
+#game.xilat-active #multiGamePanel .xi-actions button{padding:6px 4px!important;font-size:9px!important}
+
+/* Keep the quick-chat bar above Android navigation, without covering seat controls. */
+#game .quick-chat.sample-quick-chat{bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;z-index:10010!important}
+@media(max-width:520px){
+  #game.multi-mode #multiGamePanel{top:47%!important}
+  #game.multi-mode #multiGamePanel .caro-board-fixed{width:clamp(172px,min(49vw,22vh),202px)!important;height:clamp(172px,min(49vw,22vh),202px)!important;max-width:calc(100vw - 142px)!important}
+  #game.multi-mode #multiGamePanel .bau-board{width:min(58vw,226px)!important;max-width:calc(100vw - 138px)!important;padding:6px 5px!important}
+  #game.xilat-active #multiGamePanel .xi-table{width:min(60vw,228px)!important;max-width:calc(100vw - 138px)!important;padding:6px!important}
+}
+@media(max-height:700px) and (orientation:portrait){
+  #game.multi-mode #multiGamePanel{top:45%!important}
+  #game.multi-mode #multiGamePanel .bau-board{max-height:calc(100dvh - 270px)!important}
+}
+
+
+/* V173: functional quick chat, larger centered game boards, sender-to-recipient emoji and visible point FX. */
+#game .quick-chat.sample-quick-chat{pointer-events:auto!important;touch-action:pan-x!important;z-index:2147483000!important}
+#game .quick-chat.sample-quick-chat button{pointer-events:auto!important;touch-action:manipulation!important;position:relative!important;z-index:2147483001!important}
+#game.multi-mode #multiGamePanel .caro-board-fixed{width:clamp(228px,min(72vw,34vh),286px)!important;height:clamp(228px,min(72vw,34vh),286px)!important;max-width:calc(100vw - 112px)!important;max-height:calc(100dvh - 280px)!important}
+#game.multi-mode #multiGamePanel .bau-board{width:min(76vw,300px)!important;max-width:calc(100vw - 104px)!important;max-height:calc(100dvh - 260px)!important;padding:10px 9px!important}
+#game.multi-mode #multiGamePanel .bau-animals{gap:7px!important;margin:4px auto 8px!important}
+#game.multi-mode #multiGamePanel .bau-animal{min-height:74px!important;padding:6px 4px!important;gap:3px!important}
+#game.multi-mode #multiGamePanel .bau-animal-art{width:clamp(40px,10vw,58px)!important;height:clamp(40px,10vw,58px)!important}
+#game.multi-mode #multiGamePanel .bau-animal b{font-size:clamp(10px,2.8vw,13px)!important}
+#game.multi-mode #multiGamePanel .bau-cup{width:clamp(48px,12vw,66px)!important;max-height:62px!important}
+#game.multi-mode #multiGamePanel .bau-die-face{width:clamp(42px,10vw,56px)!important;height:clamp(42px,10vw,56px)!important}
+#game.multi-mode #multiGamePanel .bau-role-buttons button{min-height:34px!important;font-size:clamp(9px,2.5vw,12px)!important}
+#game.xilat-active #multiGamePanel .xi-results>div span{visibility:visible}
+#game.xilat-active #multiGamePanel .xi-results>div:not(.revealed) .xi-bust{display:none!important}
+.balance-fx-spot{position:fixed!important;z-index:2147483600!important;left:0;top:0;display:flex;align-items:center;gap:7px;min-width:max-content;padding:8px 13px;border:3px solid currentColor;border-radius:20px;background:linear-gradient(145deg,#143c2b,#071b16);box-shadow:0 0 0 3px #fff3,0 5px 18px #000b,0 0 22px currentColor;pointer-events:none;animation:balanceSpotFloat 2.9s cubic-bezier(.18,.72,.25,1) forwards}
+.balance-fx-spot img{width:36px!important;height:36px!important;filter:drop-shadow(0 2px 4px #0009)}
+.balance-fx-spot .balance-fx-copy b{font-size:clamp(19px,4vw,27px)!important;font-weight:1000!important;letter-spacing:.3px}
+.balance-fx-spot .balance-fx-copy small{font-size:11px!important;max-width:170px!important}
+@keyframes balanceSpotFloat{0%{opacity:0;transform:translateY(22px) scale(.65)}12%{opacity:1;transform:translateY(0) scale(1.12)}24%{transform:translateY(-4px) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-76px) scale(.9)}}
+@media(max-width:520px){#game.multi-mode #multiGamePanel .caro-board-fixed{width:clamp(226px,min(72vw,32vh),272px)!important;height:clamp(226px,min(72vw,32vh),272px)!important;max-width:calc(100vw - 104px)!important}#game.multi-mode #multiGamePanel .bau-board{width:min(78vw,286px)!important;max-width:calc(100vw - 92px)!important}}
+
+
+/* V174: integrated festive game FX; CSS-only particles keep mobile performance light. */
+.game-fx-burst{position:fixed;z-index:2147483601;pointer-events:none;width:1px;height:1px}
+.game-fx-burst span{position:absolute;left:0;top:0;font-size:clamp(20px,5vw,34px);filter:drop-shadow(0 3px 5px #0009);animation:gameFxOrbit 1.35s cubic-bezier(.16,.72,.25,1) var(--fx-delay,0ms) both}
+@keyframes gameFxOrbit{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-30deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(12deg)}100%{opacity:0;transform:translate(calc(-50% + var(--fx-x)),calc(-50% + var(--fx-y))) scale(.7) rotate(35deg)}}
+.coin-shower{position:fixed;left:0;width:100vw;height:1px;z-index:2147483599;pointer-events:none;overflow:visible}
+.coin-shower span{position:absolute;top:0;font-size:clamp(18px,4vw,25px);filter:drop-shadow(0 2px 4px #0009);animation:coinRain 1.65s ease-in both}
+@keyframes coinRain{0%{opacity:0;transform:translateY(-8px) rotateY(0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translateY(115px) rotateY(540deg) scale(1.1)}}
+.balance-fx-spot.gain{color:#ffe36c;background:linear-gradient(145deg,#176b3c,#082b1c);border-color:#ffe36c;box-shadow:0 0 0 3px #fff4,0 5px 20px #000c,0 0 30px #ffe36c}
+.balance-fx-spot.loss{color:#ff9b9b;background:linear-gradient(145deg,#8e2020,#3d0909);border-color:#ff7777;box-shadow:0 0 0 3px #fff3,0 5px 20px #000c,0 0 26px #f33}
+#game.multi-mode #multiGamePanel .bau-animal-art{filter:drop-shadow(0 4px 4px #6b350b88);transform:translateZ(0)}
+#game.multi-mode #multiGamePanel .bau-animal{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+#game.multi-mode #multiGamePanel .bau-animal:active{transform:scale(.94)}
+#game.multi-mode #multiGamePanel .bau-animal.selected{box-shadow:0 0 0 3px #ffe27a,0 0 20px #ffd34f!important;filter:brightness(1.12)}
+#game.multi-mode #multiGamePanel .bau-cup.rolling{animation:bauCupShake .68s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes bauCupShake{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(9deg) translateY(-5px)}50%{transform:rotate(-10deg) translateY(2px)}75%{transform:rotate(8deg) translateY(-3px)}}
+#game.multi-mode #multiGamePanel .bau-die-face{animation:bauDiePop .5s cubic-bezier(.2,.8,.25,1) both;box-shadow:0 0 0 2px #ffe18b,0 5px 12px #0008}
+@keyframes bauDiePop{0%{opacity:0;transform:translateY(-18px) rotate(-18deg) scale(.55)}70%{opacity:1;transform:translateY(3px) rotate(7deg) scale(1.12)}100%{transform:translateY(0) rotate(0) scale(1)}}
+#game.multi-mode #multiGamePanel .bau-board.bau-result-reveal .bau-die-face{animation:bauDiePop .65s cubic-bezier(.2,.8,.25,1) both,animalGlow 1.4s ease-in-out 2}
+@keyframes animalGlow{50%{filter:brightness(1.45) drop-shadow(0 0 12px #ffdf62)}}
+#game.multi-mode #multiGamePanel .caro-cell.last .caro-stone{animation:caroStoneDrop .32s cubic-bezier(.2,.8,.25,1)}
+@keyframes caroStoneDrop{0%{transform:scale(.25) translateY(-10px);opacity:.2}75%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
+#game.multi-mode #multiGamePanel .caro-board.finished{box-shadow:0 0 0 3px #ffe18a,0 0 25px #ffce4d,0 8px 18px #0008!important}
+#game.xilat-active #multiGamePanel .xi-card{transform-origin:50% 85%;animation:xiCardReveal .45s cubic-bezier(.2,.8,.25,1) both}
+#game.xilat-active #multiGamePanel .xi-results .xi-revealed-row{animation:xiRowReveal .4s ease both}
+#game.xilat-active #multiGamePanel .xi-results .xi-awaiting-reveal{border:1px dashed #f4cf72;border-radius:9px}
+@keyframes xiCardReveal{0%{transform:rotateY(85deg) scale(.88);opacity:.45}100%{transform:rotateY(0) scale(1);opacity:1}}
+@keyframes xiRowReveal{0%{filter:brightness(1.7);transform:scale(.98)}100%{filter:none;transform:scale(1)}}
+.reaction-flyer{z-index:2147483602!important;filter:drop-shadow(0 3px 6px #000b)}
+.reaction-arrival{z-index:2147483603!important;filter:drop-shadow(0 3px 8px #000b);animation:reactionArrivalPop .8s cubic-bezier(.2,.8,.25,1) both}
+@keyframes reactionArrivalPop{0%{transform:scale(.35);opacity:0}35%{transform:scale(1.65);opacity:1}100%{transform:scale(1);opacity:0}}
+.quick-chat.sample-quick-chat button:active{transform:translateY(1px) scale(.96)!important;filter:brightness(1.25)}
+@media(prefers-reduced-motion:reduce){.game-fx-burst span,.coin-shower span,#game.multi-mode #multiGamePanel .bau-cup.rolling,#game.multi-mode #multiGamePanel .bau-die-face,#game.xilat-active #multiGamePanel .xi-card{animation-duration:.01ms!important;animation-iteration-count:1!important}.reaction-flyer,.reaction-arrival{animation-duration:.01ms!important}}
+
+
+/* V175: replace dice icon and exposed small bowl with a large tappable covered bowl. */
+#game.multi-mode .bau-cover{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:min(66vw,250px)!important;height:auto!important;aspect-ratio:1.4/1!important;
+  margin:12px auto 16px!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;cursor:pointer!important;
+  filter:drop-shadow(0 8px 9px #0008)!important;position:relative!important;z-index:12!important;
+  transition:filter .2s ease,transform .2s ease!important;
+}
+#game.multi-mode .bau-cover img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+#game.multi-mode .bau-cover:disabled{opacity:.55!important;filter:grayscale(.25) drop-shadow(0 5px 6px #0007)!important;cursor:not-allowed!important}
+#game.multi-mode .bau-cover:not(:disabled){animation:bauCoverGlow 2s ease-in-out infinite}
+#game.multi-mode .bau-cover.rolling{animation:bauCoverShake .11s linear infinite!important}
+#game.multi-mode .bau-cover.lifting{animation:bauCoverLift .48s ease-in forwards!important}
+@keyframes bauCoverGlow{0%,100%{filter:drop-shadow(0 5px 7px #f4c44a55)}50%{filter:drop-shadow(0 8px 18px #ffe66dcc)}}
+@keyframes bauCoverShake{0%,100%{transform:translateX(-5px) rotate(-3deg)}25%{transform:translateX(5px) rotate(3deg)}50%{transform:translateX(-4px) rotate(-2deg)}75%{transform:translateX(4px) rotate(2deg)}}
+@keyframes bauCoverLift{0%{transform:translateY(0) rotate(0) scale(1)}65%{transform:translateY(-35px) rotate(-8deg) scale(1.08)}100%{transform:translateY(-72px) rotate(-14deg) scale(.82);opacity:0}}
+#game.multi-mode .bau-dice{position:relative;z-index:13;margin:20px auto!important;animation:bauRevealDice .55s cubic-bezier(.2,.8,.2,1) both}
+#game.multi-mode .bau-die-face{animation:bauDiePop .48s cubic-bezier(.2,.8,.2,1) both}
+#game.multi-mode .bau-die-face:nth-child(2){animation-delay:.12s}
+#game.multi-mode .bau-die-face:nth-child(3){animation-delay:.24s}
+@keyframes bauRevealDice{from{opacity:0;transform:scale(.45) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes bauDiePop{0%{opacity:0;transform:rotate(-25deg) scale(.4)}70%{transform:rotate(8deg) scale(1.16)}100%{opacity:1;transform:rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#game.multi-mode .bau-cover,#game.multi-mode .bau-die-face,#game.multi-mode .bau-dice{animation:none!important;transition:none!important}}
+
+/* V176: restore visible UNO action controls on portrait phones. */
+#game:not(.multi-mode) .my-area{display:flex!important;flex-direction:column!important;overflow:visible!important;z-index:80!important}
+#game:not(.multi-mode) .my-area .controls{
+  display:grid!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:90!important;isolation:isolate!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-areas:"uno catch draw pass"!important;
+  gap:clamp(5px,1.2vw,10px)!important;width:100%!important;
+  min-height:48px!important;margin:7px auto 5px!important;overflow:visible!important;
+}
+#game:not(.multi-mode) .my-area .controls #uno,
+#game:not(.multi-mode) .my-area .controls #catch,
+#game:not(.multi-mode) .my-area .controls #draw,
+#game:not(.multi-mode) .my-area .controls #pass{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:91!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;width:100%!important;min-height:46px!important;
+  padding:6px 3px!important;font-size:clamp(9px,2.5vw,12px)!important;
+  line-height:1.05!important;white-space:normal!important;
+}
+#game:not(.multi-mode) .my-area .controls #uno{grid-area:uno!important}
+#game:not(.multi-mode) .my-area .controls #catch{grid-area:catch!important}
+#game:not(.multi-mode) .my-area .controls #draw,
+#game:not(.multi-mode) .my-area .controls #wild4Accept{grid-area:draw!important}
+#game:not(.multi-mode) .my-area .controls #pass{grid-area:pass!important}
+#game:not(.multi-mode) .my-area .controls #chatFab{display:none!important}
+#game:not(.multi-mode) .my-area .hand-wrap{position:relative!important;z-index:82!important;overflow-x:auto!important;overflow-y:visible!important}
+#game:not(.multi-mode) .my-area .quick-chat{position:relative!important;z-index:81!important;margin-top:6px!important}
+@media(max-width:700px){
+  #game:not(.multi-mode) .my-area{left:2%!important;right:2%!important;bottom:calc(env(safe-area-inset-bottom,0px) + 7px)!important;padding:0 2px 3px!important}
+  #game:not(.multi-mode) .my-area .controls{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin:5px auto 4px!important}
+  #game:not(.multi-mode) .my-area .controls #uno,
+  #game:not(.multi-mode) .my-area .controls #catch,
+  #game:not(.multi-mode) .my-area .controls #draw,
+  #game:not(.multi-mode) .my-area .controls #pass{min-height:44px!important;padding:5px 2px!important;font-size:clamp(8px,2.35vw,11px)!important}
+}
+
+/* V177: reserve a dedicated action lane ABOVE the player's hand on portrait phones. */
+#game:not(.multi-mode) .my-area{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 66px)!important;
+  z-index:120!important;overflow:visible!important;
+}
+#game:not(.multi-mode) .my-area .controls{
+  order:1!important;position:relative!important;display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-areas:"uno catch draw pass"!important;
+  gap:clamp(4px,1.1vw,8px)!important;width:100%!important;
+  min-height:48px!important;margin:0 auto 7px!important;padding:0!important;
+  visibility:visible!important;opacity:1!important;overflow:visible!important;
+  z-index:125!important;isolation:isolate!important;
+}
+#game:not(.multi-mode) .my-area .my-title{order:2!important;margin:0 0 2px!important}
+#game:not(.multi-mode) .my-area .hand-wrap{
+  order:3!important;position:relative!important;z-index:122!important;
+  overflow-x:auto!important;overflow-y:visible!important;padding-top:5px!important;
+}
+#game:not(.multi-mode) .my-area .controls .action{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  visibility:visible!important;opacity:1!important;position:relative!important;
+  min-width:0!important;width:100%!important;min-height:46px!important;
+  padding:5px 2px!important;font-size:clamp(8px,2.45vw,11px)!important;
+  line-height:1.05!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  z-index:126!important;touch-action:manipulation!important;
+}
+#game:not(.multi-mode) .my-area .controls #uno{grid-area:uno!important}
+#game:not(.multi-mode) .my-area .controls #catch{grid-area:catch!important}
+#game:not(.multi-mode) .my-area .controls #draw,
+#game:not(.multi-mode) .my-area .controls #wild4Accept{grid-area:draw!important}
+#game:not(.multi-mode) .my-area .controls #pass{grid-area:pass!important}
+#game:not(.multi-mode) .my-area .quick-chat{position:fixed!important}
+@media(max-width:420px){
+  #game:not(.multi-mode) .my-area{left:2%!important;right:2%!important;bottom:calc(env(safe-area-inset-bottom,0px) + 66px)!important}
+  #game:not(.multi-mode) .my-area .controls{gap:3px!important;margin-bottom:5px!important}
+  #game:not(.multi-mode) .my-area .controls .action{min-height:43px!important;padding:4px 1px!important;font-size:8px!important;letter-spacing:-.2px!important}
+  #game .quick-chat.sample-quick-chat{bottom:calc(env(safe-area-inset-bottom,0px) + 7px)!important}
+}
+
+
+/* V178: put UNO actions AFTER the player's hand and directly ABOVE quick chat. */
+#game:not(.multi-mode) .my-area{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 70px)!important;
+  max-height:42vh!important;overflow:visible!important;z-index:140!important;
+}
+#game:not(.multi-mode) .my-area .my-title{order:1!important;flex:0 0 auto!important}
+#game:not(.multi-mode) .my-area .my-chat-bubble{order:2!important}
+#game:not(.multi-mode) .my-area .hand-wrap{
+  order:3!important;flex:0 0 auto!important;max-height:104px!important;
+  overflow-x:auto!important;overflow-y:visible!important;padding:3px 0 5px!important;
+}
+#game:not(.multi-mode) .my-area .controls{
+  order:4!important;flex:0 0 auto!important;position:relative!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-areas:"uno catch draw pass"!important;gap:4px!important;
+  width:100%!important;min-height:36px!important;margin:4px auto 3px!important;
+  padding:0!important;z-index:145!important;isolation:isolate!important;
+}
+#game:not(.multi-mode) .my-area .controls .action{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;width:100%!important;min-height:36px!important;height:36px!important;
+  padding:3px 2px!important;font-size:clamp(7px,2.05vw,9px)!important;
+  line-height:1!important;letter-spacing:-.25px!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;border-radius:13px!important;
+  box-shadow:0 2px 5px #0005!important;touch-action:manipulation!important;
+}
+#game:not(.multi-mode) .my-area .controls #uno{grid-area:uno!important}
+#game:not(.multi-mode) .my-area .controls #catch{grid-area:catch!important}
+#game:not(.multi-mode) .my-area .controls #draw,
+#game:not(.multi-mode) .my-area .controls #wild4Accept{grid-area:draw!important}
+#game:not(.multi-mode) .my-area .controls #pass{grid-area:pass!important}
+#game:not(.multi-mode) .my-area .quick-chat{position:fixed!important;z-index:160!important}
+@media(max-width:420px){
+  #game:not(.multi-mode) .my-area{bottom:calc(env(safe-area-inset-bottom,0px) + 70px)!important;max-height:40vh!important}
+  #game:not(.multi-mode) .my-area .hand-wrap{max-height:88px!important}
+  #game:not(.multi-mode) .my-area .controls{gap:3px!important;margin:3px auto 2px!important}
+  #game:not(.multi-mode) .my-area .controls .action{min-height:33px!important;height:33px!important;padding:2px 1px!important;font-size:7px!important}
+}
+
+
+/* V179: persistent full-chat launcher for UNO and every multi-game mode. */
+#game #chatFab.chat-floating{
+  position:fixed!important;left:auto!important;top:auto!important;
+  right:max(12px,env(safe-area-inset-right,0px))!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 76px)!important;
+  display:grid!important;visibility:visible!important;opacity:1!important;
+  place-items:center!important;width:48px!important;height:48px!important;min-width:48px!important;
+  margin:0!important;padding:0!important;border:2px solid #ffe08a!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#b83de0,#65119a)!important;color:#fff!important;
+  font-size:23px!important;line-height:1!important;box-shadow:0 4px 12px #16020bcc,0 0 12px #e6a3ff77!important;
+  z-index:2147482500!important;pointer-events:auto!important;touch-action:manipulation!important;
+}
+#game #chatFab.chat-floating:active{transform:scale(.94)!important;filter:brightness(1.18)}
+#chatPanel.chat-panel{z-index:2147483000!important}
+@media(max-width:520px){
+ #game #chatFab.chat-floating{width:44px!important;height:44px!important;min-width:44px!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 76px)!important;font-size:21px!important}
+}
+
+
+/* V180: chat launcher is docked clear of the quick-chat strip; composer closes after send. */
+#game #chatFab.chat-floating{
+  right:max(12px,env(safe-area-inset-right,0px))!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 92px)!important;
+  z-index:2147483002!important;
+  box-shadow:0 5px 14px #16020bcc,0 0 14px #e6a3ff88!important;
+}
+#game .quick-chat.sample-quick-chat{
+  z-index:2147483000!important;
+  padding-right:64px!important;
+  box-sizing:border-box!important;
+}
+#game .quick-chat.sample-quick-chat button{
+  min-height:38px!important;
+  touch-action:pan-x!important;
+}
+#chatPanel.chat-panel{
+  bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important;
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 170px)!important;
+  z-index:2147483003!important;
+}
+@media(max-width:520px){
+  #game #chatFab.chat-floating{
+    width:42px!important;height:42px!important;min-width:42px!important;
+    right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 92px)!important;
+    font-size:20px!important;
+  }
+  #game .quick-chat.sample-quick-chat{padding-right:62px!important}
+  #chatPanel.chat-panel{
+    left:8px!important;right:8px!important;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important;
+    height:min(62dvh,460px)!important;
+  }
+}
+
+
+/* V181: dealer reveal action is anchored above each player's avatar. */
+#game.xilat-active #seats .seat{overflow:visible!important}
+#game.xilat-active #seats .xi-seat-reveal{position:absolute!important;left:50%!important;top:-29px!important;transform:translateX(-50%)!important;z-index:150!important;display:block!important;min-width:66px!important;max-width:88px!important;padding:5px 9px!important;border:2px solid #ffe17a!important;border-radius:999px!important;background:linear-gradient(180deg,#a82b54,#5b1030)!important;color:#fff4d2!important;font-size:clamp(9px,2.4vw,12px)!important;font-weight:1000!important;line-height:1.1!important;white-space:nowrap!important;box-shadow:0 0 10px #ffcf54,0 3px 6px #0009!important;cursor:pointer!important;touch-action:manipulation!important}
+#game.xilat-active #seats .xi-seat-reveal:active{transform:translateX(-50%) scale(.95)!important}
+#game.xilat-active #seats .xi-seat-reveal:focus-visible{outline:3px solid #fff!important;outline-offset:2px}
+@media(max-width:520px){#game.xilat-active #seats .xi-seat-reveal{top:-25px!important;min-width:58px!important;padding:4px 7px!important;font-size:9px!important}}
+
+
+/* V182: playful animated targeted reactions — egg, firecracker and teasing tongue. */
+.emoji-wheel .emoji-choice{font-size:25px!important}
+.reaction-egg{border:2px solid #d9b66d!important;border-radius:48% 48% 45% 45%!important;background:radial-gradient(ellipse at 35% 28%,#fff 0 22%,#f7e6c4 62%,#d9b66d 100%)!important;filter:drop-shadow(0 5px 7px #0009)!important}
+.reaction-firecracker{border:2px solid #ffd45e!important;border-radius:14px!important;background:radial-gradient(circle at 35% 25%,#ffed9a,#e43124 65%,#761126)!important;filter:drop-shadow(0 0 9px #ff9b26)!important}
+.reaction-tease{border:2px solid #ffe16a!important;border-radius:50%!important;background:radial-gradient(circle,#fff0c5,#f6b2b9)!important}
+.reaction-arrival-egg{filter:drop-shadow(0 0 12px #fff0a0)!important;animation:eggCrackPop .82s cubic-bezier(.2,1.5,.4,1) both}
+.reaction-arrival-firecracker{filter:drop-shadow(0 0 14px #ff9a22)!important;animation:firecrackerBurst .9s ease-out both}
+.reaction-arrival-tease{animation:teaseWiggle .85s ease-in-out both}
+.reaction-spark{position:fixed;z-index:2147483604;pointer-events:none;font-style:normal;font-size:18px}
+@keyframes eggCrackPop{0%{transform:scale(.1) rotate(-30deg);opacity:0}55%{transform:scale(1.45) rotate(15deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:0}}
+@keyframes firecrackerBurst{0%{transform:scale(.15) rotate(-45deg);opacity:0}35%{transform:scale(1.6) rotate(15deg);opacity:1}100%{transform:scale(1.05) rotate(0);opacity:0}}
+@keyframes teaseWiggle{0%{transform:scale(.2) rotate(-25deg);opacity:0}35%{transform:scale(1.35) rotate(20deg);opacity:1}65%{transform:scale(1) rotate(-15deg)}100%{transform:scale(.9) rotate(0);opacity:0}}
+@media(max-width:420px){.emoji-wheel{width:min(96vw,360px)!important;gap:1px!important;padding:5px!important}.emoji-choice{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:20px!important}}
+
+
+/* V183: prevent UNO action buttons (especially DRAW) from collapsing/overlapping on phones. */
+#game:not(.multi-mode) .my-area .controls{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-areas:"uno catch draw pass"!important;
+  align-items:stretch!important;gap:clamp(4px,1.2vw,7px)!important;
+  width:100%!important;min-width:0!important;height:auto!important;min-height:44px!important;
+  overflow:visible!important;
+}
+#game:not(.multi-mode) .my-area .controls #uno{grid-area:uno!important}
+#game:not(.multi-mode) .my-area .controls #catch{grid-area:catch!important}
+#game:not(.multi-mode) .my-area .controls #draw,
+#game:not(.multi-mode) .my-area .controls #wild4Accept{grid-area:draw!important}
+#game:not(.multi-mode) .my-area .controls #pass{grid-area:pass!important}
+#game:not(.multi-mode) .my-area .controls .action{
+  box-sizing:border-box!important;position:relative!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+  min-width:0!important;max-width:100%!important;width:100%!important;
+  min-height:42px!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:5px 2px!important;
+  font-size:clamp(8px,2.45vw,11px)!important;line-height:1.12!important;
+  letter-spacing:0!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;transform:none!important;
+}
+@media(max-width:420px){
+  #game:not(.multi-mode) .my-area .controls{gap:3px!important;min-height:42px!important}
+  #game:not(.multi-mode) .my-area .controls .action{min-height:42px!important;padding:4px 1px!important;font-size:clamp(8px,2.35vw,10px)!important}
+}
+
+
+/* V184: prevent the normal draw and pending +4 draw buttons from overlapping.
+   The buttons intentionally share the draw grid slot, but only one may render. */
+.controls #draw[style*="display: none"],
+.controls #wild4Accept[style*="display: none"]{pointer-events:none!important}
+.controls #draw:not(.hidden){grid-area:draw!important}
+.controls #wild4Accept:not(.hidden){grid-area:draw!important}
+.controls #draw,.controls #wild4Accept{min-width:0!important;max-width:100%!important}
+
+/* V185: image-based egg and cake throw reactions */
+.reaction-flyer.reaction-egg,.reaction-flyer.reaction-cake{width:58px!important;height:58px!important;background:transparent!important;border:0!important;border-radius:0!important;display:grid!important;place-items:center!important}
+.reaction-flyer.reaction-egg img,.reaction-flyer.reaction-cake img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 5px #0008)}
+.reaction-arrival-egg,.reaction-arrival-cake{width:96px!important;height:82px!important;display:grid!important;place-items:center!important;background:transparent!important}
+.reaction-arrival-egg img,.reaction-arrival-cake img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #0008)}
+.reaction-arrival-cake{animation:cakeSplatPop .9s cubic-bezier(.2,1.4,.3,1) both!important}
+@keyframes cakeSplatPop{0%{opacity:0;transform:scale(.15) rotate(-18deg)}48%{opacity:1;transform:scale(1.28) rotate(8deg)}100%{opacity:0;transform:scale(1) rotate(0)}}
+.emoji-choice[aria-label="Gửi 🍰"]{background:linear-gradient(145deg,#fff0e8,#f6a2b5)!important}
+
+
+/* V186: longer, larger comic reactions */
+.reaction-flyer{width:66px!important;height:66px!important;border:0!important;border-radius:0!important;background:transparent!important;filter:drop-shadow(0 6px 9px #0009)!important;z-index:10032!important}
+.reaction-flyer img{width:100%;height:100%;object-fit:contain}
+.reaction-arrival{width:96px!important;height:96px!important}
+.reaction-arrival img{width:100%;height:100%;object-fit:contain}
+.reaction-caption{position:fixed!important;z-index:10034!important;pointer-events:none!important;white-space:nowrap;background:linear-gradient(180deg,#fff5b6,#ffcf4a);border:2px solid #9b3b16;border-radius:18px;padding:6px 11px;color:#70152a;font-weight:1000;font-size:15px;text-shadow:0 1px #fff;box-shadow:0 4px 12px #0007;animation:reaction-caption-pop .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes reaction-caption-pop{0%{opacity:0;transform:translateY(12px) scale(.4)}70%{opacity:1;transform:translateY(-5px) scale(1.12)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.seat.reaction-hit .avatar-wrap{animation:reactionHit .8s ease-in-out 2!important}
+
+
+/* V190: use one still PNG character and move it around the UNO table. */
+#game .dragon-orbit .baby-orbit-sprite{
+  width:clamp(76px,14%,132px)!important;
+  height:auto!important;
+  animation:none!important;
+  filter:drop-shadow(0 3px 4px #401400aa) drop-shadow(0 0 7px #ffc34cbb)!important;
+  object-fit:contain!important;
+}
+#game .dragon-orbit.reverse .baby-orbit-sprite{
+  transform:translate(-50%,-50%) scaleX(-1)!important;
+}
+
+/* V193 PATCH: launcher sits below the room code; never overlays the room label. */
+#game .game-heading{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;overflow:visible!important}
+#game .game-heading .head-tools{width:100%!important;flex:0 0 auto!important}
+#game .game-heading #gameLauncher{position:relative!important;inset:auto!important;z-index:160!important;display:inline-flex!important;flex:0 0 auto!important;width:42px!important;height:36px!important;min-width:42px!important;min-height:36px!important;margin:0 auto 2px!important;border-radius:13px!important;align-items:center!important;justify-content:center!important}
+#game .game-heading #gameLauncher .launcher-gamepad{font-size:24px!important;line-height:1!important}
+#game .game-heading #gamePicker{position:absolute!important;top:calc(100% - 1px)!important;right:8px!important;z-index:9999!important}
+
+/* V193 PATCH: high-visibility red pointer for the newly drawn UNO card. */
+#game #hand{overflow:visible!important;position:relative!important}
+#game #hand .hand-card.just-drawn{position:relative!important;z-index:99990!important;isolation:isolate!important;outline:3px solid #ff2020!important;outline-offset:2px!important;filter:drop-shadow(0 0 7px #ff1b1bcc)!important}
+#game #hand .hand-card.just-drawn::before{content:'⬇'!important;position:absolute!important;left:50%!important;top:-43px!important;transform:translateX(-50%)!important;z-index:2147483000!important;display:block!important;color:#ff1010!important;font-size:clamp(27px,5vw,40px)!important;font-weight:1000!important;line-height:1!important;text-shadow:0 2px 0 #fff,0 0 5px #fff,0 0 10px #ff1717!important;pointer-events:none!important;animation:v193RedArrowPulse .7s ease-in-out infinite alternate!important}
+@keyframes v193RedArrowPulse{from{transform:translateX(-50%) translateY(3px) scale(.94);opacity:.82}to{transform:translateX(-50%) translateY(-2px) scale(1.08);opacity:1}}
+#game .hand-wrap{padding-top:48px!important;overflow-y:hidden!important}
+#game #hand .hand-card.just-drawn::before{top:-42px!important}
+
+/* V195: premium curved turn arrows; remove the orbiting mascot and keep the table flow clear. */
+#game .table-area .turn-flow-arrows{position:absolute!important;inset:1.5% 1.2%!important;z-index:8!important;pointer-events:none!important;overflow:visible!important;opacity:1!important;filter:drop-shadow(0 0 3px #fff5b7) drop-shadow(0 0 8px #ffd44c) drop-shadow(0 0 15px #f59a19)!important;}
+#game .table-area .turn-flow-arrows svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important;}
+#game .table-area .turn-flow-track{fill:none;stroke:#ffc928;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34 18;animation:unoGoldFlow 1.2s linear infinite,unoGoldPulse 1.2s ease-in-out infinite;}
+#game .table-area .turn-flow-track path{marker-end:url(#unoTurnArrowGold);}
+#game .table-area .turn-flow-track-highlight{fill:none;stroke:#fff7c2;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:12 40;animation:unoGoldFlow 1.2s linear infinite;opacity:.95;}
+#game .table-area .turn-flow-arrows.reverse{transform:scaleX(-1)!important;transform-origin:center!important;}
+#game .table-area .dragon-orbit{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+@keyframes unoGoldFlow{to{stroke-dashoffset:-208}}
+@keyframes unoGoldPulse{0%,100%{opacity:.72;stroke-width:8}50%{opacity:1;stroke-width:11}}
+@media(prefers-reduced-motion:reduce){#game .table-area .turn-flow-track,#game .table-area .turn-flow-track-highlight{animation:none!important;stroke-dasharray:none!important}}
+
+
+/* V202: special-card fly-to-player reactions + clearer center/seat spacing. */
+.uno-special-flyer,.uno-special-arrival{position:fixed;z-index:2600;display:grid;place-items:center;pointer-events:none;width:52px;height:52px;border-radius:50%;font-size:34px;background:radial-gradient(circle,#fff5c7 0 30%,#ffc84c 52%,#9b3b17 74%,transparent 76%);filter:drop-shadow(0 3px 8px #000b) drop-shadow(0 0 10px #ffdc69)}
+.uno-special-arrival{width:62px;height:62px;font-size:42px;animation:unoSpecialPop .48s cubic-bezier(.18,.9,.25,1.25) both}
+.uno-special-caption{position:fixed;z-index:2601;max-width:min(210px,64vw);padding:6px 10px;border:2px solid #ffe18a;border-radius:14px;background:linear-gradient(180deg,#fff0b8,#ffcf65);color:#64142b;font-size:clamp(10px,2.8vw,13px);font-weight:1000;text-align:center;line-height:1.2;box-shadow:0 3px 12px #0008;pointer-events:none;animation:unoSpecialCaption .28s ease-out both}
+.uno-special-hit{animation:unoSpecialHit .7s ease-in-out 2}
+@keyframes unoSpecialPop{0%{transform:scale(.25) rotate(-25deg);opacity:0}65%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes unoSpecialCaption{from{transform:translateY(8px) scale(.8);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes unoSpecialHit{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 12px #ffe45c) brightness(1.25)}}
+@media(max-width:700px) and (orientation:portrait){#game:not(.multi-mode) .table-area{transform:translateY(-26px)!important}#game:not(.multi-mode) #seats .seat.my-seat{top:auto!important;bottom:17%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:90!important}#game:not(.multi-mode) #seats .seat{z-index:85!important}}
+@media(prefers-reduced-motion:reduce){.uno-special-flyer,.uno-special-arrival,.uno-special-caption,.uno-special-hit{animation:none!important}}
+
+
+/* V203 FINAL: centered play field, compact top controls, goat orbit and clear action row. */
+#game .game-heading{z-index:300!important}
+#game .head-tools{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(3px,1vw,9px)!important;flex-wrap:nowrap!important;min-width:0!important}
+#game #gameLauncher{order:4!important;position:relative!important;flex:0 0 auto!important;margin:0!important;z-index:305!important}
+#game #soundTrayToggle{order:5!important;flex:0 0 auto!important}
+#game .sound-tray{order:6!important;display:flex;align-items:center;gap:4px;padding:3px 6px;border:1px solid #f4d16c;border-radius:24px;background:#4a0b20eF;box-shadow:0 3px 10px #16020a99;z-index:305!important}
+#game .sound-tray.hidden{display:none!important}
+#game .sound-tray .icon-tool{width:34px!important;height:34px!important;font-size:17px!important}
+#game #roomLabel{order:7!important}
+#game .game-picker{z-index:999999!important}
+#game .table-area{z-index:2!important}
+#game .seats{z-index:5!important;pointer-events:none!important}
+#game .seat{z-index:5!important}
+#game .seat .avatar-wrap{position:relative!important;z-index:6!important}
+#game:not(.multi-mode) .dragon-orbit.goat-orbit-runner{position:absolute!important;inset:2.5%!important;border-radius:50%!important;z-index:15!important;pointer-events:none!important;animation:goatRimRun 24s linear infinite!important;transform-origin:50% 50%!important}
+#game:not(.multi-mode) .dragon-orbit.goat-orbit-runner.reverse{animation-direction:reverse!important}
+#game .goat-orbit-sprite{position:absolute!important;left:50%!important;top:-5%!important;width:clamp(42px,10vw,78px)!important;height:clamp(42px,10vw,78px)!important;object-fit:contain!important;transform:translateX(-50%)!important;filter:drop-shadow(0 2px 5px #1b0905) drop-shadow(0 0 8px #ffcf4a)!important}
+@keyframes goatRimRun{to{transform:rotate(360deg)}}
+#game .turn-flow-arrows{display:none!important}
+#game:not(.multi-mode) .my-area .controls{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-areas:"uno catch draw pass chat"!important;gap:4px!important;align-items:stretch!important}
+#game:not(.multi-mode) .my-area .controls #chatFab{grid-area:chat!important;position:relative!important;inset:auto!important;display:grid!important;width:100%!important;height:auto!important;min-width:0!important;min-height:36px!important;border-radius:14px!important;font-size:20px!important;z-index:160!important}
+#game:not(.multi-mode) .my-area .controls .action{min-height:36px!important;height:auto!important;padding:3px 2px!important;font-size:clamp(7px,2vw,10px)!important}
+#game .quick-chat.sample-quick-chat{position:relative!important;z-index:100!important;padding-right:8px!important}
+#game .quick-chat.sample-quick-chat button{font-size:clamp(8px,2.2vw,10px)!important}
+#game .emoji-wheel{width:min(96vw,370px)!important;height:auto!important;min-height:96px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:38px!important;gap:5px!important;padding:8px!important;top:calc(env(safe-area-inset-top,0px) + 66px)!important;border-radius:18px!important;align-content:center!important}
+#game .emoji-wheel .emoji-choice{width:100%!important;height:36px!important;min-width:0!important;min-height:0!important;flex:auto!important;border-radius:12px!important;font-size:21px!important}
+#game .seat .bubble:not(.hidden),#game .my-chat-bubble:not(.hidden){font-size:clamp(9px,2.5vw,11px)!important;line-height:1.15!important;padding:5px 8px!important;max-width:145px!important;min-width:0!important}
+#game .uno-special-caption{z-index:2147482000!important;font-size:clamp(10px,2.6vw,12px)!important;line-height:1.15!important;max-width:min(180px,48vw)!important;padding:5px 8px!important;border-radius:12px!important;pointer-events:none!important}
+#game .uno-special-arrival{z-index:2147482001!important;pointer-events:none!important}
+#game #hand .hand-card.just-drawn{z-index:2147483000!important;position:relative!important;overflow:visible!important}
+#game #hand .hand-card.just-drawn::before{z-index:2147483647!important;top:-46px!important;animation:v193RedArrowPulse .65s ease-in-out infinite alternate!important}
+/* Caro 1v1: keep the 15x15 board centered and reserve clear avatar lanes. */
+#game.caro-duel-active #seats .seat:not(.caro-duel-left):not(.caro-duel-right),#game.caro-duel-active #seats .seat-empty{display:none!important}
+#game.caro-duel-active #seats .caro-duel-left{position:absolute!important;left:3%!important;top:42%!important;right:auto!important;bottom:auto!important;transform:translateY(-50%)!important}
+#game.caro-duel-active #seats .caro-duel-right{position:absolute!important;right:3%!important;left:auto!important;top:42%!important;bottom:auto!important;transform:translateY(-50%)!important}
+#game.caro-duel-active #multiGamePanel{position:absolute!important;left:50%!important;top:49%!important;transform:translate(-50%,-50%)!important;width:min(94vw,760px)!important;max-height:72dvh!important;overflow:auto!important;z-index:30!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;padding:8px!important}
+#game.caro-duel-active #multiGamePanel .caro-board-fixed{width:min(86vw,58dvh,620px)!important;height:min(86vw,58dvh,620px)!important;max-width:none!important;max-height:none!important;aspect-ratio:1!important;margin:0 auto!important;display:grid!important;grid-template-columns:repeat(15,minmax(0,1fr))!important;grid-template-rows:repeat(15,minmax(0,1fr))!important;gap:1px!important}
+#game.caro-duel-active #multiGamePanel .caro-cell{min-width:0!important;min-height:0!important;padding:0!important}
+#game.caro-duel-active #multiGamePanel .caro-duel-head{width:min(86vw,620px)!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;font-size:clamp(10px,2.6vw,14px)!important}
+#game.caro-duel-active #multiGamePanel .caro-duel-head b span{display:inline-grid;place-items:center;min-width:24px;min-height:24px;border-radius:50%;background:#70162e;border:1px solid #ffdf78;color:#ffe47a}
+#game.caro-duel-active #multiGamePanel .caro-duel-head small{font-size:9px!important}
+#game.caro-duel-active #multiGamePanel .caro-finished-tools{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+#game.caro-duel-active #multiGamePanel .caro-history{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;font-size:9px!important}
+@media(max-width:520px){
+ #game:not(.multi-mode) .game-heading{margin-bottom:4px!important}
+ #game:not(.multi-mode) .table-area{position:absolute!important;left:50%!important;top:42%!important;right:auto!important;transform:translate(-50%,-50%)!important;width:min(76vw,38vh)!important;height:min(76vw,38vh)!important;margin:0!important;border-radius:50%!important;z-index:2!important}
+ #game:not(.multi-mode) .table-center{gap:5px!important;padding:12px 5px 5px!important}
+ #game:not(.multi-mode) .table-food{width:20%!important;height:20%!important;top:68%!important}
+ #game:not(.multi-mode) .seats .seat.p4{top:34%!important;right:0!important}
+ #game:not(.multi-mode) .seats .seat.p5{top:34%!important;left:0!important}
+ #game:not(.multi-mode) .seats .seat.p6{bottom:20%!important;left:50%!important;transform:translateX(-50%)!important}
+ #game:not(.multi-mode) .my-area{position:absolute!important;left:2%!important;right:2%!important;bottom:calc(env(safe-area-inset-bottom,0px) + 68px)!important;z-index:120!important}
+ #game:not(.multi-mode) .my-area .hand-wrap{max-height:90px!important;padding:3px 0 5px!important}
+ #game:not(.multi-mode) .my-area .controls{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;margin:3px auto!important}
+ #game:not(.multi-mode) .my-area .controls .action,#game:not(.multi-mode) .my-area .controls #chatFab{min-height:34px!important;font-size:7px!important;padding:2px 1px!important}
+ #game .sound-tray .icon-tool{width:29px!important;height:29px!important;font-size:15px!important}
+ #game.caro-duel-active #multiGamePanel{top:49%!important;width:98vw!important;max-height:75dvh!important}
+ #game.caro-duel-active #multiGamePanel .caro-board-fixed{width:min(88vw,54dvh)!important;height:min(88vw,54dvh)!important}
+ #game.caro-duel-active #seats .caro-duel-left{top:17%!important;left:2%!important;transform:none!important}
+ #game.caro-duel-active #seats .caro-duel-right{top:17%!important;right:2%!important;transform:none!important}
+}
+
+/* Global overlays are appended to body, not inside #game. */
+.emoji-wheel{width:min(96vw,370px)!important;height:auto!important;min-height:96px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:38px!important;gap:5px!important;padding:8px!important;top:calc(env(safe-area-inset-top,0px) + 66px)!important;border-radius:18px!important;align-content:center!important}
+.emoji-wheel .emoji-choice{width:100%!important;height:36px!important;min-width:0!important;min-height:0!important;flex:auto!important;border-radius:12px!important;font-size:21px!important}
+.uno-special-caption{z-index:2147482000!important;font-size:clamp(10px,2.6vw,12px)!important;line-height:1.15!important;max-width:min(180px,48vw)!important;padding:5px 8px!important;border-radius:12px!important;pointer-events:none!important}
+.uno-special-arrival{z-index:2147482001!important;pointer-events:none!important}
+#game .head-tools .home-tools-stack{order:0!important}#game .head-tools .online-pill{order:1!important}#game #resetRoundBtn{order:2!important}#game #leaderBtn{order:3!important}
