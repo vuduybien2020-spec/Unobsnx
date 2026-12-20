@@ -3118,3 +3118,30 @@ body::before, body::after{
   #game.caro-duel-active #seats .caro-duel-seat-top{top:3%!important}
   #game.caro-duel-active #seats .caro-duel-seat-bottom{bottom:3%!important}
 }
+
+
+/* V200: avatar reaction picker in tidy rows of five; reaction caption typography reduced. */
+.emoji-wheel{
+  width:min(92vw,286px)!important;height:auto!important;min-height:0!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-auto-rows:42px!important;align-items:center!important;justify-items:center!important;
+  justify-content:initial!important;align-content:center!important;
+  gap:5px 4px!important;padding:10px!important;
+  border-radius:22px!important;box-sizing:border-box!important;
+}
+.emoji-wheel .emoji-choice{
+  width:40px!important;height:40px!important;min-width:0!important;
+  max-width:100%!important;flex:none!important;margin:0!important;
+  font-size:22px!important;line-height:1!important;
+}
+.reaction-caption{
+  font-size:11px!important;line-height:1.15!important;
+  padding:4px 8px!important;border-width:1px!important;
+  border-radius:13px!important;max-width:min(62vw,220px)!important;
+  white-space:normal!important;text-align:center!important;
+}
+@media(max-width:380px){
+  .emoji-wheel{width:min(92vw,260px)!important;grid-auto-rows:38px!important;gap:4px 3px!important;padding:8px!important}
+  .emoji-wheel .emoji-choice{width:36px!important;height:36px!important;font-size:20px!important}
+  .reaction-caption{font-size:10px!important;padding:3px 7px!important}
+}
