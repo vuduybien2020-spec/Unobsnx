@@ -183,7 +183,9 @@ function baucuaNet(bet,matches){const stake=Math.max(0,Math.trunc(Number(bet)||0
   if(r.pendingDraw){const required=r.pendingDraw.type;if(kind!==required)return fail(socket,`Đang bị phạt ${r.pendingDraw.amount} lá. Chỉ được chồng lá ${required==='draw2'?'+2':'+4'}.`)}else if(!(c.color==='wild'||c.color===r.activeColor||c.value===top.value))return fail(socket,'Lá bài không hợp lệ.');
   if(p.drawnId&&c.id!==p.drawnId)return fail(socket,'Sau khi rút, anh chỉ có thể đánh chính lá vừa rút.');if(c.color==='wild'&&!COLORS.includes(String(d.color||'')))return fail(socket,'Hãy chọn một trong 4 màu cho lá Wild.');
   clearTurnHandoffOnPlay(r,p.id);
-  const actionLine=kind==='draw2'?'1 phiếu bé ngoan 🌟':kind==='draw4'?'Lì xì nè 🧧':kind==='skip'?'Nín 🤣':kind==='reverse'?'Quay xe! Đổi chiều thôi! 🔄':kind==='wild'?'Đỡ chiêu này nhé! 🌈':'';if(actionLine)actionChat(r,p,actionLine);
+  const actionLine=kind==='reverse'?'Quay xe! Đổi chiều thôi! 🔄':kind==='wild'?'Đỡ chiêu này nhé! 🌈':'';if(actionLine)actionChat(r,p,actionLine);
+  const specialTarget=(kind==='draw2'||kind==='draw4'||kind==='skip')?orderedPlayers(r)[next(r,idx(r))]:null;
+  if(specialTarget){const special=kind==='draw2'?{emoji:'➕2',message:'Niềm vui nhân đôi 🎁'}:kind==='draw4'?{emoji:'🧧',message:'lì xì nè cưng🤣'}:{emoji:'💣',message:'nín'};io.to(r.code).emit('uno:special-card-fx',{fromId:p.id,targetId:specialTarget.id,kind,emoji:special.emoji,message:special.message,at:Date.now()});}
   io.to(r.code).emit('card:flight',{playerId:p.id,card:{...c},chosenColor:c.color==='wild'?d.color:null,at:Date.now()});
   const oldPenalty=r.pendingDraw,illegalDraw4=kind==='draw4'&&p.hand.some(x=>x.color===r.activeColor);p.hand.splice(i,1);p.drawnId=null;p.saidUno=false;p.unoCatchableAt=p.hand.length===1?Date.now()+500:0;p.unoCatchableUntil=p.hand.length===1?r.turnNumber+1:0;r.discard.push(c);r.activeColor=c.color==='wild'?d.color:c.color;
   if(kind==='draw2'||kind==='draw4'){
