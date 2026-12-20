@@ -2884,76 +2884,14 @@ body::before, body::after{
 @media(max-width:700px) and (orientation:portrait){#game:not(.multi-mode) .table-area{transform:translateY(-26px)!important}#game:not(.multi-mode) #seats .seat.my-seat{top:auto!important;bottom:17%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:90!important}#game:not(.multi-mode) #seats .seat{z-index:85!important}}
 @media(prefers-reduced-motion:reduce){.uno-special-flyer,.uno-special-arrival,.uno-special-caption,.uno-special-hit{animation:none!important}}
 
-/* V205 – targeted mobile layout repair (appended last to override legacy rules). */
+/* V209 – stronger override for top-center empty seat #4. */
 @media(max-width:700px) and (orientation:portrait){
- #game{position:relative!important;min-height:100dvh!important;overflow:hidden!important;padding:5px 7px 8px!important}
- #game .game-heading{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;margin:0 auto 4px!important}
- #game .game-heading .head-tools{width:100%!important;display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;gap:4px!important}
- #game .game-heading #gameLauncher{order:20!important;margin:0 2px!important;width:38px!important;height:36px!important;min-width:38px!important}
- #game .audio-tray{position:relative!important;display:flex!important;align-items:center!important;z-index:180!important}
- #game .audio-tray-toggle{border-radius:50%!important}
- #game .audio-tray-panel{position:absolute!important;top:calc(100% + 7px)!important;right:0!important;display:flex!important;gap:5px!important;padding:7px!important;border:2px solid #f5d06a!important;border-radius:20px!important;background:#590e25f5!important;box-shadow:0 6px 18px #0009!important;z-index:99999!important}
- #game .audio-tray-panel.hidden{display:none!important}
- #game .game-heading #gamePicker{z-index:100000!important}
- #game:not(.multi-mode) .table-area{position:absolute!important;left:50%!important;right:auto!important;top:30%!important;transform:translateX(-50%)!important;width:min(58vw,390px)!important;height:min(58vw,390px)!important;min-height:0!important;aspect-ratio:1/1!important;margin:0!important;border-radius:50%!important;z-index:2!important;overflow:visible!important}
- #game:not(.multi-mode) .table-center{position:relative!important;z-index:5!important;gap:6px!important;padding:17px 5px 5px!important}
- #game:not(.multi-mode) #seats{position:absolute!important;inset:0!important;z-index:5!important;pointer-events:none!important}
- #game:not(.multi-mode) #seats .seat{width:clamp(64px,19vw,82px)!important;z-index:6!important;pointer-events:auto!important}
- #game:not(.multi-mode) #seats .seat.p1{top:9%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
- #game:not(.multi-mode) #seats .seat.p2{top:37%!important;left:0!important;right:auto!important}
- #game:not(.multi-mode) #seats .seat.p3{top:37%!important;left:auto!important;right:0!important}
- #game:not(.multi-mode) #seats .seat.p4{top:9%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
- #game:not(.multi-mode) #seats .seat.p5{top:37%!important;left:0!important;right:auto!important}
- #game:not(.multi-mode) #seats .seat.p6{top:37%!important;left:auto!important;right:0!important;bottom:auto!important}
- #game:not(.multi-mode) #seats .seat-empty{width:clamp(62px,18vw,78px)!important;min-height:76px!important;z-index:4!important;opacity:.92!important}
- #game:not(.multi-mode) .my-area{position:absolute!important;left:7px!important;right:7px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 58px)!important;z-index:30!important}
- #game:not(.multi-mode) .my-area .controls{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-areas:"uno catch draw pass chat"!important;gap:3px!important;width:100%!important}
- #game:not(.multi-mode) .my-area .controls #uno{grid-area:uno!important}
- #game:not(.multi-mode) .my-area .controls #catch{grid-area:catch!important}
- #game:not(.multi-mode) .my-area .controls #draw,#game:not(.multi-mode) .my-area .controls #wild4Accept{grid-area:draw!important}
- #game:not(.multi-mode) .my-area .controls #pass{grid-area:pass!important}
- #game:not(.multi-mode) .my-area .controls #chatFab{grid-area:chat!important;position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;height:42px!important;min-height:42px!important;border:2px solid #ffe08a!important;border-radius:13px!important;background:linear-gradient(145deg,#9a39c5,#53117c)!important;font-size:19px!important;z-index:50!important}
- #game:not(.multi-mode) .my-area .controls .action{min-height:42px!important;height:42px!important;padding:3px 1px!important;font-size:clamp(7px,2vw,9px)!important;min-width:0!important}
- #game:not(.multi-mode) .quick-chat.sample-quick-chat{bottom:calc(env(safe-area-inset-bottom,0px) + 5px)!important;z-index:45!important}
- #game .dragon-orbit{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:-5%!important;border-radius:50%!important;z-index:8!important;pointer-events:none!important;animation:dragon-orbit-spin 26s linear infinite!important}
- #game .dragon-orbit.reverse{animation-direction:reverse!important}
- #game .dragon-orbit .goat-orbit-sprite{position:absolute!important;left:50%!important;top:-17px!important;width:clamp(42px,11vw,62px)!important;height:auto!important;object-fit:contain!important;transform:translateX(-50%)!important;filter:drop-shadow(0 2px 5px #000b) drop-shadow(0 0 7px #ffd65b)!important}
- #game .dragon-orbit.reverse .goat-orbit-sprite{transform:translateX(-50%) scaleX(-1)!important}
- #game .table-area .turn-flow-arrows{display:none!important;visibility:hidden!important}
-}
-@media(max-width:380px) and (orientation:portrait){#game:not(.multi-mode) .table-area{width:56vw!important;height:56vw!important}#game:not(.multi-mode) .my-area .controls .action{font-size:7px!important}}
-
-
-/* V206 – put game picker in the top tool row; keep local seat below the table. */
-@media(max-width:700px) and (orientation:portrait){
- #game .game-heading{display:block!important;position:relative!important;min-height:0!important;height:auto!important;overflow:visible!important;margin:0 0 5px!important;padding:0!important;z-index:120!important}
- #game .game-heading .head-tools{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-height:44px!important;overflow:visible!important}
- #game .game-heading #gameLauncher{position:relative!important;inset:auto!important;order:5!important;display:inline-flex!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:40px!important;min-height:40px!important;margin:0 2px!important;align-items:center!important;justify-content:center!important;z-index:300!important;transform:none!important}
- #game .game-heading #gameLauncher .launcher-gamepad{font-size:23px!important;line-height:1!important}
- #game .game-heading #gamePicker{position:absolute!important;top:calc(100% + 5px)!important;right:8px!important;left:auto!important;z-index:100000!important}
- #game:not(.multi-mode) #seats .seat.p4{top:auto!important;bottom:25%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:90!important}
- #game:not(.multi-mode) #seats .seat.my-seat{display:flex!important;visibility:visible!important;opacity:1!important}
-}
-
-/* V207 – seat number is explicit on each avatar; host seat #1 remains below the table. */
-.seat-position-badge{position:absolute!important;left:-5px!important;top:-5px!important;z-index:35!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:23px!important;height:23px!important;padding:0 5px!important;border:2px solid #ffe18a!important;border-radius:999px!important;background:linear-gradient(145deg,#8f1624,#4c0712)!important;color:#fff4bd!important;font-size:11px!important;font-weight:1000!important;line-height:1!important;text-shadow:0 1px 2px #000!important;box-shadow:0 2px 7px #0009,0 0 8px #ffd65b88!important;pointer-events:none!important}
-@media(max-width:700px) and (orientation:portrait){
- #game:not(.multi-mode) #seats .seat.p4{top:auto!important;bottom:18%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:95!important}
- #game:not(.multi-mode) #seats .seat.p1{top:10%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:80!important}
- #game:not(.multi-mode) #seats .seat.p2{top:39%!important;left:1%!important;right:auto!important;bottom:auto!important}
- #game:not(.multi-mode) #seats .seat.p3{top:39%!important;left:auto!important;right:1%!important;bottom:auto!important}
- #game:not(.multi-mode) #seats .seat.p5{top:67%!important;left:1%!important;right:auto!important;bottom:auto!important}
- #game:not(.multi-mode) #seats .seat.p6{top:67%!important;left:auto!important;right:1%!important;bottom:auto!important}
-}
-
-/* V208 – lower only the empty top-center seat #4 below the top toolbar. */
-@media(max-width:700px) and (orientation:portrait){
- #game:not(.multi-mode) #seats .seat-empty.p4{
-  top:13%!important;
-  bottom:auto!important;
-  left:50%!important;
-  right:auto!important;
-  transform:translateX(-50%)!important;
-  z-index:70!important;
- }
+  #game #seats .seat-empty.p4{
+    top:24%!important;
+    bottom:auto!important;
+    left:50%!important;
+    right:auto!important;
+    transform:translateX(-50%)!important;
+    z-index:72!important;
+  }
 }
