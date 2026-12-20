@@ -1,0 +1,2 @@
+BẢN VÁ SII UNO V202
+Ghi đè public/app.js và public/style.css, sau đó deploy lại Railway. Nếu trình duyệt còn giữ file cũ, tải lại trang/xóa cache.
