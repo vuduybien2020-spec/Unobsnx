@@ -2922,3 +2922,15 @@ body::before, body::after{
  #game .table-area .turn-flow-arrows{display:none!important;visibility:hidden!important}
 }
 @media(max-width:380px) and (orientation:portrait){#game:not(.multi-mode) .table-area{width:56vw!important;height:56vw!important}#game:not(.multi-mode) .my-area .controls .action{font-size:7px!important}}
+
+
+/* V206 – put game picker in the top tool row; keep local seat below the table. */
+@media(max-width:700px) and (orientation:portrait){
+ #game .game-heading{display:block!important;position:relative!important;min-height:0!important;height:auto!important;overflow:visible!important;margin:0 0 5px!important;padding:0!important;z-index:120!important}
+ #game .game-heading .head-tools{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-height:44px!important;overflow:visible!important}
+ #game .game-heading #gameLauncher{position:relative!important;inset:auto!important;order:5!important;display:inline-flex!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:40px!important;min-height:40px!important;margin:0 2px!important;align-items:center!important;justify-content:center!important;z-index:300!important;transform:none!important}
+ #game .game-heading #gameLauncher .launcher-gamepad{font-size:23px!important;line-height:1!important}
+ #game .game-heading #gamePicker{position:absolute!important;top:calc(100% + 5px)!important;right:8px!important;left:auto!important;z-index:100000!important}
+ #game:not(.multi-mode) #seats .seat.p4{top:auto!important;bottom:25%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:90!important}
+ #game:not(.multi-mode) #seats .seat.my-seat{display:flex!important;visibility:visible!important;opacity:1!important}
+}
