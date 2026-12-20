@@ -2934,3 +2934,14 @@ body::before, body::after{
  #game:not(.multi-mode) #seats .seat.p4{top:auto!important;bottom:25%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:90!important}
  #game:not(.multi-mode) #seats .seat.my-seat{display:flex!important;visibility:visible!important;opacity:1!important}
 }
+
+/* V207 – seat number is explicit on each avatar; host seat #1 remains below the table. */
+.seat-position-badge{position:absolute!important;left:-5px!important;top:-5px!important;z-index:35!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:23px!important;height:23px!important;padding:0 5px!important;border:2px solid #ffe18a!important;border-radius:999px!important;background:linear-gradient(145deg,#8f1624,#4c0712)!important;color:#fff4bd!important;font-size:11px!important;font-weight:1000!important;line-height:1!important;text-shadow:0 1px 2px #000!important;box-shadow:0 2px 7px #0009,0 0 8px #ffd65b88!important;pointer-events:none!important}
+@media(max-width:700px) and (orientation:portrait){
+ #game:not(.multi-mode) #seats .seat.p4{top:auto!important;bottom:18%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:95!important}
+ #game:not(.multi-mode) #seats .seat.p1{top:10%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:80!important}
+ #game:not(.multi-mode) #seats .seat.p2{top:39%!important;left:1%!important;right:auto!important;bottom:auto!important}
+ #game:not(.multi-mode) #seats .seat.p3{top:39%!important;left:auto!important;right:1%!important;bottom:auto!important}
+ #game:not(.multi-mode) #seats .seat.p5{top:67%!important;left:1%!important;right:auto!important;bottom:auto!important}
+ #game:not(.multi-mode) #seats .seat.p6{top:67%!important;left:auto!important;right:1%!important;bottom:auto!important}
+}
