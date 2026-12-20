@@ -5,8 +5,8 @@ function ensureGameTabs(mode){const nav=$('gameModeTabs');if(nav)nav.remove();re
 function formatBalanceK(value){const n=Math.max(0,Number(value)||0);return `${Math.round(n/1000).toLocaleString('vi-VN')}K`}
 function playerBalance(player){const n=Number(player?.balance);return Number.isFinite(n)?n:1000000}
 function bauArt(key){return `<img class="bau-animal-art" src="/assets/games/bau-${key}.svg" alt="${({bau:'Bầu',cua:'Cua',tom:'Tôm',ca:'Cá',ga:'Gà',nai:'Nai'})[key]}">`}
-function ensureGameLauncher(){let b=$('gameLauncher');if(!b){const game=$('game');b=document.createElement('button');b.id='gameLauncher';b.className='game-launcher';b.type='button';b.innerHTML='<span class="launcher-gamepad" aria-hidden="true">🎮</span>';b.title='Chọn trò chơi';b.setAttribute('aria-label','Mở danh sách trò chơi');game?.append(b);b.addEventListener('click',()=>{const pop=ensureGamePicker();pop.classList.toggle('hidden');b.setAttribute('aria-expanded',String(!pop.classList.contains('hidden')))});}ensureGamePicker();return b}
-function ensureGamePicker(){let menu=$('gamePicker');if(menu)return menu;menu=document.createElement('div');menu.id='gamePicker';menu.className='game-picker hidden';menu.setAttribute('role','menu');menu.setAttribute('aria-label','Chọn trò chơi');menu.innerHTML=[['uno','🃏','UNO Tết'],['xilat','♠️','Xì Dách'],['baucua','🎲','Bầu Cua'],['caro','❌','Caro']].map(([m,i,t])=>`<button type="button" role="menuitem" data-pick-game="${m}">${i} ${t}</button>`).join('');$('game')?.append(menu);menu.addEventListener('click',e=>{const btn=e.target.closest('[data-pick-game]');if(!btn)return;const game=btn.dataset.pickGame;menu.classList.add('hidden');$('gameLauncher')?.setAttribute('aria-expanded','false');if(game==='uno')socket.emit('mode:return-uno');else socket.emit('mode:request',{game})});return menu}
+function ensureGameLauncher(){let b=$('gameLauncher');if(!b){const game=$('game');b=document.createElement('button');b.id='gameLauncher';b.className='game-launcher';b.type='button';b.innerHTML='<span class="launcher-gamepad" aria-hidden="true">🎮</span>';b.title='Chọn trò chơi';b.setAttribute('aria-label','Mở danh sách trò chơi');game?.querySelector('.game-heading')?.append(b);b.addEventListener('click',()=>{const pop=ensureGamePicker();pop.classList.toggle('hidden');b.setAttribute('aria-expanded',String(!pop.classList.contains('hidden')))});}const heading=$('game')?.querySelector('.game-heading');if(heading&&b.parentElement!==heading)heading.append(b);ensureGamePicker();return b}
+function ensureGamePicker(){let menu=$('gamePicker');if(menu)return menu;menu=document.createElement('div');menu.id='gamePicker';menu.className='game-picker hidden';menu.setAttribute('role','menu');menu.setAttribute('aria-label','Chọn trò chơi');menu.innerHTML=[['uno','🃏','UNO Tết'],['xilat','♠️','Xì Dách'],['baucua','🎲','Bầu Cua'],['caro','❌','Caro']].map(([m,i,t])=>`<button type="button" role="menuitem" data-pick-game="${m}">${i} ${t}</button>`).join('');$('game')?.querySelector('.game-heading')?.append(menu);menu.addEventListener('click',e=>{const btn=e.target.closest('[data-pick-game]');if(!btn)return;const game=btn.dataset.pickGame;menu.classList.add('hidden');$('gameLauncher')?.setAttribute('aria-expanded','false');if(game==='uno')socket.emit('mode:return-uno');else socket.emit('mode:request',{game})});return menu}
 function xiCard(c){if(!c)return '<span class="xi-card xi-card-back"><img src="/assets/games/xidach-card-back.png" alt="Lá bài úp" draggable="false"></span>';const red=c.suit==='♥'||c.suit==='♦';return `<span class="xi-card ${red?'red':''}"><b>${esc(c.rank)}</b><i>${esc(c.suit)}</i></span>`}
 function renderMultiGame(){
  if(!room)return;
@@ -106,29 +106,6 @@ socket.on('seat:swap-result',d=>{if(d.status==='accepted')toast(`Đã đổi ch�
  if(!me){$('lobby').classList.remove('hidden');$('game').classList.add('hidden');}
 });socket.on('hand:state',h=>{const previousIds=new Set(hand.map(c=>String(c.id)));const nextHand=Array.isArray(h)?h:[];const added=nextHand.filter(c=>!previousIds.has(String(c.id)));hand=nextHand;if(added.length)newlyDrawnCardId=String(added[added.length-1].id);else if(newlyDrawnCardId&&!hand.some(c=>String(c.id)===newlyDrawnCardId))newlyDrawnCardId=null;renderHand();if(added.length){playFx('draw');if(room?.pendingDraw?.targetId===me){goatEffect('goat-react-cry',1800);goatSay('😭');}}});
 socket.on('card:flight',d=>animateCardFlight(d));
-function unoSpecialAnchor(playerId){return reactionAnchor(playerId)}
-socket.on('uno:special-card-fx',d=>{
- if(!d?.fromId||!d?.targetId||!d?.emoji)return;
- const source=unoSpecialAnchor(d.fromId),dest=unoSpecialAnchor(d.targetId);if(!source||!dest)return;
- const a=source.getBoundingClientRect(),b=dest.getBoundingClientRect();
- const sx=a.left+a.width/2,sy=a.top+a.height/2,tx=b.left+b.width/2,ty=b.top+b.height/2;
- const fly=document.createElement('div');fly.className='uno-special-fly uno-special-'+String(d.kind||'action');fly.textContent=d.emoji;
- fly.style.left=(sx-27)+'px';fly.style.top=(sy-27)+'px';document.body.append(fly);
- const dx=tx-sx,dy=ty-sy;
- const anim=fly.animate([
-  {transform:'translate(0,0) scale(.35) rotate(-18deg)',opacity:0,offset:0},
-  {transform:`translate(${dx*.48}px,${dy*.48-55}px) scale(1.22) rotate(18deg)`,opacity:1,offset:.58},
-  {transform:`translate(${dx}px,${dy}px) scale(1.05) rotate(0deg)`,opacity:1,offset:1}
- ],{duration:850,easing:'cubic-bezier(.2,.78,.22,1)'});
- anim.onfinish=()=>{
-  fly.remove();const burst=document.createElement('div');burst.className='uno-special-burst uno-special-'+String(d.kind||'action');burst.textContent=d.emoji;
-  burst.style.left=(tx-42)+'px';burst.style.top=(ty-55)+'px';document.body.append(burst);
-  const caption=document.createElement('div');caption.className='uno-special-caption';caption.textContent=d.message||'';caption.style.left=Math.max(6,Math.min(innerWidth-230,tx-112))+'px';caption.style.top=Math.max(8,ty-108)+'px';document.body.append(caption);
-  dest.classList.remove('uno-special-hit');void dest.offsetWidth;dest.classList.add('uno-special-hit');
-  setTimeout(()=>{burst.remove();caption.remove();dest.classList.remove('uno-special-hit')},2100);
- };
- anim.oncancel=()=>fly.remove();
-});
 function animateCardFlight(d){
  if(!d?.card||!$('discardPile'))return;
  const source=d.playerId===me?document.querySelector(`.hand-card[data-card-id="${CSS.escape(String(d.card.id))}"]`):document.querySelector(`.seat[data-pid="${CSS.escape(String(d.playerId))}"] .avatar-wrap`);
@@ -231,31 +208,19 @@ $('draw').style.setProperty('display',canChallenge?'none':'','important');
 $('wild4Accept').style.setProperty('display',canChallenge?'':'none','important');
 $('wild4Accept').textContent=canChallenge?`RÚT ${room.pendingDraw.amount} LÁ`:'RÚT BÀI';if(room.top){const isWild=room.top.color==='wild'||cardKind(room.top)==='wild'||cardKind(room.top)==='draw4';const shownColor=isWild?(room.activeColor||'wild'):room.top.color;const pile=$('discardPile');pile.className='playing-card '+shownColor+' value-'+String(room.top.value).replace(/[^a-z0-9]/gi,'');if(isWild&&['red','yellow','green','blue'].includes(shownColor)){pile.dataset.chosenColor=shownColor;pile.classList.add('chosen-'+shownColor)}else{delete pile.dataset.chosenColor}putCardArt(pile,room.top,isWild?shownColor:null);pile.title=isWild&&shownColor!=='wild'?`Lá Wild đã chọn màu ${({red:'đỏ',yellow:'vàng',green:'xanh lá',blue:'xanh dương'})[shownColor]||shownColor}`:''}else $('discardPile').textContent='UNO';renderHand();restoreActiveChatBubbles();ensureTurnFlow();renderMultiGame()}
 
-// V191: remove the orbiting character and animate a turn arrow between the active and next player.
+// V75: replace the red directional arrow with a festive dragon orbiting the table.
 let orbitNode=null,arrowNode=null,orbitSignature='';
-function stopTurnFlow(){if(orbitNode){orbitNode.remove();orbitNode=null}if(arrowNode){arrowNode.getAnimations?.().forEach(a=>a.cancel());arrowNode.remove();arrowNode=null}orbitSignature=''}
+function stopTurnFlow(){if(orbitNode){orbitNode.remove();orbitNode=null}if(arrowNode){arrowNode.remove();arrowNode=null}orbitSignature=''}
 function ensureTurnFlow(){
  const table=document.querySelector('.table-area');
- if(!table||!room||room.gameMode!=='uno'||room.status!=='playing'||room.players.length<2){stopTurnFlow();return}
- const ordered=[...room.players].sort((a,b)=>visualSeatIndex(a)-visualSeatIndex(b));
- const fromIndex=ordered.findIndex(p=>p.id===room.currentPlayerId);
- if(fromIndex<0){stopTurnFlow();return}
- const step=room.direction===-1?-1:1;let toIndex=(fromIndex+step+ordered.length)%ordered.length;
- // Skip disconnected seats so the arrow points to the next eligible player.
- for(let n=0;n<ordered.length&&ordered[toIndex]?.connected===false;n++)toIndex=(toIndex+step+ordered.length)%ordered.length;
- const fromId=ordered[fromIndex].id,toId=ordered[toIndex]?.id;
- const signature=`${fromId}:${toId}:${step}`;
- if(signature===orbitSignature&&arrowNode?.isConnected)return;
+ if(!table||!room||room.players.length<2){stopTurnFlow();return}
+ const dir=room.direction===-1?-1:1,signature=String(dir);
+ if(signature===orbitSignature&&orbitNode?.isConnected)return;
  stopTurnFlow();orbitSignature=signature;
- const source=[...document.querySelectorAll('#seats .seat')].find(el=>el.dataset.pid===fromId)?.querySelector('.avatar-wrap');
- const target=[...document.querySelectorAll('#seats .seat')].find(el=>el.dataset.pid===toId)?.querySelector('.avatar-wrap');
- if(!source||!target)return;
- const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
- const sx=a.left+a.width/2,sy=a.top+a.height/2,dx=b.left+b.width/2-sx,dy=b.top+b.height/2-sy;
- const angle=Math.atan2(dy,dx)*180/Math.PI;
- const arrow=document.createElement('div');arrow.className='turn-flight-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='➤';
- arrow.style.left=sx+'px';arrow.style.top=sy+'px';arrow.style.setProperty('--arrow-angle',angle+'deg');document.body.append(arrow);arrowNode=arrow;
- arrow.animate([{transform:`translate(-50%,-50%) rotate(${angle}deg) translate(0,0) scale(.7)`,opacity:0,offset:0},{transform:`translate(-50%,-50%) rotate(${angle}deg) translate(0,0) scale(1)`,opacity:1,offset:.12},{transform:`translate(-50%,-50%) rotate(${angle}deg) translate(${dx}px,${dy}px) scale(1.12)`,opacity:1,offset:.88},{transform:`translate(-50%,-50%) rotate(${angle}deg) translate(${dx}px,${dy}px) scale(.7)`,opacity:0,offset:1}],{duration:1550,iterations:Infinity,easing:'ease-in-out'});
+ if(!document.querySelector('#game .tet-petal-layer')){const petals=document.createElement('div');petals.className='tet-petal-layer';petals.setAttribute('aria-hidden','true');petals.innerHTML=Array.from({length:9},(_,i)=>`<i style="--i:${i}">${i%2?'🌸':'🌼'}</i>`).join('');document.querySelector('#game').append(petals)}
+ const orbit=document.createElement('div');orbit.className='dragon-orbit '+(dir<0?'reverse':'forward');orbit.setAttribute('aria-hidden','true');
+ orbit.innerHTML='<img class="goat-orbit-sprite baby-orbit-sprite" src="/assets/tet-baby-orbit.png" alt="Nhân vật bé Tết di chuyển quanh bàn UNO" draggable="false"><div class="goat-chat-bubble hidden" aria-live="polite"></div>';
+ table.append(orbit);orbitNode=orbit;resetGoatIdle();
 }
 
 // V90: playful reactions for the single animated Tet goat.
@@ -294,7 +259,7 @@ ensureSwingLanterns();
 const reactionChoices=['😡','😭','👍','👏','😂','❤️','🥚','🍰','🍅','🍌','🐟','💦','🧨','😛'];
 let openEmojiWheel=null;
 function closeEmojiWheel(){if(openEmojiWheel){openEmojiWheel.remove();openEmojiWheel=null}}
-function openWheelFor(seat,targetId){closeEmojiWheel();const wheel=document.createElement('div');wheel.className='emoji-wheel';reactionChoices.forEach((emoji,i)=>{const b=document.createElement('button');b.type='button';b.className='emoji-choice';b.textContent=emoji;b.style.setProperty('--i',i);b.setAttribute('aria-label','Gửi '+emoji);b.onclick=ev=>{ev.stopPropagation();socket.emit('reaction:send',{targetId,emoji});closeEmojiWheel()};wheel.append(b)});const r=seat.getBoundingClientRect();wheel.style.left=Math.max(8,Math.min(window.innerWidth- Math.min(300,window.innerWidth-16)-8,r.left+r.width/2-Math.min(300,window.innerWidth-16)/2))+'px';wheel.style.top=Math.max(8,Math.min(window.innerHeight-150,r.bottom+8))+'px';document.body.append(wheel);openEmojiWheel=wheel;setTimeout(()=>{const close=e=>{if(!wheel.contains(e.target)){closeEmojiWheel();document.removeEventListener('pointerdown',close,true)}};document.addEventListener('pointerdown',close,true)},0)}
+function openWheelFor(seat,targetId){closeEmojiWheel();const wheel=document.createElement('div');wheel.className='emoji-wheel';reactionChoices.forEach((emoji,i)=>{const b=document.createElement('button');b.type='button';b.className='emoji-choice';b.textContent=emoji;b.setAttribute('aria-label','Gửi '+emoji);b.onclick=ev=>{ev.stopPropagation();socket.emit('reaction:send',{targetId,emoji});closeEmojiWheel()};wheel.append(b)});document.body.append(wheel);openEmojiWheel=wheel;setTimeout(()=>{const close=e=>{if(!wheel.contains(e.target)){closeEmojiWheel();document.removeEventListener('pointerdown',close,true)}};document.addEventListener('pointerdown',close,true)},0)}
 $('seats').addEventListener('click',e=>{const challenge=e.target.closest('[data-challenge]');if(challenge){e.preventDefault();e.stopPropagation();socket.emit('caro:challenge',{targetId:challenge.dataset.challenge});return}const poke=e.target.closest('[data-poke]');if(poke){e.preventDefault();e.stopPropagation();socket.emit('player:poke',{targetId:poke.dataset.poke});return}const avatarBtn=e.target.closest('[data-avatar-target]');if(avatarBtn){const seat=avatarBtn.closest('.seat');if(seat)openWheelFor(seat,avatarBtn.dataset.avatarTarget);return}const swapHit=e.target.closest('[data-seat-swap]');if(swapHit){e.preventDefault();const seatIndex=Number(swapHit.dataset.seatSwap);if(Number.isInteger(seatIndex))socket.emit('seat:choose',{seatIndex});}});
 $('seatSwapAccept').onclick=()=>{if(!pendingSeatSwap)return;$('seatSwapModal').classList.add('hidden');socket.emit('seat:swap-respond',{requestId:pendingSeatSwap.requestId,accept:true});pendingSeatSwap=null};
 $('seatSwapDecline').onclick=()=>{if(!pendingSeatSwap)return;$('seatSwapModal').classList.add('hidden');socket.emit('seat:swap-respond',{requestId:pendingSeatSwap.requestId,accept:false});pendingSeatSwap=null};

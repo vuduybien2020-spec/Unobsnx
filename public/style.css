@@ -2845,24 +2845,17 @@ body::before, body::after{
   transform:translate(-50%,-50%) scaleX(-1)!important;
 }
 
+/* V193 PATCH: launcher sits below the room code; never overlays the room label. */
+#game .game-heading{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;overflow:visible!important}
+#game .game-heading .head-tools{width:100%!important;flex:0 0 auto!important}
+#game .game-heading #gameLauncher{position:relative!important;inset:auto!important;z-index:160!important;display:inline-flex!important;flex:0 0 auto!important;width:42px!important;height:36px!important;min-width:42px!important;min-height:36px!important;margin:0 auto 2px!important;border-radius:13px!important;align-items:center!important;justify-content:center!important}
+#game .game-heading #gameLauncher .launcher-gamepad{font-size:24px!important;line-height:1!important}
+#game .game-heading #gamePicker{position:absolute!important;top:calc(100% - 1px)!important;right:8px!important;z-index:9999!important}
 
-/* V191: compact 5-column emoji picker and continuous turn handoff arrow. */
-.emoji-wheel{position:fixed!important;left:auto;top:auto;width:min(300px,calc(100vw - 16px))!important;height:auto!important;min-height:0!important;padding:9px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important;align-content:center;border:2px solid #ffe36a!important;border-radius:18px!important;background:linear-gradient(145deg,#76152cF2,#350817F5)!important;box-shadow:0 0 0 3px #8b461d,0 0 24px #ffd34f!important;transform:none!important;z-index:10040!important;animation:wheelIn .18s ease-out!important}
-.emoji-wheel .emoji-choice{position:relative!important;inset:auto!important;width:100%!important;height:42px!important;margin:0!important;border:1px solid #ffe58b!important;border-radius:12px!important;font-size:23px!important;transform:none!important;display:grid!important;place-items:center!important}
-.emoji-wheel .emoji-choice:active{transform:scale(1.1)!important}
-.emoji-wheel .emoji-choice small{font-size:9px!important;line-height:1.05!important}
-.turn-flight-arrow{position:fixed;z-index:10020;pointer-events:none;color:#fff078;font-size:clamp(26px,5vw,42px);line-height:1;font-weight:1000;text-shadow:0 0 5px #ffea73,0 0 13px #ff9c22,0 3px 4px #421000;transform-origin:center;filter:drop-shadow(0 0 5px #ffd84a)}
-.turn-flight-arrow:after{content:'';position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(circle,#ffe66b55,transparent 68%);z-index:-1}
-@media(max-width:520px){.emoji-wheel{width:min(270px,calc(100vw - 16px))!important;gap:5px!important;padding:7px!important}.emoji-wheel .emoji-choice{height:38px!important;font-size:21px!important}.turn-flight-arrow{font-size:29px}}
-
-
-/* V192: server-synchronized UNO special-card projectile reactions */
-.uno-special-fly{position:fixed!important;z-index:2147483605!important;width:54px;height:54px;display:grid;place-items:center;pointer-events:none;font-size:42px;line-height:1;filter:drop-shadow(0 5px 8px #0009)}
-.uno-special-burst{position:fixed!important;z-index:2147483606!important;width:84px;height:84px;display:grid;place-items:center;pointer-events:none;font-size:66px;line-height:1;transform-origin:center;animation:uno-special-impact .62s cubic-bezier(.16,1.5,.35,1) both;filter:drop-shadow(0 6px 10px #000a)}
-.uno-special-caption{position:fixed!important;z-index:2147483607!important;max-width:min(230px,calc(100vw - 16px));padding:7px 12px;border:2px solid #a94d16;border-radius:18px;background:linear-gradient(180deg,#fff6c7,#ffd15a);color:#74162b;font-size:clamp(12px,3.2vw,15px);font-weight:1000;line-height:1.15;text-align:center;white-space:normal;pointer-events:none;text-shadow:0 1px #fff;box-shadow:0 5px 14px #0007;animation:uno-special-caption .42s cubic-bezier(.18,1.5,.35,1) both}
-.uno-special-hit{animation:uno-special-avatar-hit .55s ease-out 2}
-.uno-special-draw2{filter:drop-shadow(0 0 9px #ffcf35)}.uno-special-draw4{filter:drop-shadow(0 0 10px #ff5a83)}.uno-special-skip{filter:drop-shadow(0 0 10px #ff3c24)}
-@keyframes uno-special-impact{0%{transform:scale(.18) rotate(-25deg);opacity:0}65%{transform:scale(1.35) rotate(12deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
-@keyframes uno-special-caption{0%{transform:translateY(10px) scale(.45);opacity:0}75%{transform:translateY(-3px) scale(1.08);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
-@keyframes uno-special-avatar-hit{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45) drop-shadow(0 0 12px #ffd34d)}}
-@media(prefers-reduced-motion:reduce){.uno-special-fly,.uno-special-burst,.uno-special-caption,.uno-special-hit{animation-duration:.01ms!important}}
+/* V193 PATCH: high-visibility red pointer for the newly drawn UNO card. */
+#game #hand{overflow:visible!important;position:relative!important}
+#game #hand .hand-card.just-drawn{position:relative!important;z-index:99990!important;isolation:isolate!important;outline:3px solid #ff2020!important;outline-offset:2px!important;filter:drop-shadow(0 0 7px #ff1b1bcc)!important}
+#game #hand .hand-card.just-drawn::before{content:'⬇'!important;position:absolute!important;left:50%!important;top:-43px!important;transform:translateX(-50%)!important;z-index:2147483000!important;display:block!important;color:#ff1010!important;font-size:clamp(27px,5vw,40px)!important;font-weight:1000!important;line-height:1!important;text-shadow:0 2px 0 #fff,0 0 5px #fff,0 0 10px #ff1717!important;pointer-events:none!important;animation:v193RedArrowPulse .7s ease-in-out infinite alternate!important}
+@keyframes v193RedArrowPulse{from{transform:translateX(-50%) translateY(3px) scale(.94);opacity:.82}to{transform:translateX(-50%) translateY(-2px) scale(1.08);opacity:1}}
+#game .hand-wrap{padding-top:48px!important;overflow-y:hidden!important}
+#game #hand .hand-card.just-drawn::before{top:-42px!important}
