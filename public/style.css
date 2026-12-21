@@ -2936,3 +2936,12 @@ body::before, body::after{
     z-index:2!important;
   }
 }
+
+/* V211 — center only the UNO table against the mobile viewport, not a wider layout container. */
+@media (max-width:700px) and (orientation:portrait){
+  #game .table-area{
+    left:50vw!important;
+    right:auto!important;
+    transform:translateX(-50%)!important;
+  }
+}
